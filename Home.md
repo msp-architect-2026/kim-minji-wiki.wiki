@@ -60,6 +60,162 @@
 ---
 
 
+## Repository Structure
+
+
+
+### FastAPI (AI Serving)
+
+```bash
+fastapi-ai-serving/
+├── app/
+│   ├── main.py                  # FastAPI 엔트리포인트
+│   ├── api/
+│   │   ├── predict.py           # POST /predict
+│   │   └── health.py            # GET /health, /health/ready
+│   ├── core/
+│   │   ├── config.py            # 환경변수 (MinIO URL 등)
+│   │   └── metrics.py           # Prometheus 메트릭
+│   ├── model/
+│   │   ├── loader.py            # CNN 모델 로딩 (startup 시)
+│   │   └── predict.py           # 추론 로직
+│   ├── schema/
+│   │   ├── request.py           # ImageUrlRequest
+│   │   └── response.py          # PredictionResponse
+│   └── util/
+│       └── image_downloader.py  # MinIO 이미지 다운로드
+├── data/
+│   └── wafer_defect_model.h5    # 모델 파일
+├── Dockerfile
+├── requirements.txt
+└── tests/
+```
+
+---
+
+### Spring Boot (Application Layer)
+
+```bash
+wafer-backend/
+├── src/main/java/com/wafer/backend/
+│   ├── WaferApplication.java
+│   ├── config/
+│   │   ├── CorsConfig.java
+│   │   ├── RestTemplateConfig.java
+│   │   ├── WebSocketConfig.java          # STOMP WebSocket 설정
+│   │   ├── MinioConfig.java              # MinIO 클라이언트 빈
+│   │   └── ResilienceConfig.java         # CircuitBreaker/Retry 설정
+│   ├── controller/
+│   │   ├── AiPredictionController.java   # POST /api/images
+│   │   ├── AiRecordController.java       # GET/DELETE /api/images/**
+│   │   ├── StatsController.java          # GET /api/images/stats/**
+│   │   └── HealthController.java         # GET /api/health
+│   ├── dto/
+│   │   ├── request/
+│   │   │   ├── PredictRequest.java       # FastAPI 호출용
+│   │   │   └── ImageUploadRequest.java
+│   │   └── response/
+│   │       ├── AiPredictionResponse.java # FastAPI 응답 매핑
+│   │       ├── AiRecordResponseDto.java  # 클라이언트 응답
+│   │       ├── StatsResponse.java
+│   │       ├── DailyStatsResponse.java
+│   │       ├── DefectDistributionResponse.java
+│   │       └── ErrorResponse.java        # 통합 에러 형식
+│   ├── entity/
+│   │   └── WaferImageEntity.java
+│   ├── enums/
+│   │   ├── DefectType.java               # 9-class enum
+│   │   ├── UploadSource.java             # MANUAL/CRONJOB/SIMULATOR
+│   │   └── ProcessingStatus.java         # COMPLETED/PENDING/FAILED
+│   ├── exception/
+│   │   ├── AiRequestSendException.java
+│   │   ├── AiServerException.java
+│   │   ├── FileProcessingException.java
+│   │   ├── InvalidAiResponseException.java
+│   │   └── GlobalExceptionHandler.java   # @RestControllerAdvice
+│   ├── repository/
+│   │   └── WaferImageRepository.java     # JPA + 통계 쿼리
+│   ├── service/
+│   │   ├── AiAnalysisService.java        # FastAPI 호출 + CB
+│   │   ├── WaferImageService.java        # 오케스트레이션 로직
+│   │   ├── StatsService.java             # 통계 집계
+│   │   ├── NotificationService.java      # WebSocket + Slack
+│   │   └── StorageService.java           # MinIO 업/다운로드
+│   └── util/
+│       ├── ImageFileValidator.java
+│       └── MinIOUploader.java               
+├── src/main/resources/
+│   ├── application.yml
+│   └── application-k8s.yml               # k8s 프로파일
+├── Dockerfile
+└── build.gradle
+```
+
+---
+
+### Helm Charts / GitOps Repo
+
+```bash
+helm-charts/
+├── wafer-system/
+│   └── Chart.yaml
+├── fastapi-ai/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   └── templates/
+│       ├── deployment.yaml      # taint/toleration, 3 replicas
+│       ├── service.yaml
+│       ├── hpa.yaml
+│       ├── networkpolicy.yaml   # application namespace만 허용
+│       └── secret.yaml
+├── backend/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   └── templates/
+│       ├── deployment.yaml
+│       ├── service.yaml
+│       ├── ingress.yaml
+│       └── configmap.yaml
+├── frontend/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   └── templates/
+│       ├── deployment.yaml
+│       ├── service.yaml
+│       └── ingress.yaml
+├── mysql/
+│   ├── Chart.yaml
+│   ├── values.yaml
+│   └── templates/
+│       ├── statefulset.yaml
+│       ├── pvc.yaml
+│       ├── service.yaml
+│       ├── secret.yaml
+│       └── networkpolicy.yaml
+├── minio/
+│   └── templates/
+├── monitoring/
+│   ├── prometheus/
+│   └── grafana/
+└── argocd/
+    └── applications/            # Argo CD Application CRDs
+        ├── fastapi-ai.yaml
+        ├── backend.yaml
+        ├── frontend.yaml
+        ├── mysql.yaml
+        ├── minio.yaml
+        └── monitoring.yaml
+```
+
+<br>
+
+---
+
+
+
+
+
+
 ## API Spec
 
 ### Architecture Overview
@@ -274,6 +430,148 @@ none · Center · Donut · Edge-Loc · Edge-Ring · Loc · Near-full · Random �
 <img width="1182" height="996" alt="image" src="https://github.com/user-attachments/assets/c32860b7-3c38-47a3-91d9-432a6df50db4" />
 
 ---
+
+
+## Getting Started
+
+### Hardware (ARM64 / Apple Silicon)
+
+| Node | Spec | Role |
+|---|---|---|
+| **VM-1** | M5 / 32GB / Ubuntu VM | Control Plane + Core Apps (Backend/Frontend/MySQL/ArgoCD) |
+| **VM-2** | M5 / 32GB / Ubuntu VM | Worker (MinIO/Monitoring/GitLab Runner) |
+| **VM-3** | M2 / 16GB / Ubuntu VM | AI Worker (FastAPI 전용) |
+
+> 💡 All nodes are **ARM64**. On x86, adjust image builds with `--platform`.
+
+### Software
+
+| Tool | Version | Purpose |
+|---|---:|---|
+| k3s | v1.29+ | Kubernetes cluster |
+| kubectl | v1.29+ | Cluster CLI |
+| Helm | v3.14+ | Package manager |
+| Argo CD | v2.10+ | GitOps CD |
+| Calico | v3.27+ | CNI / NetworkPolicy |
+| Docker | v24+ | Image build |
+| GitLab | Self-hosted | CI/CD + Registry |
+
+### Accounts & Tokens
+
+- ✅ GitLab Personal Access Token (Registry push 권한)
+- ✅ (Optional) Slack Incoming Webhook URL
+- ✅ TLS 인증서 (Self-signed 또는 발급)
+
+
+> **Upload → Inference → Result** 최소 파이프라인을 빠르게 구동
+
+### 1) k3s Cluster (VM-1 → VM-2/3 Join)
+
+```bash
+# VM-1 (Control Plane)
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="server --cluster-init --flannel-backend=none --disable=traefik --tls-san=<VM1_IP>" sh -
+sudo cat /var/lib/rancher/k3s/server/node-token
+mkdir -p ~/.kube && sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config && sudo chown $(id -u):$(id -g) ~/.kube/config
+
+# VM-2, VM-3 (Worker)
+curl -sfL https://get.k3s.io | K3S_URL="https://<VM1_IP>:6443" K3S_TOKEN="<NODE_TOKEN>" sh -
+```
+
+### 2) Calico CNI
+
+```bash
+kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/calico.yaml
+kubectl get nodes -w
+```
+
+### 3) AI Node Isolation (VM-3)
+
+```bash
+kubectl label nodes vm-3 node-role=ai-serving
+kubectl taint nodes vm-3 ai-serving=true:NoSchedule
+```
+
+### 4) Namespaces
+
+```bash
+kubectl create ns infra
+kubectl create ns storage
+kubectl create ns ai-serving
+kubectl create ns application
+kubectl create ns monitoring
+kubectl create ns gitops
+```
+
+### 5) Storage (MySQL / MinIO)
+
+```bash
+kubectl create secret generic mysql-secret -n storage \
+  --from-literal=root-password=<ROOT_PW> \
+  --from-literal=database=wafer_db \
+  --from-literal=username=wafer_user \
+  --from-literal=password=<USER_PW>
+
+kubectl create secret generic minio-secret -n storage \
+  --from-literal=root-user=minioadmin \
+  --from-literal=root-password=<MINIO_PW>
+
+helm install mysql ./helm-charts/mysql -n storage
+helm install minio ./helm-charts/minio -n storage
+kubectl get pods -n storage -w
+```
+
+### 6) Build & Deploy (FastAPI / Backend / Frontend)
+
+```bash
+# FastAPI (AI Serving)
+cd fastapi-ai-serving
+docker build -t <REGISTRY>/fastapi-ai:latest .
+docker push <REGISTRY>/fastapi-ai:latest
+helm install fastapi-ai ./helm-charts/fastapi-ai -n ai-serving
+
+# Spring Boot (Backend)
+cd ../wafer-backend
+docker build -t <REGISTRY>/backend:latest .
+docker push <REGISTRY>/backend:latest
+helm install backend ./helm-charts/backend -n application
+
+# React (Frontend)
+cd ../frontend
+docker build -t <REGISTRY>/frontend:latest .
+docker push <REGISTRY>/frontend:latest
+helm install frontend ./helm-charts/frontend -n application
+```
+
+### 7) Ingress (TLS + ingress-nginx)
+
+```bash
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+  -keyout tls.key -out tls.crt -subj "/CN=wafer.local/O=wafer"
+
+kubectl create secret tls wafer-tls -n infra --cert=tls.crt --key=tls.key
+
+helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
+helm install ingress-nginx ingress-nginx/ingress-nginx -n infra
+```
+
+### 8) Smoke Test
+
+```bash
+curl -k https://wafer.local/api/health
+curl -k -X POST https://wafer.local/api/images -F "file=@sample_wafer.png" -F "source=MANUAL"
+curl -k https://wafer.local/api/images?page=0&size=5
+```
+
+<br>
+
+---
+
+
+
+
+
+---
+
 
 ## References
 <br>
