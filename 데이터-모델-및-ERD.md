@@ -14,7 +14,7 @@
 
 | 구분 | 테이블 | 목적 |
 |---|---|---|
-| Core | `wafer_image` | 업로드된 웨이퍼 이미지의 추론 결과/메타데이터 저장 (서비스 핵심) |
+| Core | `wafer_image` | 업로드된 웨이퍼 이미지의 추론 결과/메타데이터 저장 |
 | Reference | `defect_class` | 9-class 라벨 정의 및 불량 여부 기준 제공 |
 | Reference | `model_info` | 모델 버전 관리(배포 시각/상태) 및 운영 추적 |
 | Aggregate | `daily_stats` | 일별 KPI 집계(대시보드/통계 API 가속) |
