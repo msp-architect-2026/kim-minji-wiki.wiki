@@ -1,76 +1,23 @@
 # 🏠 Home
+<p align="center">
+<img src="https://img.shields.io/badge/SpringBoot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white"/>
+<img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
+<img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB"/>
+<img src="https://img.shields.io/badge/k3s-FFC61C?style=for-the-badge&logo=kubernetes&logoColor=black"/>
+<img src="https://img.shields.io/badge/Helm-0F1689?style=for-the-badge&logo=helm&logoColor=white"/>
+<img src="https://img.shields.io/badge/ArgoCD-FE5D26?style=for-the-badge&logo=argo&logoColor=white"/>
+<img src="https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=prometheus&logoColor=white"/>
+<img src="https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=grafana&logoColor=white"/>
+</p>
 
-> 반도체 웨이퍼 불량 분류 AI 서비스를  
-> 멀티노드 k3s 기반 온프레미스 환경에서 운영하기 위한  
-> GitOps 중심 인프라 설계 및 구현 문서
 
----
+(데모 스크린샷 추가 예정)
 
-## 📌 프로젝트 개요
 
-웨이퍼 이미지를 업로드하면,  
-딥러닝 모델이 불량 유형을 자동 분류하고 결과를 저장합니다.
+<br> 
 
-이 추론 서비스를 멀티노드 k3s 환경에서 안정적으로 운영하기 위해  
-GitOps 기반 배포 구조와 서비스 분리 아키텍처로 설계된  
-온프레미스 AI 인프라 플랫폼입니다.
 
----
+> 9-Class Wafer Defect AI Infrastructure Multi-Node k3s · GitOps · On-Prem
 
-## 🗂 문서 구조
 
-### 📌 1. 프로젝트
-- [[프로젝트 소개]]
-- [[기술 스택 선정 근거]]
-- [[요구사항 및 제약]]
-- [[아키텍처]]
-- [[로드맵]]
-- [[설치 가이드]]
 
----
-
-### 📝 2. 기획 문서
-- [[문제 정의]]
-- [[타겟 및 유저 스토리]]
-- [[비즈니스 시나리오]]
-- [[기능 정의서]]
-- [[화면 설계서]]
-- [[운영 시나리오]]
-
----
-
-### ⚙️ 3. 기술 문서
-- [[개발 환경]]
-- [[API 명세]]
-- [[데이터 모델 및 ERD]]
-- [[설계서]]
-- [[배포 구조]]
-- [[환경 설정]]
-- [[관측 및 모니터링]]
-- [[보안 정책]]
-- [[성능 및 확장 전략]]
-- [[트러블슈팅]]
-
----
-
-### 🛡️ 4. 운영
-- [[장애 대응 절차서]]
-- [[릴리즈 기록]]
-- [[백업 및 복구]]
-- [[리소스 및 비용 관리]]
-
----
-
-### 📂 5. 프로세스
-- [[회의록 및 피드백]]
-- [[스프린트 회고]]
-- [[작업 규칙]]
-
----
-
-## 🚀 빠른 이동
-
-- 🔧 배포부터 보고 싶다면 → [[설치 가이드]]
-- 🏗 전체 구조를 이해하고 싶다면 → [[아키텍처]]
-- 📡 API 확인 → [[API 명세]]
-- 🛠 장애 대응 → [[장애 대응 절차서]]
