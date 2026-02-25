@@ -76,5 +76,9 @@ X-Request-ID | UUID v4 | Request tracing (auto-generated)
 
 <details> <summary><h3>2. 공통 모델 및 규칙</h3></summary>
 
+### 날짜/시간 포맷
+* API 응답의 시간 필드는 ISO 8601(UTC) 사용
+
+`"createdAt": "2025-02-22T14:30:00.000Z"`
 
 
