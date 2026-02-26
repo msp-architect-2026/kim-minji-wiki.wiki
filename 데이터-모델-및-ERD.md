@@ -12,6 +12,8 @@
 
 ## ▍구성 요약
 
+<br>
+
 | 구분 | 테이블 | 목적 |
 |---|---|---|
 | Core | `wafer_image` | 업로드된 웨이퍼 이미지의 추론 결과/메타데이터 저장 |
@@ -20,9 +22,13 @@
 | Aggregate | `daily_stats` | 일별 KPI 집계(대시보드/통계 API 가속) |
 | Aggregate | `overall_stats` | 전체 KPI 캐시(단일 레코드, 빠른 통계 제공) |
 
+<br>
+
 ---
 
 ## ▍설계 의도
+
+<br>
 
 | 관계 | 설명 | 활용 목적 |
 |---|---|---|
@@ -30,9 +36,13 @@
 | `wafer_image.model_version` → `model_info.model_version` | 추론에 사용된 모델 버전 참조 | 운영 추적(어떤 모델로 추론됐는지) |
 | `overall_stats.model_version` → `model_info.model_version` | 현재 활성(또는 기준) 모델 버전 참조 | 대시보드 표시/운영 관리 |
 
+<br>
+
 ---
 
 ## ▍테이블 상세 정의
+
+<br>
 
 <details>
 <summary><h3>1) wafer_image (Core)</h3></summary>
@@ -82,6 +92,8 @@
 - `GET /api/images`
 - `GET /api/images/{id}`
 - `DELETE /api/images/{id}`
+
+<br>
 
 </details>
 
@@ -193,11 +205,17 @@
 - 매 추론 완료 시 갱신 또는 주기적 집계(운영 선택)
 - `GET /api/images/stats`의 즉시 응답 목적
 
+<br>
+
 </details>
+
+<br>
 
 ---
 
 ## ▍데이터 흐름과 저장 위치
+
+<br>
 
 | 단계 | 저장/조회 대상 | 저장소 |
 |---:|---|---|
@@ -206,9 +224,13 @@
 | 3 | 라벨/모델 참조 정보 | MySQL (`defect_class`, `model_info`) |
 | 4 | 대시보드 통계 캐시 | MySQL (`daily_stats`, `overall_stats`) |
 
+<br>
+
 ---
 
 ## ▍설계 원칙
+
+<br>
 
 | 원칙 | 적용 내용 |
 |---|---|
@@ -217,4 +239,5 @@
 | 통계 집계 캐시 제공 | 대시보드/통계 API를 안정적으로 제공 |
 | 운영 메타데이터 포함 | 추론 시간/상태/버전 기록으로 장애 분석 가능 |
 
----
+<br>
+
