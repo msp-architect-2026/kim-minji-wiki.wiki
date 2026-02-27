@@ -8,7 +8,7 @@
 - [기술 스택 선정 근거](https://github.com/msp-architect-2026/kim-minji/wiki/Tech-Stack-Rationale)
 - [요구사항 및 제약](https://github.com/msp-architect-2026/kim-minji/wiki/Requirements-and-Constraints)
 - [아키텍처](https://github.com/msp-architect-2026/kim-minji/wiki/Architecture)
-- [AI 모델 설계 및 학습 전략] 
+- [AI 모델 설계 및 학습 전략](https://github.com/msp-architect-2026/kim-minji/wiki/AI-Model-Architecture-&-Training-Strategy)
 - [로드맵](https://github.com/msp-architect-2026/kim-minji/wiki/Roadmap)
 - [설치 가이드](https://github.com/msp-architect-2026/kim-minji/wiki/Installation-Guide)
 
