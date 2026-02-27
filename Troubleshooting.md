@@ -1,4 +1,23 @@
 
+
+## 0. 트러블슈팅 바로가기
+
+<br>
+
+| 영역 | 링크 | 포함 범위 |
+|---|---|---|
+| 🧱 인프라 | [Kubernetes](https://github.com/msp-architect-2026/kim-minji/wiki/Kubernetes) | Ingress / DNS / NetworkPolicy / k3s / 노드 |
+| 🧪 파이프라인 | [GitLab CI, ArgoCD](https://github.com/msp-architect-2026/kim-minji/wiki/GitLab-CI,-ArgoCD) | Runner / Registry / Deploy / Sync / Rollback |
+| 🧩 애플리케이션 | [Spring Boot (Application)](https://github.com/msp-architect-2026/kim-minji/wiki/Spring-Boot-(Application)) | API / WebSocket / 오류코드 / 성능 |
+| 🤖 AI | [FastAPI (AI Serving)](https://github.com/msp-architect-2026/kim-minji/wiki/FastAPI-(AI-Serving)) | 모델 로딩 / 추론 지연 / OOM / 버전 |
+| 🗄️ 스토리지 | [Storage (MySQL, MinIO)](https://github.com/msp-architect-2026/kim-minji/wiki/Storage(MySQL,MinIO)) | DB 연결 / 업로드 / Presigned URL / 권한 |
+| 📈 모니터링 | [monitoring](https://github.com/msp-architect-2026/kim-minji/wiki/monitoring) | Prometheus / Grafana / Alert / Scrape |
+
+<br>
+
+---
+
+
 ## 1. 트러블슈팅 작성 원칙
 
 <br>
