@@ -4,7 +4,7 @@
 ---
 
 # 📌 1. 프로젝트
-- [[프로젝트 소개]]
+- [프로젝트 소개](https://github.com/msp-architect-2026/kim-minji/wiki/project-introduction)
 - [[기술 스택 선정 근거]]
 - [[요구사항 및 제약]]
 - [[아키텍처]]
