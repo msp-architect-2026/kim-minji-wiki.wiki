@@ -1,7 +1,4 @@
 
-
-
-
 <br>
 
 | 영역 | 링크 | 포함 범위 |
@@ -13,12 +10,13 @@
 | 🗄️ 스토리지 | [Storage (MySQL, MinIO)](https://github.com/msp-architect-2026/kim-minji/wiki/Storage(MySQL,MinIO)) | DB 연결 / 업로드 / Presigned URL / 권한 |
 | 📈 모니터링 | [monitoring](https://github.com/msp-architect-2026/kim-minji/wiki/monitoring) | Prometheus / Grafana / Alert / Scrape |
 
+
 <br>
 
 ---
 
-
-## 1. 트러블슈팅 작성 원칙
+<details>
+<summary><h3>1. 트러블슈팅 작성 원칙</h3></summary>
 
 <br>
 
@@ -30,15 +28,14 @@
 | 회고 포함 | 재발 방지 방안 명시 |
 | 명령어 기록 | 실제 사용한 kubectl/log 명령 포함 |
 
+<br>
 
+</details>
 
 <br>
 
----
-
-
-
-## 2. 트러블슈팅 분류 체계
+<details>
+<summary><h3>2. 트러블슈팅 분류 체계</h3></summary>
 
 <br>
 
@@ -54,9 +51,12 @@
 
 <br>
 
----
+</details>
 
-## 3. 트러블슈팅 기록 템플릿
+<br>
+
+<details>
+<summary><h3>3. 트러블슈팅 기록 템플릿</h3></summary>
 
 > 아래 템플릿을 복사하여 각 이슈별로 작성한다.
 
@@ -103,70 +103,14 @@
 
 <br>
 
----
-
-## 4. 계층별 트러블슈팅 영역 (미작성 상태)
-
-> 아래 영역은 실제 사례 발생 시 채워넣는다.
+</details>
 
 <br>
 
-### ▍Kubernetes / 클러스터 레벨
 
-- (예시) Pod CrashLoopBackOff
-- (예시) HPA 미동작
-- (예시) Node NotReady
-- (예시) PVC Mount 실패
 
-<br>
-
-### ▍GitLab CI / ArgoCD (GitOps)
-
-- (예시) Docker Build 실패
-- (예시) Multi-Arch 이미지 오류
-- (예시) ArgoCD Sync 실패
-- (예시) Helm Template 오류
-
-<br>
-
-### ▍Spring Boot (Application)
-
-- (예시) DB 연결 실패
-- (예시) Circuit Breaker Open
-- (예시) WebSocket 연결 오류
-- (예시) 파일 업로드 실패
-
-<br>
-
-### ▍FastAPI (AI Serving)
-
-- (예시) 모델 로딩 실패
-- (예시) `/predict` 500 오류
-- (예시) inference timeout
-- (예시) HPA 확장 반복
-
-<br>
-
-### ▍Storage (MySQL / MinIO)
-
-- (예시) MySQL Connection Refused
-- (예시) Deadlock
-- (예시) MinIO Access Denied
-- (예시) 객체 업로드 실패
-
-<br>
-
-### ▍Monitoring
-
-- (예시) Prometheus Target Down
-- (예시) Grafana Dashboard 오류
-- (예시) Metrics 미수집
-
-<br>
-
----
-
-## 5. 장애 심각도 등급 정의
+<details>
+<summary><h3>4. 장애 심각도 등급 정의</h3></summary>
 
 <br>
 
@@ -179,9 +123,12 @@
 
 <br>
 
----
+</details>
 
-## 6. 명령어 기록 영역 (공통 참고)
+<br>
+
+<details>
+<summary><h3>5. 명령어 기록 영역 (공통 참고)</h3></summary>
 
 <br>
 
@@ -193,5 +140,8 @@
 | HPA 확인 | `kubectl get hpa -n ai-serving` |
 | 이벤트 확인 | `kubectl get events -A` |
 
+<br>
+
+</details>
 
 <br>
