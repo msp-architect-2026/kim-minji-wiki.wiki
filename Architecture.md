@@ -136,7 +136,7 @@ Kubernetes 내부 네트워크를 통해 유기적으로 연결된다.
 
 
 <details>
-<summary><h3>Model Ownership & Deployment Policy</h3></summary>
+<summary><h3>모델 소유 및 배포</h3></summary>
 
 | 구분 | 정책 |
 |------|------|
@@ -156,6 +156,8 @@ Kubernetes 내부 네트워크를 통해 유기적으로 연결된다.
 <br>
 
 </details>
+
+<br>
 
 <details>
 <summary><h3>Inference Execution Boundary</h3></summary>
@@ -177,8 +179,10 @@ Kubernetes 내부 네트워크를 통해 유기적으로 연결된다.
 
 </details>
 
+<br>
+
 <details>
-<summary><h3>Model Lifecycle Management</h3></summary>
+<summary><h3>모델 Lifecycle 관리</h3></summary>
 
 | 단계 | 관리 방식 |
 |------|------------|
@@ -200,7 +204,7 @@ Kubernetes 내부 네트워크를 통해 유기적으로 연결된다.
 ---
 
 
-
+<br>
 
 
 
