@@ -56,17 +56,17 @@
 ┌─────────────────────────────────────────────────────────────────┐
 │                   On-Premise Cluster                            │
 │                                                                 │
-│   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐       │
-│   │    Node 1    │   │    Node 2    │   │    Node 3    │       │
-│   │ Control Plane│   │    Worker    │   │  AI Worker   │       │
-│   │              │   │              │   │  (Tainted)   │       │
-│   │ - k3s server │   │ - k3s agent  │   │ - k3s agent  │       │
-│   │ - Ingress    │   │ - MySQL      │   │ - FastAPI    │       │
-│   │ - Spring Boot│   │ - MinIO      │   │ - HPA        │       │
-│   │ - React      │   │ - Prometheus │   │              │       │
-│   │ - ArgoCD     │   │ - Grafana    │   │              │       │
-│   │              │   │ - GL Runner  │   │              │       │
-│   └──────────────┘   └──────────────┘   └──────────────┘       │
+│   ┌──────────────┐   ┌──────────────┐   ┌──────────────┐        │
+│   │    Node 1    │   │    Node 2    │   │    Node 3    │        │
+│   │ Control Plane│   │    Worker    │   │  AI Worker   │        │
+│   │              │   │              │   │  (Tainted)   │        │
+│   │ - k3s server │   │ - k3s agent  │   │ - k3s agent  │        │
+│   │ - Ingress    │   │ - MySQL      │   │ - FastAPI    │        │
+│   │ - Spring Boot│   │ - MinIO      │   │ - HPA        │        │
+│   │ - React      │   │ - Prometheus │   │              │        │
+│   │ - ArgoCD     │   │ - Grafana    │   │              │        │
+│   │              │   │ - GL Runner  │   │              │        │
+│   └──────────────┘   └──────────────┘   └──────────────┘        │
 └─────────────────────────────────────────────────────────────────┘
 ```
 
@@ -482,15 +482,15 @@ readinessProbe:
 ┌──────────────────────────────────────────────────────┐
 │                  Kubernetes Cluster                  │
 │                                                      │
-│  ┌──────────┐  ┌──────────┐  ┌───────────────────┐  │
-│  │  infra   │  │  gitops  │  │    application    │  │
-│  │ (Ingress)│  │ (ArgoCD) │  │ (React+SpringBoot)│  │
-│  └──────────┘  └──────────┘  └───────────────────┘  │
+│  ┌──────────┐  ┌──────────┐  ┌───────────────────┐   │
+│  │  infra   │  │  gitops  │  │    application    │   │
+│  │ (Ingress)│  │ (ArgoCD) │  │ (React+SpringBoot)│   │
+│  └──────────┘  └──────────┘  └───────────────────┘   │
 │                                                      │
-│  ┌────────────────┐  ┌─────────┐  ┌─────────────┐   │
-│  │  ai-serving    │  │ storage │  │  monitoring │   │
-│  │ (FastAPI+HPA)  │  │(DB+Obj) │  │ (Prom+Graf) │   │
-│  └────────────────┘  └─────────┘  └─────────────┘   │
+│  ┌────────────────┐  ┌─────────┐  ┌─────────────┐    │
+│  │  ai-serving    │  │ storage │  │  monitoring │    │
+│  │ (FastAPI+HPA)  │  │(DB+Obj) │  │ (Prom+Graf) │    │
+│  └────────────────┘  └─────────┘  └─────────────┘    │
 └──────────────────────────────────────────────────────┘
 ```
 
@@ -577,9 +577,7 @@ kubectl label namespace monitoring    kubernetes.io/metadata.name=monitoring
   (추론 결과 저장)
 ```
 
-> **현재 상태 (리팩토링 전):** AWS S3 → MinIO 전환 작업 중  
-> **리팩토링 전 코드**는 `S3Uploader.java`가 AWS SDK로 S3에 직접 업로드하는 구조이다.  
-> **리팩토링 후** MinIO의 S3 호환 API를 활용하여 동일 코드 최소 변경으로 전환한다.
+
 
 <br>
 
@@ -784,16 +782,14 @@ k3s 기본 제공 `local-path-provisioner`를 사용하여 동적 PVC 프로비�
 
 본 인프라는 Zero-Trust 원칙에 따라 4가지 보안 레이어를 적용한다.
 
-```
-┌────────────────────────────────────────────────┐
-│              Security Layers                   │
-│                                                │
-│  Layer 1: TLS Termination (Ingress)            │
-│  Layer 2: RBAC (ServiceAccount 최소 권한)       │
-│  Layer 3: NetworkPolicy (Pod 간 통신 제어)      │
-│  Layer 4: Sealed Secrets (암호화된 민감정보)    │
-└────────────────────────────────────────────────┘
-```
+
+
+| Security Layers | 내용 |
+|---|---|
+| Layer 1 | TLS Termination (Ingress) |
+| Layer 2 | RBAC (ServiceAccount 최소 권한) |
+| Layer 3 | NetworkPolicy (Pod 간 통신 제어) |
+| Layer 4 | Sealed Secrets (암호화된 민감정보) |
 
 <br>
 
@@ -1114,11 +1110,11 @@ strategy:
       ▼
 ┌─────────────────────────────┐
 │      GitLab CI              │
-│  1. 코드 빌드 & 테스트       │
-│  2. Docker 이미지 빌드       │
+│  1. 코드 빌드 & 테스트          │
+│  2. Docker 이미지 빌드         │
 │  3. GitLab Registry Push    │
-│  4. Helm values 이미지 태그 │
-│     자동 업데이트           │
+│  4. Helm values 이미지 태그    │
+│     자동 업데이트               │
 └──────────────┬──────────────┘
                │ values.yaml 변경 Push
                ▼
