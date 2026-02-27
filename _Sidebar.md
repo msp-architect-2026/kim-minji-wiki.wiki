@@ -34,12 +34,12 @@
 - [보안 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Security-Policy)
 - [성능 및 확장 전략](https://github.com/msp-architect-2026/kim-minji/wiki/Performance-and-Scalability-Strategy)
 - [트러블슈팅](https://github.com/msp-architect-2026/kim-minji/wiki/Troubleshooting)
-  - [Kubernetes / 클러스터 레벨](https://github.com/msp-architect-2026/kim-minji/wiki/Kubernetes)
-  - [GitLab CI / ArgoCD (GitOps)](https://github.com/msp-architect-2026/kim-minji/wiki/GitLab-CI,-ArgoCD)
-  - [Spring Boot (Application)](https://github.com/msp-architect-2026/kim-minji/wiki/Spring-Boot-(Application))
-  - [FastAPI (AI Serving)](https://github.com/msp-architect-2026/kim-minji/wiki/FastAPI-(AI-Serving))
-  - [Storage (MySQL / MinIO)](https://github.com/msp-architect-2026/kim-minji/wiki/Storage(MySQL,MinIO))
-  - [Monitoring](https://github.com/msp-architect-2026/kim-minji/wiki/monitoring)
+  - [인프라](https://github.com/msp-architect-2026/kim-minji/wiki/Kubernetes)
+  - [파이프라인](https://github.com/msp-architect-2026/kim-minji/wiki/GitLab-CI,-ArgoCD)
+  - [애플리케이션](https://github.com/msp-architect-2026/kim-minji/wiki/Spring-Boot-(Application))
+  - [AI](https://github.com/msp-architect-2026/kim-minji/wiki/FastAPI-(AI-Serving))
+  - [데이터](https://github.com/msp-architect-2026/kim-minji/wiki/Storage(MySQL,MinIO))
+  - [모니터링](https://github.com/msp-architect-2026/kim-minji/wiki/monitoring)
 
 ---
 
