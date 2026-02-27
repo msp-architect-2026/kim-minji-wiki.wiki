@@ -47,5 +47,7 @@
 
 # 📂 5. 프로세스
 - [회의록 및 피드백](https://github.com/msp-architect-2026/kim-minji/wiki/Meeting-Notes-and-Feedback)
+  - [1주차 회의록]
+  - [2주차 회의록]
 - [스프린트 회고](https://github.com/msp-architect-2026/kim-minji/wiki/Sprint-Retrospective)
 - [작업 규칙](https://github.com/msp-architect-2026/kim-minji/wiki/Working-Guidelines)
