@@ -119,6 +119,93 @@ Kubernetes 내부 네트워크를 통해 유기적으로 연결된다.
 
 ---
 
+
+
+
+## ▍AI 추론 인프라 아키텍처
+
+> 본 시스템은 외부 AI API(OpenAI, SaaS 기반 모델 등)를 사용하지 않으며  
+> 모든 추론은 온프레미스 클러스터 내부에서 자체 학습 모델로 수행된다.
+
+<br>
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e37f679b-106c-47f8-a7c7-8876c58e53a6" width="80%" />
+</p>
+
+
+<details>
+<summary><h3>Model Ownership & Deployment Policy</h3></summary>
+
+| 구분 | 정책 |
+|------|------|
+| 모델 출처 | 자체 학습한 CNN 9-Class 모델 |
+| 외부 API 호출 | ❌ 사용하지 않음 |
+| SaaS 모델 의존성 | ❌ 없음 |
+| 모델 아티팩트 | 내부 Registry 관리 |
+| 배포 방식 | FastAPI 컨테이너 이미지에 모델 포함 |
+
+### 설계 의도
+
+- 제조 데이터 외부 유출 차단
+- 네트워크 단절 환경에서도 추론 가능
+- 모델 버전 GitOps 기반 관리
+- 인프라 중심 AI 운영 구조 검증
+
+<br>
+
+</details>
+
+<details>
+<summary><h3>Inference Execution Boundary</h3></summary>
+
+| 항목 | 설명 |
+|------|------|
+| 통신 범위 | Kubernetes Cluster 내부 통신 |
+| 호출 경로 | Spring Boot → FastAPI |
+| 외부 네트워크 | 사용하지 않음 |
+| NetworkPolicy | Namespace 단위 접근 제한 |
+
+### 보안 관점 효과
+
+- 외부 SaaS 호출 경로 제거
+- 데이터 전송 범위 최소화
+- 내부 트래픽 기반 추론 구조 유지
+
+<br>
+
+</details>
+
+<details>
+<summary><h3>Model Lifecycle Management</h3></summary>
+
+| 단계 | 관리 방식 |
+|------|------------|
+| 학습 | 내부 환경에서 CNN 학습 |
+| 버전 관리 | Git 기반 모델 버전 태깅 |
+| 빌드 | Docker Image에 모델 포함 |
+| 배포 | Helm + ArgoCD 선언형 배포 |
+| 확장 | HPA 기반 AI Serving 확장 |
+
+### 확장 고려사항
+
+- GPU 노드 추가 시 AI Namespace 확장 가능
+- 모델 교체 시 이미지 태그 변경만으로 롤링 업데이트 가능
+
+<br>
+
+</details>
+
+---
+
+
+
+
+
+
+
+
 ## ▍어플리케이션 흐름 아키텍처
 
 > 실제 요청 처리 및 AI 추론 흐름
