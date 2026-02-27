@@ -1,8 +1,8 @@
 ## AI 모델 설계 및 학습 전략
 
-> 본 섹션은 **웨이퍼 결함 9-Class 분류 모델**의 설계 의도, 데이터/전처리, 학습 전략, 평가 기준, 배포/버전관리까지  
-> “운영 중심 AI 인프라 프로젝트” 관점에서 재현 가능하게 정리한다.  
-> (※ 본 프로젝트는 모델 성능 연구보다 **클러스터 내부 Self-Hosted Inference 운영 검증**에 초점을 둔다.)
+> 본 섹션은 웨이퍼 결함 9-Class 분류 모델의 성능 근거와 설계 의도를 함께 제시하여  
+> 모델의 신뢰성과 운영 적합성을 동시에 설명한다.  
+> (※ 본 프로젝트는 모델 성능 경쟁이 아니라 **운영 가능한 AI 인프라 검증**에 초점을 둔다.)
 
 ---
 
@@ -12,15 +12,13 @@
 <br>
 
 ### ▍목표
-웨이퍼 맵 이미지(wafer map)를 입력으로 받아 **9가지 결함 유형을 자동 분류**하고,  
-예측 결과(클래스)와 신뢰도(confidence)를 반환한다.
+웨이퍼 맵 이미지(wafer map)를 입력으로 받아  
+총 **9가지 결함 유형을 자동 분류**하고 예측 확률을 제공한다.
 
-<br>
-
-### ▍산출물(운영 관점)
-- 분류 결과: `prediction` (string)
-- 신뢰도: `confidence` (0~1 float)
-- (선택) 추론 메타데이터: `model_version`, `inference_time_ms`, `request_id`
+### ▍산출물
+- `prediction`: 결함 유형 (string)
+- `confidence`: 예측 확률 (0~1 float)
+- `model_version`, `request_id`
 
 <br>
 
@@ -28,16 +26,20 @@
 
 <br>
 
+
 <details>
 <summary><h3>2. Dataset & Label Definition</h3></summary>
 
 <br>
 
 ### ▍Dataset
-- 공개 웨이퍼 맵 데이터셋 **WM-811K(LSWMD)** 기반
-- 실제 공정 데이터/실물 장비가 없으므로, 디지털 트윈 기반 시나리오에 적합한 공개 데이터셋으로 검증한다.
+<img width="600" height="277" alt="image" src="https://github.com/user-attachments/assets/069797e5-f438-4ae0-bb09-4dfc93dd6f9c" />
 
-### ▍9-Class (Output Space)
+- 공개 웨이퍼 맵 데이터셋 **WM-811K (LSWMD)** 기반
+- 실제 제조 공정 환경을 가정한 시뮬레이션 검증용 데이터
+
+### ▍Output Classes (9-Class)
+
 - Center
 - Donut
 - Edge-Loc
@@ -48,9 +50,9 @@
 - Scratch
 - None (정상)
 
-### ▍주의사항(데이터 특성)
-- 클래스 불균형(imbalance) 가능성이 높음  
-  → 학습 시 class weight / resampling / 지표 선택을 통해 왜곡을 줄이는 전략을 포함한다.
+### ▍데이터 특성
+- 클래스 불균형 존재 가능  
+→ 학습 시 class weight 및 평가 지표 보정 전략 고려
 
 <br>
 
@@ -59,30 +61,82 @@
 <br>
 
 <details>
-<summary><h3>3. Input Spec & Preprocessing (Serving-Consistent)</h3></summary>
+<summary><h3>3. Training Results & Model Validation</h3></summary>
 
 <br>
 
-본 프로젝트는 “학습-서빙 불일치(Training/Serving Skew)”를 방지하기 위해  
-**서빙 코드와 동일한 입력 스펙/전처리를 학습에도 그대로 적용**하는 것을 원칙으로 한다.
+### ▍Training / Validation Accuracy
 
-### ▍Input Spec
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/dabfd0da-d9f1-4537-ac45-e737e343d868" width="40%" />
+</p>
+
+모델이 데이터 패턴을 충분히 학습했음을 확인
+
+- 약 15 epoch 이내 빠른 수렴
+- 최종 Accuracy 약 **99% 수준**
+- Validation Accuracy 안정적 유지
+- 과적합 징후 없음
+
+
+
+<br>
+
+### ▍Training / Validation Loss
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/a25e2f22-10e9-45ce-bb95-e67dffa35f20" width="40%" />
+</p>
+
+모델 최적화가 정상적으로 진행되었음을 의미
+
+- 초기 Loss 급격히 감소 후 안정화
+- Validation Loss 낮은 수준 유지
+- 학습 과정 전반적으로 안정적
+
+
+
+<br>
+
+### ▍Performance Summary
+
+서비스 환경 적용 가능한 수준의 성능 검증 완료
+
+- 최종 정확도: 약 **99%**
+- 안정적인 수렴 곡선
+- 높은 일반화 성능 확보
+
+
+<br>
+
+</details>
+
+<br>
+
+<details>
+<summary><h3>4. Input Spec & Preprocessing</h3></summary>
+
+<br>
+
+### ▍Input Specification
 - Size: **26 × 26**
 - Channel: **RGB (3-channel)**
-- Range: **0 ~ 1** (pixel / 255)
-
-
+- Normalization: **0 ~ 1 (pixel / 255)**
 
 ### ▍Preprocessing Pipeline
-1) 이미지 로드  
-2) RGB 변환  
-3) 26×26 리사이즈  
-4) `/255.0` 정규화  
-5) 배치 차원 추가 `(1, 26, 26, 3)`
 
-> 설계 의도:  
-> - 입력이 작아 **CPU 추론 지연을 최소화**  
-> - ARM64 온프레미스 환경에서 **경량/안정적 서빙**에 최적
+학습과 서빙 환경 동일 전처리 적용  
+→ Training / Serving Skew 방지
+
+1. 이미지 로드
+2. RGB 변환
+3. 26×26 리사이즈
+4. 정규화 (/255)
+5. 배치 차원 추가
+
+
 
 <br>
 
@@ -91,156 +145,107 @@
 <br>
 
 <details>
-<summary><h3>4. Model Architecture (CNN for Small Image)</h3></summary>
+<summary><h3>5. Model Architecture</h3></summary>
 
 <br>
 
-### ▍Architecture Rationale
-- 26×26 소형 이미지에서 결함 패턴은 **국소적 특징(local feature)** 중심  
-
-- CNN은 합성곱 기반 지역 특징 추출에 강하고, 연산량이 비교적 낮아 **CPU 기반 실시간 추론**에 적합
-
-
+### ▍설계 방향
+- 소형 이미지 패턴 인식에 최적화된 CNN 구조
+- CPU 기반 실시간 추론 가능하도록 경량화
+- 과도한 파라미터 사용 최소화
 
 ### ▍High-Level Structure
-아래는 “의도/구성” 관점의 상위 구조이며, 실제 레이어 구성은 추론 파일(.h5)에 저장된다.
 
 ```text
-Input(26x26x3)
-  → Conv Block (feature extraction)
-  → Pooling / Down-sampling
-  → Conv Block (pattern refinement)
-  → Flatten / Global Pooling
-  → Dense (classification head)
-  → Softmax(9 classes)
+Input (26×26×3)
+ → Convolution Block
+ → Pooling
+ → Convolution Block
+ → Flatten
+ → Dense
+ → Softmax (9 classes)
 ```
 
-### ▍Output Definition
-- Softmax 확률 벡터 p ∈ R^9
 
-- 최종 예측: argmax(p)
+### ▍Output
 
-- confidence: max(p)
+- Softmax 확률 벡터
+
+- argmax 기반 클래스 결정
+
+- confidence = max probability
+
+<br> </details>
+<br>
+
+<details> <summary><h3>6. Training Strategy</h3></summary> <br>
+
+### ▍Loss & Optimizer
+- Loss: Cross Entropy
+
+- Optimizer: Adam
+
+
+### ▍Reproducibility
+- Train / Validation / Test 분리
+- 랜덤 시드 고정 권장
+
+### ▍Generalization Strategy
+
+- Dropout / Regularization
+- Early Stopping 적용 가능
+- 데이터 증강은 제한적으로 적용
 
 <br> </details>
 
 <br>
 
-<details> <summary><h3>5. Training Strategy</h3></summary> <br>
-
-본 프로젝트는 “모델 성능 최대화”보다
-운영 가능한 안정적 모델(재현성/일관성/배포 용이성) 확보를 목표로 한다.
-
-<br>
-
-### ▍Loss / Optimizer (Classification Standard)
-- Loss: Cross Entropy (multi-class classification)
-
-- Optimizer: Adam 계열
-
-<br>
-
-
-
-
-### ▍Data Split (Reproducibility)
-- Train / Validation / Test 분리 권장
-
-- 랜덤 시드(seed) 고정 권장
-→ 동일 실험 재현 및 성능 비교 가능
-
-
-
-### ▍Class Imbalance Handling
-
-아래 중 하나 이상 적용을 권장한다.
-
-- Class Weight 적용
-
-- Over/Under Sampling
-
-- Macro-F1 / Balanced Accuracy 중심 평가
-
-
-
-### ▍Regularization / Generalization
-
-- Dropout / L2 Regularization(필요 시)
-
-- Early Stopping(Validation loss 기준)
-
-- 간단한 증강(회전/노이즈 등)은 “웨이퍼 맵 특성”을 해치지 않는 범위에서 제한적으로 적용
-
-<br> </details>
-
-<br>
-
-
-<details> <summary><h3>6. Model Artifact & Versioning (GitOps-Friendly)</h3></summary> <br>
+<details> <summary><h3>7. Model Artifact & Versioning</h3></summary> <br>
 
 ### ▍Model Format
 
-- TensorFlow/Keras H5 단일 파일 포맷 사용
+TensorFlow / Keras .h5 단일 파일
 
-- 단일 파일 기반으로 컨테이너 이미지에 내장하기 쉬움
+### ▍Version Rule
 
+모델명: wafer_defect_model
 
-### ▍Versioning Rules
+버전: Semantic Versioning (ex. 1.0.0)
 
-- model_name: wafer-cnn
+### ▍운영 관점 의의
 
-- model_version: semver (예: 1.0.0)
+GitOps 배포 시 모델 버전 추적 가능
 
-- 저장 규칙 예시: models/wafer_defect_model_v1.0.0.h5 
-
-
-
-### ▍Why this matters
-
-- ArgoCD/Helm 롤링 업데이트 시 모델 버전이 함께 추적
-
-- 특정 버전에서 오분류/장애 발생 시 즉시 롤백 가능
+문제 발생 시 즉시 롤백 가능
 
 <br> </details>
 
 <br>
 
-<details> <summary><h3>7. Serving Integration (FastAPI Embedded Inference)</h3></summary> <br>
-
-<br> 
+<details> <summary><h3>8. Serving Integration</h3></summary> <br>
 
 ### ▍Serving Policy
 
-- 외부 AI API에 의존하지 않는다.
-
-- 클러스터 내부에서 모델 직접 로드(Self-Hosted Inference) 
-
-- Spring Boot → FastAPI 내부 호출로 추론 수행
-
+- 외부 AI API 사용 없음
+- 클러스터 내부 Self-Hosted Inference
+- Spring Boot → FastAPI 내부 호출
 
 
 ### ▍Inference Flow
 
 1. 이미지 업로드
 
-2. AI Serving(FastAPI)에서 이미지 다운로드/로딩
+2. 전처리 수행
 
-3. 전처리(26×26, /255)
+3. 모델 추론
 
-4. 모델 추론
+4. 결과 반환
 
-5. {prediction, confidence} 반환
-
-
-
-### ▍Confidence-Based Rule
-
-confidence ≥ 0.90 일 때 Slack 알림 트리거
-(운영 시나리오에 따라 임계값 조정 가능)
+### ▍Alert Rule 
+confidence ≥ 0.90 시 알림 트리거 가능
 
 <br> </details>
 
-
 <br>
 
-<br>
+
