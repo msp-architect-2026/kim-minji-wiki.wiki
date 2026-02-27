@@ -4,7 +4,7 @@
 
 <br>
 
-### 🔹 기본 통신 정책
+### ▍기본 통신 정책
 
 | 항목 | 내용 |
 |------|------|
@@ -16,7 +16,7 @@
 
 ---
 
-### 🔹 Base URL 정책
+### ▍Base URL 정책
 
 | 구분 | URL |
 |------|------|
@@ -26,7 +26,7 @@
 
 ---
 
-### 🔹 식별자 / 버전 정책
+### ▍식별자 / 버전 정책
 
 | 항목 | 규칙 |
 |------|------|
@@ -36,7 +36,7 @@
 
 ---
 
-### 🔹 상태 전이 (Image Lifecycle)
+### ▍상태 전이 (Image Lifecycle)
 
 | 단계 | 설명 |
 |------|------|
@@ -51,7 +51,7 @@
 
 ---
 
-### 🔹 파일 업로드 정책
+### ▍파일 업로드 정책
 
 | 항목 | 값 |
 |------|------|
@@ -62,7 +62,7 @@
 
 ---
 
-### 🔹 Resilience 정책
+### ▍Resilience 정책
 
 | 항목 | 설정 |
 |------|------|
@@ -89,7 +89,7 @@
 
 ---
 
-### 📌 POST /predict
+### ▍POST /predict
 
 | 구분 | 내용 |
 |------|------|
@@ -97,7 +97,7 @@
 | Method | POST |
 | Content-Type | application/json |
 
-#### Request Body
+#### ▍Request Body
 
 ```json
 {
@@ -107,7 +107,7 @@
 }
 ```
 
-#### Response (200 OK)
+#### ▍Response (200 OK)
 
 ```json
 {
@@ -121,7 +121,7 @@
 
 ---
 
-### 🔹 Error Codes
+### ▍Error Codes
 
 | HTTP | 의미 |
 |------|------|
@@ -132,7 +132,7 @@
 
 ---
 
-### 📌 Health / Metrics
+### ▍Health / Metrics
 
 | Endpoint | 목적 |
 |----------|------|
@@ -157,7 +157,7 @@
 
 ---
 
-### 📌 POST /api/images
+### ▍POST /api/images
 
 | 항목 | 내용 |
 |------|------|
@@ -165,7 +165,7 @@
 | Method | POST |
 | Content-Type | multipart/form-data |
 
-#### Request Fields
+#### ▍Request Fields
 
 | Field | Type | Required |
 |------|------|----------|
@@ -173,7 +173,7 @@
 | source | string | X |
 | lotId | string | X |
 
-#### Response (201 Created)
+#### ▍Response (201 Created)
 
 ```json
 {
@@ -185,14 +185,14 @@
 
 ---
 
-### 📌 GET /api/images
+### ▍GET /api/images
 
 | 항목 | 내용 |
 |------|------|
 | 목적 | 결과 목록 조회 |
 | Query | page, size |
 
-#### Response
+#### ▍Response
 
 ```json
 {
@@ -205,14 +205,14 @@
 
 ---
 
-### 📌 GET /api/images/{imageId}
+### ▍GET /api/images/{imageId}
 
 | 항목 | 내용 |
 |------|------|
 | 목적 | 단건 조회 |
 | Path Variable | imageId |
 
-#### Response
+#### ▍Response
 
 ```json
 {
@@ -226,7 +226,7 @@
 
 ---
 
-### 📌 GET /api/health
+### ▍GET /api/health
 
 ```json
 { "status": "UP" }
@@ -247,7 +247,7 @@
 | Topic | /topic/predictions |
 | Protocol | STOMP |
 
-#### Payload
+#### ▍Payload
 
 ```json
 {
@@ -272,7 +272,7 @@
 | 조건 | confidence ≥ 0.90 |
 |------|------------------|
 
-#### Payload
+#### ▍Payload
 
 ```json
 {
