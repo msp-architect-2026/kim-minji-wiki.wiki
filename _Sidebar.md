@@ -57,3 +57,4 @@
   - [2주차 회의록](https://github.com/msp-architect-2026/kim-minji/wiki/feedback(2))
 - [스프린트 회고](https://github.com/msp-architect-2026/kim-minji/wiki/Sprint-Retrospective)
 - [작업 규칙](https://github.com/msp-architect-2026/kim-minji/wiki/Working-Guidelines)
+
