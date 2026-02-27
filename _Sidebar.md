@@ -25,7 +25,7 @@
 
 # ⚙️ 3. 기술 문서
 - [개발 환경](https://github.com/msp-architect-2026/kim-minji/wiki/Development-Environment)
-- [AI 모델 설계 및 학습 전략](https://github.com/msp-architect-2026/kim-minji/wiki/AI-Model-Architecture-&-Training-Strategy)
+- [AI 모델 설계](https://github.com/msp-architect-2026/kim-minji/wiki/AI-Model-Architecture-&-Training-Strategy)
 - [API 명세서](https://github.com/msp-architect-2026/kim-minji/wiki/API-Specification)
 - [데이터 모델 및 ERD](https://github.com/msp-architect-2026/kim-minji/wiki/Data-Model-and-ERD)
 - [배포 구조](https://github.com/msp-architect-2026/kim-minji/wiki/Deployment-Architecture)
