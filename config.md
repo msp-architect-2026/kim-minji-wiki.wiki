@@ -177,7 +177,7 @@ MYSQL_USERNAME=root
 MYSQL_PASSWORD=rootpass
 
 # AI 서버
-AI_SERVER_URL=http://localhost:8000
+AI_SERVER_BASE_URL=http://localhost:8000
 ```
 
 <br>
@@ -262,7 +262,7 @@ MYSQL_USERNAME=                        # 로컬 DB 사용자명
 MYSQL_PASSWORD=                        # 로컬 DB 비밀번호
 
 # ── AI 서버 ──────────────────────────────────────────────
-AI_SERVER_URL=http://localhost:8000
+AI_SERVER_BASE_URL=http://localhost:8000
 ```
 
 <br>
@@ -732,7 +732,7 @@ server:
 
 ai:
   server:
-    url: ${AI_SERVER_URL}
+    url: ${AI_SERVER_BASE_URL}
   endpoint:
     predict: /predict-image
 
@@ -822,7 +822,7 @@ spring:
 
 ai:
   server:
-    url: ${AI_SERVER_URL}
+    url: ${AI_SERVER_BASE_URL}
 
 cors:
   allowed-origins: "${CORS_ALLOWED_ORIGINS:https://wafer.local}"
@@ -980,7 +980,7 @@ metadata:
   namespace: application
 data:
   SPRING_PROFILES_ACTIVE: "prod"
-  AI_SERVER_URL: "http://fastapi-service.ai-serving.svc.cluster.local:8000"
+  AI_SERVER_BASE_URL: "http://fastapi-service.ai-serving.svc.cluster.local:8000"
   CORS_ALLOWED_ORIGINS: "https://wafer.local"
 ```
 
@@ -1258,7 +1258,7 @@ image:
 | `MINIO_BUCKET_RAW` | `wafer-raw` | 일반 | ConfigMap |
 | `MINIO_BUCKET_INFERENCE` | `wafer-inference` | 일반 | ConfigMap |
 | `MINIO_BUCKET_ARCHIVE` | `wafer-archive` | 일반 | ConfigMap |
-| `AI_SERVER_URL` | `http://fastapi-service.ai-serving.svc.cluster.local:8000` | 일반 | ConfigMap |
+| `AI_SERVER_BASE_URL` | `http://fastapi-service.ai-serving.svc.cluster.local:8000` | 일반 | ConfigMap |
 | `CORS_ALLOWED_ORIGINS` | `https://wafer.local` | 일반 | ConfigMap |
 
 <br>
