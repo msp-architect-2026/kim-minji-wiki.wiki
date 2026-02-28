@@ -73,7 +73,7 @@
 
 | 규칙 | 예시 |
 |---|---|
-| 대문자 + 언더스코어 | `DB_HOST`, `MINIO_BUCKET` |
+| 대문자 + 언더스코어 | `MYSQL_HOST`, `MINIO_BUCKET_RAW` |
 | 서비스 접두어 사용 | `SPRING_`, `AI_`, `MINIO_` |
 | URL은 명시적 구분 | `*_BASE_URL`, `*_ENDPOINT` |
 | Timeout 단위 포함 | `*_TIMEOUT_MS` |
@@ -108,8 +108,8 @@
 | `LOG_LEVEL` | `INFO` | 로그 레벨 |
 | `AI_SERVING_BASE_URL` | `http://ai-serving.ai-serving.svc.cluster.local:8000` | FastAPI 내부 주소 |
 | `MINIO_ENDPOINT` | `http://minio.storage.svc.cluster.local:9000` | MinIO 내부 주소 |
-| `DB_HOST` | `mysql.storage.svc.cluster.local` | MySQL Host |
-| `DB_PORT` | `3306` | MySQL Port |
+| `MYSQL_HOST` | `mysql.storage.svc.cluster.local` | MySQL Host |
+| `MYSQL_PORT` | `3306` | MySQL Port |
 | `WEBSOCKET_ENDPOINT` | `/ws` | WS 엔드포인트 |
 
 <br>
@@ -118,8 +118,8 @@
 
 | Key | 설명 |
 |---|---|
-| `DB_USERNAME` | MySQL 계정 |
-| `DB_PASSWORD` | MySQL 비밀번호 |
+| `MYSQL_USERNAME` | MySQL 계정 |
+| `MYSQL_PASSWORD` | MySQL 비밀번호 |
 | `MINIO_ACCESS_KEY` | MinIO Access Key |
 | `MINIO_SECRET_KEY` | MinIO Secret Key |
 | `SLACK_WEBHOOK_URL` | Slack 알림 Webhook (옵션) |
@@ -200,7 +200,7 @@
 | 항목 | 설정 위치 | 설명 |
 |---|---|---|
 | Access/Secret Key | Secret | 민감정보 |
-| Bucket 이름 | values / init job | 예: `wafer-images` |
+| Bucket 이름 | values / init job | `wafer-raw`, `wafer-inference`, `wafer-archive` |
 | 정책 | Bucket Policy | 읽기/쓰기 범위 제한 |
 
 <br>
@@ -209,8 +209,9 @@
 
 | Bucket | 용도 |
 |---|---|
-| `wafer-images` | 원본 이미지 저장 |
-| `wafer-exports` | (옵션) 리포트/내보내기 |
+| `wafer-raw` | 원본 이미지 저장 |
+| `wafer-inference` | AI 추론 결과 저장 |
+| `wafer-archive` | 장기 보관/아카이브 |
 
 <br>
 
