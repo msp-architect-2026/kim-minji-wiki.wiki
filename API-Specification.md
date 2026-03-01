@@ -1,3 +1,11 @@
+## ▍Flow Overview (E2E Sequence)
+
+<img width="700" height="804" alt="image" src="https://github.com/user-attachments/assets/34eda611-5d5f-440a-b57f-97803aae652d" />
+
+
+<br>
+<br>
+
 
 <details>
 <summary><h3>0. 공통 규칙</h3></summary>
@@ -75,6 +83,11 @@
 </details>
 
 <br>
+
+
+
+
+
 
 <details>
 <summary><h3>1. AI Serving API (FastAPI)</h3></summary>
