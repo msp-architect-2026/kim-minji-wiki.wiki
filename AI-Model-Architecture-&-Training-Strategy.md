@@ -148,6 +148,10 @@
 
 <br>
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/e37f679b-106c-47f8-a7c7-8876c58e53a6" width="60%" />
+</p>
+
 ### ▍설계 방향
 - 소형 이미지 패턴 인식에 최적화된 CNN 구조
 - CPU 기반 실시간 추론 가능하도록 경량화
