@@ -34,7 +34,7 @@
 ### ▍Dataset
 <img width="600" height="277" alt="image" src="https://github.com/user-attachments/assets/069797e5-f438-4ae0-bb09-4dfc93dd6f9c" />
 
-- 공개 웨이퍼 맵 데이터셋 **WM-811K (LSWMD)** 기반
+- 공개 웨이퍼 맵 데이터셋 **WM-811K (LSWMD)** 기반 [link](https://www.kaggle.com/datasets/qingyi/wm811k-wafer-map)
 - 실제 제조 공정 환경을 가정한 시뮬레이션 검증용 데이터
 
 ### ▍Output Classes (9-Class)
