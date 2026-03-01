@@ -27,6 +27,7 @@ AI 추론 서비스의 실제 운영 가능성을 검증하기 위해 설계되�
 | RAM | 32GB |
 | SSD | 1TB |
 | 아키텍처 | ARM64 Apple Silicon |
+| macOS | Tahoe 26.2 |
 | 용도 | Control Plane + 주요 Worker + CI/CD + 일부 서비스 |
 
 <br>
@@ -41,6 +42,7 @@ AI 추론 서비스의 실제 운영 가능성을 검증하기 위해 설계되�
 | RAM | 16GB |
 | SSD | 512GB |
 | 아키텍처 | ARM64 Apple Silicon |
+| macOS | Sequoia 15.7.4 |
 | 용도 | AI Worker Node 전용 또는 보조 Worker |
 
 <br>
