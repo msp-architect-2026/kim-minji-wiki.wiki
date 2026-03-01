@@ -251,6 +251,35 @@ PoC 범위이지만, 실제 운영을 가정한 **AI 추론 지연, 오류율, �
 
 </details>
 
----
 
 
+<br>
+
+<details>
+<summary><h3>8. 확장 전략 (APM 도입 계획)</h3></summary>
+
+<br>
+
+본 PoC 단계에서는 Metrics + Health 기반 모니터링을 중심으로 구성하였다.
+
+향후 운영 환경 확장 시에는 다음과 같은 APM(Application Performance Monitoring) 체계를 추가하여
+서비스 간 호출 흐름 및 지연 구간을 추적할 수 있도록 확장할 계획이다.
+
+### ▍추가 예정 항목
+
+| 항목 | 목적 |
+|---|---|
+| Distributed Tracing | Spring ↔ AI 호출 구간 추적 |
+| OpenTelemetry 연계 | 표준 기반 트레이싱 확장 |
+| Trace 시각화 (Jaeger/Tempo) | 병목 지점 분석 |
+| Request Correlation ID 통합 | 요청 단위 추적 |
+
+현재 구조는 해당 APM 확장을 고려하여
+Correlation ID 기반 로그 설계를 전제로 한다.
+
+<br>
+
+</details>
+
+
+<br>
