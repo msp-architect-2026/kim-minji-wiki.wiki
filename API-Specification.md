@@ -92,6 +92,7 @@
 <details>
 <summary><h3>1. AI Serving API (FastAPI)</h3></summary>
 
+AI 서버는 imageId를 기반으로 내부 MinIO에서 이미지를 조회한다.
 <br>
 
 | 항목 | 값 |
@@ -101,6 +102,7 @@
 | Base URL | http://ai-serving:8000 |
 
 ---
+
 
 ### ▍POST /predict
 
@@ -114,7 +116,6 @@
 
 ```json
 {
-  "imageUrl": "string",
   "imageId": "uuid",
   "requestId": "optional-string"
 }
@@ -186,13 +187,14 @@
 | source | string | X |
 | lotId | string | X |
 
-#### ▍Response (201 Created)
+#### ▍Response (202 Accepted)
 
 ```json
 {
   "imageId": "uuid",
+  "requestId": "optional-tracking-id",
   "status": "UPLOADED",
-  "uploadedAt": "2026-02-25T10:22:00Z"
+  "message": "Inference scheduled"
 }
 ```
 
