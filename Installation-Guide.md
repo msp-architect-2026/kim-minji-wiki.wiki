@@ -47,7 +47,7 @@ sudo usermod -aG docker $USER
 
 <br>
 
-<br>
+
 
 <details>
 <summary><h3>2.5. Hosts 매핑 (환경 전환)</h3></summary>
