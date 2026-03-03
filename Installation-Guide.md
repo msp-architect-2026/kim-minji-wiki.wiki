@@ -47,6 +47,57 @@ sudo usermod -aG docker $USER
 
 <br>
 
+
+
+<details>
+<summary><h3>2.5. Hosts 매핑 (집/학원 전환)</h3></summary>
+
+<br>
+
+k3s 조인(K3S_URL)과 로컬 도메인(wafer.local) 접속을 안정적으로 유지하기 위해,
+IP를 직접 박지 않고 **호스트명 + /etc/hosts 매핑**으로 환경 변경을 흡수한다.
+
+### ▍노드 IP 매핑 표
+
+| 노드 | 공유기A(192.168.45.0/24) | 공유기B(192.168.0.0/24) |
+|---|---:|---:|
+| k3s-cp1 | 192.168.45.57 | 192.168.0.57 |
+| k3s-w1 | 192.168.45.157 | 192.168.0.157 |
+| k3s-ai1 | 192.168.45.240 | 192.168.0.240 |
+
+<br>
+
+### ▍(필수) 각 노드(특히 Worker)에서 /etc/hosts 등록
+
+```bash
+sudo nano /etc/hosts
+
+A 환경 예시: 
+192.168.45.57  k3s-cp1
+192.168.45.157 k3s-w1
+192.168.45.240 k3s-ai1
+
+B 환경 예시: 
+192.168.0.57  k3s-cp1
+192.168.0.157 k3s-w1
+192.168.0.240 k3s-ai1
+
+확인:
+ping -c 1 k3s-cp1
+curl -k https://k3s-cp1:6443/version
+```
+
+<br>
+
+접속 PC에서 wafer.local 매핑
+
+```bash
+sudo nano /etc/hosts
+192.168.45.57 wafer.local
+192.168.0.57 wafer.local
+```
+<br> </details>
+
 <details> <summary><h3>3. k3s 설치</h3></summary>
 
 <br>
@@ -70,7 +121,7 @@ sudo cat /var/lib/rancher/k3s/server/node-token
 
 ```bash
 curl -sfL https://get.k3s.io | \
-K3S_URL=https://<CONTROL_PLANE_IP>:6443 \
+K3S_URL=https://k3s-cp1:6443 \
 K3S_TOKEN=<NODE_TOKEN> sh -
 ```
 
