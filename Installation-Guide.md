@@ -67,7 +67,7 @@ IP를 직접 박지 않고 **호스트명 + /etc/hosts 매핑**으로 환경 변
 
 <br>
 
-### ▍(필수) 각 노드(특히 Worker)에서 /etc/hosts 등록
+### ▍각 노드(특히 Worker)에서 /etc/hosts 등록
 
 ```bash
 sudo nano /etc/hosts
