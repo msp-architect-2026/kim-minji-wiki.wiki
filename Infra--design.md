@@ -80,6 +80,18 @@
 
 <br>
 
+
+### ▍노드 IP 매핑 (공유기A/공유기B)
+
+| 노드 | 공유기 A(192.168.45.0/24) | 공유기 B(192.168.0.0/24) |
+|---|---:|---:|
+| k3s-cp1 | 192.168.45.57 | 192.168.0.57 |
+| k3s-w1 | 192.168.45.157 | 192.168.0.157 |
+| k3s-ai1 | 192.168.45.240 | 192.168.0.240 |
+
+
+
+
 ### ▍Taint/Toleration 설계
 
 Node 3에 AI 추론 전용 Taint를 적용하여 의도하지 않은 워크로드의 스케줄링을 방지한다.
@@ -202,7 +214,7 @@ spec:
 <br>
 
 외부 트래픽은 Nginx Ingress Controller를 통해 진입하며, TLS Termination 후 내부 Service로 라우팅된다.
-
+> wafer.local은 로컬 도메인으로, 접속하는 PC의 /etc/hosts에서 Ingress가 동작하는 노드 IP로 매핑한다.
 <br>
 
 ### ▍Ingress 라우팅 규칙
@@ -359,9 +371,10 @@ sudo cat /var/lib/rancher/k3s/server/node-token
 
 # Worker Node 2, 3 조인
 curl -sfL https://get.k3s.io | \
-  K3S_URL=https://<CONTROL_PLANE_IP>:6443 \
+  K3S_URL=https://k3s-cp1:6443 \
   K3S_TOKEN=<NODE_TOKEN> sh -
 ```
+> 워커 노드에서 k3s-cp1 호스트명이 해석되도록 /etc/hosts에 k3s-cp1 매핑을 먼저 등록한다.
 
 <br>
 
