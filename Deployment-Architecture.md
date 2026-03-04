@@ -5,6 +5,7 @@
 <br>
 
 - CI: GitLab CI에서 ARM64 기준으로 이미지 빌드 및 Registry Push
+> GitLab은 gitlab.com 클라우드 SaaS를 사용하며, Runner는 Node 2(MacBook Pro M5)에 self-hosted로 등록되어 있다.
 - CD: ArgoCD가 Git 저장소의 Helm 변경사항을 감지하여 자동 Sync
 - 배포 정의: Helm Chart로 템플릿화하고 환경별 values로 분리
 - 운영 안정성: Liveness/Readiness + RollingUpdate + (AI) HPA 적용
@@ -144,11 +145,11 @@
 
 | 경로 | 내용 |
 |---|---|
-| `charts/app/` | React + Spring Boot (application) |
+| `charts/frontend/` | React (application) |
+| `charts/backend/` | Spring Boot (application) |
 | `charts/ai-serving/` | FastAPI + HPA (ai-serving) |
-| `charts/storage/` | MySQL + MinIO (storage) |
-| `charts/monitoring/` | Prometheus + Grafana (monitoring) |
-| `charts/infra/` | Ingress/TLS (infra) |
+| `charts/mysql/` | MySQL (storage) |
+| `charts/minIO/` | minIO (storage) |
 
 <br>
 
