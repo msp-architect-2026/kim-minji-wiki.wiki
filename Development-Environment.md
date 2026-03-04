@@ -197,3 +197,21 @@ AI 추론 서비스의 실제 운영 가능성을 검증하기 위해 설계되�
 </details>
 
 <br>
+
+
+<details>
+<summary><h3>6. 외부 서비스 환경 (External Services)</h3></summary>
+
+| 서비스 | 방식 | 비고 |
+|--------|------|------|
+| GitLab | Cloud SaaS (gitlab.com) | 코드 저장소 / CI 파이프라인 / Container Registry |
+| GitLab Runner | Self-hosted (Node 2에 등록) | ARM64 빌드 대응 |
+
+> GitLab은 자체 서버에 설치하지 않고 **gitlab.com 클라우드를 사용**한다.  
+> Runner만 Node 2(MacBook Air M2)에 직접 설치하여 ARM64 빌드를 수행한다.
+
+</details>
+
+
+<br>
+
