@@ -72,6 +72,11 @@
 
 <br>
 
+> Node 1,2 - M5 <br>
+> Node 3 - M2
+
+<br>
+
 | 노드 | 역할 | 주요 워크로드 | 설계 의도 |
 |------|------|---------------|-----------|
 | **Node 1** (Control Plane) | 클러스터 관리 + 애플리케이션 | Ingress, React, Spring Boot, ArgoCD | API 트래픽 진입점 집중 |
