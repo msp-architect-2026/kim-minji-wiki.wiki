@@ -151,6 +151,8 @@
 | `charts/mysql/` | MySQL (storage) |
 | `charts/minIO/` | minIO (storage) |
 
+> 모니터링쪽 나중에 수정
+
 <br>
 
 ### ▍values 분리 전략
