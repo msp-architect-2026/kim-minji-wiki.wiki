@@ -9,36 +9,38 @@
 
 구분 | 기술 | 선정 근거
 -- | -- | --
-Container Runtime | <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/> | Apple Virtualization Framework 완벽 지원, VirtioFS로 파일 I/O 최적화  
-K8s Distribution | <img src="https://img.shields.io/badge/k3s-FFC61C?style=flat-square&logo=kubernetes&logoColor=black"/> | 경량화 (메모리 < 512MB), 싱글 바이너리 설치, 멀티노드 확장 가능  
-CNI | <img src="https://img.shields.io/badge/Calico-326CE5?style=flat-square&logo=calico&logoColor=white"/> | 멀티노드 환경 필수. BGP 기반 네트워크 정책, NetworkPolicy 네이티브 지원  
-Package Manager | <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white"/> | 버전 관리 용이, GitOps 통합, 재사용 가능한 Chart  
-Storage | <img src="https://img.shields.io/badge/local--path--provisioner-lightgrey?style=flat-square"/> | k3s 기본 제공 경량 스토리지, 멀티노드 테스트 환경에서 간단한 PVC 구성 가능, 복잡한 외부 스토리지 없이 빠른 구축 가능  
-Ingress | <img src="https://img.shields.io/badge/Nginx%20Ingress-009639?style=flat-square&logo=nginx&logoColor=white"/> | 도메인 기반 라우팅, K8s 생태계 사실상 표준  
-HPA | <img src="https://img.shields.io/badge/HPA-326CE5?style=flat-square&logo=kubernetes&logoColor=white"/> | CPU 기반 자동 스케일링, Prometheus 메트릭 연동  
-
-
-
+Image Build | <img src="https://img.shields.io/badge/Docker-2496ED?style=flat-square&logo=docker&logoColor=white"/> | 개발 환경에서 컨테이너 이미지 빌드 및 디버깅 생산성이 높음
+Container Runtime | <img src="https://img.shields.io/badge/containerd-575757?style=flat-square&logo=containerd&logoColor=white"/> | Kubernetes 네이티브 런타임, CRI 표준 지원
+K8s Distribution | <img src="https://img.shields.io/badge/k3s-FFC61C?style=flat-square&logo=kubernetes&logoColor=black"/> | 경량 Kubernetes (<512MB), 단일 바이너리 설치, 멀티노드 실습 환경 적합
+CNI | <img src="https://img.shields.io/badge/Calico-326CE5?style=flat-square&logo=calico&logoColor=white"/> | NetworkPolicy 네이티브 지원, 멀티노드 네트워크 정책 관리 가능
+Package Manager | <img src="https://img.shields.io/badge/Helm-0F1689?style=flat-square&logo=helm&logoColor=white"/> | 템플릿 기반 배포 정의, GitOps 환경과 높은 호환성
+Storage | <img src="https://img.shields.io/badge/local--path--provisioner-lightgrey?style=flat-square"/> | k3s 기본 제공 경량 스토리지, 테스트 환경에 적합한 node-local storage
+Ingress | <img src="https://img.shields.io/badge/Nginx%20Ingress-009639?style=flat-square&logo=nginx&logoColor=white"/> | Kubernetes 환경에서 사실상 표준, 도메인 기반 라우팅 지원
+Autoscaling | <img src="https://img.shields.io/badge/HPA-326CE5?style=flat-square&logo=kubernetes&logoColor=white"/> | CPU/Memory 기반 Pod 자동 확장, Metrics Server 기반 메트릭 사용  
 
 
 <br>
 
+
 #### ▍Container Runtime 비교
 
-비교 항목 | Docker | containerd | CRI-O
+비교 항목 | containerd | CRI-O | Docker
 -- | -- | -- | --
-구조 | 풀 컨테이너 플랫폼 | 경량 런타임 | K8s 전용 런타임
-이미지 빌드 | 가능 | 불가 (빌더 필요) | 불가
-CLI 편의성 | 매우 우수 | 제한적 | 제한적
-Kubernetes 통합 | 간접 지원 | 네이티브 | 네이티브
-개발 친화성 | 매우 높음 | 낮음 | 낮음
-학습 난이도 | 낮음 | 중간 | 중간
+Kubernetes 통합 | 네이티브 | 네이티브 | deprecated (dockershim 제거)
+구조 | 경량 런타임 | Kubernetes 전용 | 풀 컨테이너 플랫폼
+이미지 빌드 | 불가 | 불가 | 가능
+운영 안정성 | 매우 높음 | 높음 | 중간
+개발 생산성 | 낮음 | 낮음 | 매우 높음
+
+**선정 결론: containerd**
+Kubernetes 클러스터 내부 런타임은 containerd를 사용하며,
+개발 환경에서는 Docker를 사용하여 컨테이너 이미지를 빌드한다.
+이 구조는 현재 Kubernetes 생태계에서 일반적으로 사용되는 방식이다.
+
+<br>
 
 
 
-**선정 결론: Docker**
-
-개발·테스트 환경에서 이미지 빌드와 디버깅이 용이하며, x86_64 및 ARM64 환경 모두에서 안정적으로 동작한다. <br> Kubernetes 내부 런타임은 containerd를 사용하지만, 개발 단계에서는 Docker의 생산성이 더 높다.
 
 <br>
 
@@ -111,19 +113,22 @@ Chart 기반 템플릿화와 버전 관리가 가능하며, ArgoCD와의 GitOps 
 #### ▍Storage 비교
 
 
+
 비교 항목 | local-path | NFS | Longhorn
 -- | -- | -- | --
 설치 난이도 | 매우 쉬움 | 중간 | 높음
 HA 지원 | 미지원 | 부분 | 지원
-멀티노드 공유 | 불가 | 가능 | 가능
-리소스 사용량 | 낮음 | 낮음 | 높음
+멀티노드 공유 | 불가 (node-local) | 가능 | 가능
+리소스 사용량 | 매우 낮음 | 낮음 | 높음
 테스트 환경 적합성 | 매우 적합 | 적합 | 과함
 
 **선정 결론: local-path-provisioner**
 
-k3s 기본 제공 경량 스토리지로 빠른 구축이 가능하다. 
+local-path-provisioner는 node-local 기반 스토리지로
+Pod 이동 시 데이터 공유가 불가능하지만,
 <br>
-멀티노드 테스트 환경에서 간단한 PVC 구성이 가능하며, 복잡한 외부 스토리지 없이 실습 환경을 구성할 수 있다.
+테스트 및 실습 환경에서는 빠른 구축과 낮은 리소스 사용량 측면에서 적합하다.
+
 
 
 <br>
@@ -149,20 +154,22 @@ Kubernetes 통합 | 사실상 표준 | 기본 포함(k3s) | 제한적
 
 
 
-#### ▍HPA 비교
+#### ▍Autoscaling 비교
 
 비교 항목 | HPA | VPA | KEDA
 -- | -- | -- | --
 스케일 기준 | CPU/Memory | Resource 조정 | 이벤트 기반
 설정 난이도 | 낮음 | 중간 | 높음
-실습 적합성 | 매우 적합 | 중간 | 복잡
+실습 환경 적합성 | 매우 적합 | 중간 | 복잡
 AI 워크로드 적용 | 가능 | 제한적 | 가능
 
 **선정 결론: HPA**
 
-CPU 기반 자동 스케일링을 통해 FastAPI AI 워크로드를 동적으로 확장할 수 있다. 
+HPA는 Metrics Server 기반 CPU/Memory 메트릭을 사용하여
+Pod 수를 자동으로 조정한다.
 <br>
-Prometheus 메트릭 연동이 가능하여 확장성 확보에 유리하다.
+설정이 간단하고 Kubernetes 기본 기능으로 제공되기 때문에
+멀티노드 테스트 환경에서 효율적인 자동 확장을 구현할 수 있다.
 
 
 
@@ -834,4 +841,39 @@ GitLab CI와 자연스럽게 통합되며 private registry 구성이 가능하�
 </details>
 
 <br>
+
+
+<details>
+<summary><h3>8. 로그 스택 (Logging Stack)</h3></summary>
+
+### ▍최종 선택 스택 요약
+
+구분 | 기술 | 선정 근거
+-- | -- | --
+Log Collector | Promtail | Kubernetes Pod 로그 자동 수집
+Log Storage | Loki | 경량 로그 저장소, Grafana 네이티브 통합
+Visualization | Grafana | 메트릭 + 로그 통합 관측
+
+#### ▍Logging 비교
+
+비교 항목 | Loki | ELK | Fluentd
+-- | -- | -- | --
+리소스 사용량 | 매우 낮음 | 높음 | 중간
+Kubernetes 통합 | 매우 좋음 | 좋음 | 좋음
+운영 난이도 | 낮음 | 높음 | 중간
+Grafana 연동 | 네이티브 | 별도 구성 | 별도 구성
+
+**선정 결론: Loki**
+
+경량 로그 저장소로 Kubernetes 환경에 적합하며 Grafana와의 네이티브 통합을 통해 메트릭과 로그를 통합 관측할 수 있다.
+
+</details>
+
+
+
+
+
+
+
+
 <br>
