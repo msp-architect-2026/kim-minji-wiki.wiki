@@ -73,7 +73,7 @@
 - [릴리즈 기록](https://github.com/msp-architect-2026/kim-minji/wiki/Release-Notes)
 - [백업 및 복구](https://github.com/msp-architect-2026/kim-minji/wiki/Backup-and-Recovery)
 - [리소스 및 비용 관리](https://github.com/msp-architect-2026/kim-minji/wiki/Resource-and-Cost-Management)
-- [플랜 및 비용](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Resource-Allocation-&-Budgeting)
+
 
 ---
 
