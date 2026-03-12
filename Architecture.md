@@ -62,7 +62,7 @@ AI 기반 분석 플랫폼으로 설계되었다.
 
 <br>
 
-(사진)
+
 
 본 시스템은 Kubernetes 기반 멀티노드 클러스터 환경에서 운영된다.  
 클러스터는 k3s 배포판을 사용하여 구축되었으며,  
@@ -102,7 +102,7 @@ AI 추론 서비스는 상대적으로 높은 CPU 및 메모리 사용량을 가
 
 <br>
 
-(사진)
+
 
 본 시스템은 워크로드 성격에 따라 Kubernetes Namespace를 분리하여 운영한다.  
 Namespace 분리는 리소스 격리, 운영 가독성 확보, 접근 제어 정책 적용을 위한 기본 단위로 사용된다.
@@ -138,7 +138,11 @@ Namespace 분리는 리소스 격리, 운영 가독성 확보, 접근 제어 정
 
 <br>
 
-(사진)
+<p align="center">
+  <a href="https://github.com/user-attachments/assets/3fa4ec55-b050-4478-b43d-045c1625759d">
+    <img src="https://github.com/user-attachments/assets/3fa4ec55-b050-4478-b43d-045c1625759d" width="85%">
+  </a>
+</p>
 
 본 시스템은 서비스별 책임을 분리한 마이크로서비스 구조로 설계되었다.
 
