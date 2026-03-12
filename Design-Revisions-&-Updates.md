@@ -15,6 +15,37 @@
 ---
 
 <details>
+<summary><h3>0. 변경사항 요약</h3></summary>
+
+<br>
+
+| # | 항목 | 설계 | 실제 | 유형 |
+|---|---|---|---|---|
+| 1 | Node 배치 | CP+App | CP/Infra 분리 | 구현 변경 |
+| 2 | GitLab | 없음 | Docker 배포 | 신규 |
+| 3 | Taints | 필수 | 미적용 | 범위 축소 |
+| 4 | TLS | 필수 | 미구현 | 범위 축소 |
+| 5 | RBAC | 필수 | 미구현 | 범위 축소 |
+| 6 | CB Fallback | 있음 | 없음 | 범위 축소 |
+| 7 | Timeout | 5s | 10s | 설계 보강 |
+| 8 | Retry | 있음 | 없음 | 범위 축소 |
+| 9 | AI 전처리 | RGB | 검증 후 동일 | 설계 보강 |
+|10 | Readiness | 기본 | model_ready | 설계 보강 |
+|11 | 모델 배포 | 이미지 포함 | Lazy Loading | 구현 변경 |
+|12 | CI 테스트 | 있음 | 없음 | 범위 축소 |
+|13 | 빌드 | docker:dind | kaniko | 구현 변경 |
+|14 | WebSocket | 있음 | 없음 | 범위 축소 |
+|15 | Slack | 있음 | 없음 | 범위 축소 |
+|16 | HPA | 5 | 4 | 구현 변경 |
+|17 | Loki | 없음 | 추가 | 신규 |
+|18 | Backup Cron | 개념 | 자동화 구현 | 설계 보강 |
+
+</details>
+
+
+<br>
+
+<details>
 <summary><h3>1. 노드 역할 배치 재설계</h3></summary>
 
 <br>
@@ -498,32 +529,5 @@ AI 분석 → DB 저장 → 응답 반환
 
 <br>
 
-<details>
-<summary><h3>변경사항 요약</h3></summary>
-
-<br>
-
-| # | 항목 | 설계 | 실제 | 유형 |
-|---|---|---|---|---|
-| 1 | Node 배치 | CP+App | CP/Infra 분리 | 구현 변경 |
-| 2 | GitLab | 없음 | Docker 배포 | 신규 |
-| 3 | Taints | 필수 | 미적용 | 범위 축소 |
-| 4 | TLS | 필수 | 미구현 | 범위 축소 |
-| 5 | RBAC | 필수 | 미구현 | 범위 축소 |
-| 6 | CB Fallback | 있음 | 없음 | 범위 축소 |
-| 7 | Timeout | 5s | 10s | 설계 보강 |
-| 8 | Retry | 있음 | 없음 | 범위 축소 |
-| 9 | AI 전처리 | RGB | 검증 후 동일 | 설계 보강 |
-|10 | Readiness | 기본 | model_ready | 설계 보강 |
-|11 | 모델 배포 | 이미지 포함 | Lazy Loading | 구현 변경 |
-|12 | CI 테스트 | 있음 | 없음 | 범위 축소 |
-|13 | 빌드 | docker:dind | kaniko | 구현 변경 |
-|14 | WebSocket | 있음 | 없음 | 범위 축소 |
-|15 | Slack | 있음 | 없음 | 범위 축소 |
-|16 | HPA | 5 | 4 | 구현 변경 |
-|17 | Loki | 없음 | 추가 | 신규 |
-|18 | Backup Cron | 개념 | 자동화 구현 | 설계 보강 |
-
-</details>
 
 <br>
