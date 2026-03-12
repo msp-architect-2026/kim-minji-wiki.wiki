@@ -39,6 +39,23 @@
 |16 | HPA | 5 | 4 | 구현 변경 |
 |17 | Loki | 없음 | 추가 | 신규 |
 |18 | Backup Cron | 개념 | 자동화 구현 | 설계 보강 |
+| 19 | API Base Path | `/api/*` | 도메인 라우팅 | 구현 변경 |
+| 20 | 업로드 API | `/api/images` | `/ai/predict` | 구현 변경 |
+| 21 | 응답 구조 | 비동기 | 동기 | 구현 변경 |
+| 22 | DELETE API | 있음 | 없음 | 범위 축소 |
+| 23 | Health API | custom | actuator | 구현 변경 |
+| 24 | CSV Export | 없음 | 추가 | 신규 |
+| 25 | AI 입력 | imageId | bucket/object | 구현 변경 |
+| 26 | AI 출력 | 확률 분포 포함 | prediction만 | 범위 축소 |
+| 27 | Readiness | `/health/ready` | `/health` | 구현 변경 |
+| 28 | DB 테이블 | 5개 | 1개 | 범위 축소 |
+| 29 | DB 컬럼 | 15개 | 6개 | 범위 축소 |
+| 30 | Frontend 언어 | TypeScript | JavaScript | 구현 변경 |
+| 31 | Upload 입력 | source/lotId | 없음 | 범위 축소 |
+| 32 | 확률 차트 | 필수 | 없음 | 범위 축소 |
+| 33 | 이미지 프리뷰 | 있음 | 없음 | 범위 축소 |
+| 34 | 컬러 시스템 | 없음 | 추가 | 신규 |
+| 35 | Drag & Drop | 없음 | 추가 | 신규 |
 
 </details>
 
@@ -528,6 +545,500 @@ AI 분석 → DB 저장 → 응답 반환
 </details>
 
 <br>
+
+<details>
+<summary><h3>11. API 설계 전면 변경 — Base Path, 엔드포인트 구조, 응답 스펙</h3></summary>
+
+<br>
+
+### 설계 원안
+
+초기 API 설계는 다음 구조를 전제로 했다.
+
+| 구분 | 설계 원안 Base Path |
+|------|-------------------|
+| Public API | `https://<domain>/api/*` |
+| 업로드+추론 | `POST /api/images` |
+| 결과 목록 | `GET /api/images` |
+| 결과 상세 | `GET /api/images/{imageId}` |
+| 삭제 | `DELETE /api/images/{id}` |
+| KPI 통계 | `GET /api/images/stats` |
+| 일별 통계 | `GET /api/images/stats/daily` |
+| 불량 분포 | `GET /api/images/stats/defect-distribution` |
+| 헬스체크 | `GET /api/health` |
+
+---
+
+### 설계 원안 응답 스펙
+
+**업로드 응답**
+
+```json
+{
+  "imageId": "uuid",
+  "requestId": "optional-tracking-id",
+  "status": "UPLOADED",
+  "message": "Inference scheduled"
+}
+```
+
+**단건 조회 응답**
+
+```json
+{
+  "imageId": "uuid",
+  "prediction": "Edge-Ring",
+  "confidence": 0.95,
+  "modelVersion": "wafer-cnn-v1.0.0",
+  "createdAt": "2026-02-25T10:22:10Z"
+}
+```
+
+---
+
+### 실제 구현
+
+| 구분 | 실제 구현 Base Path |
+|------|-------------------|
+| Public API | `http://api.wafer.local:32088` |
+| 업로드+추론 | `POST /ai/predict` |
+| 결과 목록 | `GET /wafer/records` |
+| 결과 목록(페이징) | `GET /wafer/records/pages` |
+| 결과 상세 | `GET /wafer/records/{id}` |
+| CSV 내보내기 | `GET /wafer/records/export` |
+| KPI 통계 | `GET /wafer/stats` |
+| 일별 통계 | `GET /wafer/stats/daily?days=7` |
+| 불량 분포 | `GET /wafer/stats/defect-distribution` |
+| 헬스체크 | `GET /actuator/health` |
+| Prometheus | `GET /actuator/prometheus` |
+
+---
+
+### 실제 업로드 응답
+
+```json
+{
+  "id": 1234,
+  "prediction": "Edge-Ring",
+  "confidence": 0.95
+}
+```
+
+---
+
+### 주요 변경 사항
+
+**① Base Path `/api/*` 제거**
+
+도메인 기반 라우팅 구조를 사용하였다.
+
+```
+api.wafer.local → backend service
+```
+
+따라서 `/api` prefix가 필요 없어졌다.
+
+---
+
+**② 엔드포인트 구조 분리**
+
+설계 원안
+
+```
+/api/images/*
+```
+
+실제 구현
+
+```
+/ai/*
+/wafer/*
+```
+
+- `/ai` → AI 추론
+- `/wafer` → 결과 조회 및 통계
+
+이는 **관심사 분리(Separation of Concerns)** 측면에서 더 명확한 구조다.
+
+---
+
+**③ 응답 스펙 간소화**
+
+설계 원안은 **비동기 추론 구조**를 전제로 했다.
+
+실제 구현은 **동기 처리**로 변경되어 다음 필드가 제거됐다.
+
+| 제거 필드 |
+|---|
+| requestId |
+| modelVersion |
+| inferenceTimeMs |
+| status |
+| message |
+
+---
+
+**④ DELETE API 미구현**
+
+설계 원안
+
+```
+DELETE /api/images/{id}
+```
+
+실제 구현
+
+- 미구현
+
+---
+
+**⑤ 헬스체크 API 변경**
+
+설계 원안
+
+```
+GET /api/health
+```
+
+실제 구현
+
+```
+GET /actuator/health
+```
+
+Spring Boot Actuator 기본 엔드포인트 사용
+
+---
+
+**⑥ CSV 내보내기 기능 신규 추가**
+
+설계에 없던 기능
+
+```
+GET /wafer/records/export
+```
+
+지원 기능
+
+- 날짜 범위
+- 결함 유형 필터
+- CSV 다운로드
+
+공정 엔지니어의 데이터 분석 요구에서 추가되었다.
+
+</details>
+
+<br>
+
+<details>
+<summary><h3>12. AI Serving API 스펙 변경 — 입력/출력 구조 변경</h3></summary>
+
+<br>
+
+### 설계 원안
+
+```json
+POST /predict
+```
+
+Request
+
+```json
+{
+  "imageId": "uuid",
+  "requestId": "optional"
+}
+```
+
+Response
+
+```json
+{
+  "prediction": "Edge-Ring",
+  "confidence": 0.95,
+  "probabilities": {...},
+  "modelVersion": "wafer-cnn-v1.0.0",
+  "inferenceTimeMs": 127
+}
+```
+
+---
+
+### 실제 구현
+
+Request
+
+```json
+{
+  "bucket_name": "wafer-images",
+  "object_key": "wafer-images/.../image.png"
+}
+```
+
+Response
+
+```json
+{
+  "prediction": "Edge-Ring",
+  "confidence": 0.95
+}
+```
+
+---
+
+### 변경 사항
+
+**① 입력 파라미터 변경**
+
+설계
+
+```
+imageId(UUID)
+```
+
+실제
+
+```
+bucket_name + object_key
+```
+
+Backend가 MinIO에 업로드 후  
+AI 서버에 **object key를 직접 전달하는 방식**으로 변경됐다.
+
+---
+
+**② 응답 스펙 간소화**
+
+다음 필드 제거
+
+| 제거 필드 |
+|---|
+| probabilities |
+| modelVersion |
+| inferenceTimeMs |
+
+---
+
+**③ Readiness 엔드포인트 통합**
+
+설계
+
+```
+/health
+/health/ready
+```
+
+실제
+
+```
+/health
+```
+
+model_ready 플래그 기반으로
+
+- 모델 로딩 전 → 503
+- 로딩 완료 → 200
+
+</details>
+
+<br>
+
+<details>
+<summary><h3>13. DB 스키마 간소화 — 5테이블 → 1테이블</h3></summary>
+
+<br>
+
+### 설계 원안
+
+| 테이블 | 역할 |
+|------|------|
+| wafer_image | 핵심 이벤트 테이블 |
+| defect_class | 결함 라벨 |
+| model_info | 모델 버전 관리 |
+| daily_stats | 일별 통계 캐시 |
+| overall_stats | 전체 통계 캐시 |
+
+---
+
+### 실제 구현
+
+단일 테이블
+
+```sql
+wafer_image
+```
+
+```
+id BIGINT
+filename VARCHAR
+filepath VARCHAR
+prediction VARCHAR
+confidence DOUBLE
+createdAt DATETIME
+```
+
+---
+
+### 변경 이유
+
+**① 참조 테이블 미구현**
+
+- defect_class
+- model_info
+
+프론트엔드에서 처리하도록 변경
+
+---
+
+**② 집계 캐시 테이블 미구현**
+
+설계
+
+```
+daily_stats
+overall_stats
+```
+
+실제
+
+```
+실시간 집계 쿼리
+```
+
+현재 데이터 규모
+
+```
+~9,500 rows
+```
+
+성능 문제 없음
+
+---
+
+**③ 컬럼 대폭 축소**
+
+설계 대비 제거 컬럼
+
+| 제거 컬럼 | 이유 |
+|---|---|
+| image_id UUID | PK로 대체 |
+| probabilities | AI 응답 미반환 |
+| defect_detected | UI 계산 |
+| source | CronJob 미구현 |
+| lot_id | 생산 Lot 미구현 |
+| inference_time_ms | 응답 미반환 |
+| model_version | 단일 모델 |
+| status | 동기 처리 |
+| updated_at | 수정 없음 |
+
+</details>
+
+<br>
+
+<details>
+<summary><h3>14. 프론트엔드 화면 설계 변경</h3></summary>
+
+<br>
+
+### 화면 구현 상태
+
+| 화면 ID | 설계 | 실제 |
+|---|---|---|
+| UI-01 | Dashboard | 구현 |
+| UI-02 | Upload | 구현 |
+| UI-03 | Results | 구현 |
+| UI-04 | Detail | 구현 |
+| UI-05 | Analytics | 구현 |
+| UI-06 | Monitoring | 구현 |
+
+6개 화면 모두 구현되었지만 세부 구성은 변경되었다.
+
+---
+
+### 주요 변경 사항
+
+**대시보드**
+
+설계
+
+- KPI 5개
+- WebSocket 실시간
+- 시스템 상태
+
+실제
+
+- KPI 4개
+- WebSocket 미구현
+- 상태 표시 미구현
+
+---
+
+**Upload 화면**
+
+추가 기능
+
+- Drag & Drop
+- 이미지 미리보기
+
+제거 기능
+
+- source
+- lotId
+
+---
+
+**Results 화면**
+
+설계
+
+- 다중 필터
+- inferenceTimeMs 표시
+
+실제
+
+- 결함 유형 토글 필터
+- CSV Export 추가
+
+---
+
+**Detail 화면**
+
+설계
+
+- 확률 분포 차트
+- 원본 이미지
+
+실제
+
+- Confidence Bar
+- 확률 분포 미구현
+
+---
+
+**Analytics 화면**
+
+추가 기능
+
+- 결함 유형 컬러 시스템
+- 분포 테이블
+
+---
+
+**Monitoring 화면**
+
+Grafana iframe 방식 구현
+
+```
+Cluster
+Application
+Logs
+```
+
+</details>
+
+<br>
+
+
 
 
 <br>
