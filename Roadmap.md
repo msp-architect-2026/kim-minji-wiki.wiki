@@ -1,4 +1,4 @@
-## ▍Project Roadmap
+
 > 본 로드맵은 GitHub Milestone 기준으로 프로젝트 진행 단계를 정리한 것이다.
 
 
