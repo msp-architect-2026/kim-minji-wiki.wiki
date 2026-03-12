@@ -1,6 +1,6 @@
 
 <details>
-<summary><h2>1. 개요</h2></summary>
+<summary><h3>1. 개요</h3></summary>
 
 MacBook Pro M5 위에 UTM 하이퍼바이저로 3개의 Ubuntu 22.04 VM을 생성하고,  
 k3s v1.34.5 기반의 단일 Control Plane + 2 Worker 구조의 클러스터를 구축했다.  
@@ -11,7 +11,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 ---
 
 <details>
-<summary><h2>2. 환경 구성</h2></summary>
+<summary><h3>2. 환경 구성</h3></summary>
 
 ### 하드웨어 / 하이퍼바이저
 
@@ -49,7 +49,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 ---
 
 <details>
-<summary><h2>3. 네트워크 설계</h2></summary>
+<summary><h3>3. 네트워크 설계</h3></summary>
 
 클러스터 구축 전 네트워크 대역 설계가 가장 중요하다.  
 **Pod CIDR과 Node CIDR이 겹치면 Calico 라우팅이 Node IP를 Pod 내부 주소로 오인해 전체 클러스터 통신이 마비된다.**  
@@ -66,7 +66,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 ---
 
 <details>
-<summary><h2>4. 설치 과정</h2></summary>
+<summary><h3>4. 설치 과정</h3></summary>
 
 ### 4-1. 사전 작업 (전체 노드 공통)
 
@@ -247,7 +247,7 @@ kubectl patch deployment coredns -n kube-system --type=json \
 ---
 
 <details>
-<summary><h2>5. 최종 클러스터 상태 검증</h2></summary>
+<summary><h3>5. 최종 클러스터 상태 검증</h3></summary>
 
 ```bash
 # 노드 상태
@@ -270,7 +270,7 @@ kubectl run nettest --image=busybox --restart=Never --rm -it -- ping -c3 <다른
 ---
 
 <details>
-<summary><h2>6. 트러블슈팅</h2></summary>
+<summary><h3>6. 트러블슈팅</h3></summary>
 
 ### [TROUBLE #180, #182] Pod CIDR과 Node CIDR 충돌로 클러스터 전체 통신 마비
 
@@ -422,7 +422,7 @@ kubectl rollout restart statefulset argocd-application-controller -n gitops
 ---
 
 <details>
-<summary><h2>7. 설계 결정 근거</h2></summary>
+<summary><h3>7. 설계 결정 근거</h3></summary>
 
 ### ① k3s를 선택한 이유
 
