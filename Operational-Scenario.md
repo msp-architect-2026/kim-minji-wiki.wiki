@@ -1,119 +1,99 @@
+## ▍요약
 
-> 본 문서는 ARM64 기반 온프레미스 k3s 멀티노드 환경에서  
-> 웨이퍼 결함 분류 AI 서비스가 **이미지 업로드 → AI 추론 → 데이터 저장 → 분석 → 운영 관측**까지  
-> 일관된 흐름으로 동작하도록 정의한 운영 절차 문서이다.
+본 운영 시나리오는 온프레미스 ARM64 기반 멀티노드 k3s 환경에서  
+웨이퍼 결함 분류 AI 서비스가 **업로드 → 추론 → 저장 → 가시화 → 운영/대응**까지  
+일관되게 동작하도록 설계된 운영 절차를 정의한다.
 
-본 운영 시나리오는 다음 운영 기준을 포함한다.
-
-- ARM64 환경 기반 컨테이너 빌드 및 배포 전략
-- Namespace 및 Node 기반 워크로드 격리 전략
-- GitOps 기반 배포 및 롤백 전략
-- AI 모델 버전 관리 및 교체 방식
-- 데이터 보존 및 정리 정책
-- 장애 대응 및 운영 관측 시나리오
+### 포함 범위
+- 운영 환경 특성(ARM64)과 제약을 고려한 배포/이미지 전략 포함
+- Namespace/Node 단위 격리 기반 장애 범위 최소화
+- 모델 버전 교체 및 롤백 가능한 운영 흐름 포함
+- 데이터 보존·정리 정책까지 포함한 운영 기준 제공
 
 ---
+
 
 <details>
 <summary><h3>1. 정상 운영 시나리오 (End-to-End)</h3></summary>
 
 <br>
 
-### 이미지 업로드 및 AI 추론 흐름
+### ▍이미지 업로드 및 추론
 
-사용자가 웨이퍼 이미지를 업로드하면 시스템은 다음 단계로 처리된다.
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fd21a064-24c8-4066-a4b9-58c2aee8c501" width="80%" />
+</p>
 
-| Step | 처리 단계 | 구성 요소 |
+<br>
+
+#### ▍처리 단계 (E2E)
+
+
+| Step | 처리 | 주체 |
 |---:|---|---|
-| 1 | 사용자가 웹 UI에서 웨이퍼 이미지를 업로드 | React Frontend |
-| 2 | Backend가 파일 형식 및 크기를 검증 | Spring Boot |
-| 3 | 원본 이미지를 Object Storage에 저장 | MinIO |
-| 4 | Backend가 AI Serving API에 추론 요청 전달 | Spring Boot → FastAPI |
-| 5 | AI 모델이 결함 유형을 분류 | FastAPI AI Serving |
-| 6 | 추론 결과와 메타데이터를 저장 | MySQL |
-| 7 | 결과를 Frontend로 반환하여 UI에 표시 | React |
+| 1 | 사용자가 Dashboard에서 웨이퍼 이미지를 업로드한다. | ![React](https://img.shields.io/badge/React-Dashboard-61DAFB?style=flat-square&logo=react&logoColor=white) |
+| 2 | Spring Boot Backend가 업로드 파일을 검증한다. (형식/용량/메타데이터) | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-Backend-6DB33F?style=flat-square&logo=springboot&logoColor=white) |
+| 3 | 원본 이미지를 MinIO 객체 스토리지에 저장한다. | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-API-6DB33F?style=flat-square&logo=springboot&logoColor=white) ➜ ![MinIO](https://img.shields.io/badge/MinIO-Object_Storage-C72E49?style=flat-square) |
+| 4 | Backend가 FastAPI AI Serving에 `/predict`로 추론을 요청한다. | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-API-6DB33F?style=flat-square&logo=springboot&logoColor=white) ➜ ![FastAPI](https://img.shields.io/badge/FastAPI-AI_Serving-009688?style=flat-square&logo=fastapi&logoColor=white) |
+| 5 | AI 모델(CNN)이 9-Class 분류를 수행하고 prediction/confidence/probabilities를 반환한다. | ![FastAPI](https://img.shields.io/badge/FastAPI-CNN_Model-009688?style=flat-square&logo=fastapi&logoColor=white) |
+| 6 | Backend가 결과 및 메타데이터를 MySQL에 저장한다. | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-API-6DB33F?style=flat-square&logo=springboot&logoColor=white) ➜ ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white) |
+| 7 | WebSocket(STOMP)을 통해 Dashboard에 실시간으로 결과를 전송한다. | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-WebSocket-6DB33F?style=flat-square&logo=springboot&logoColor=white) ➜ ![React](https://img.shields.io/badge/React-Realtime_UI-61DAFB?style=flat-square&logo=react&logoColor=white) |
+| 8 | confidence ≥ 0.90이면 Slack 알림을 발송한다. | ![Spring Boot](https://img.shields.io/badge/Spring_Boot-Notifier-6DB33F?style=flat-square&logo=springboot&logoColor=white) ➜ ![Slack](https://img.shields.io/badge/Slack-Notification-4A154B?style=flat-square&logo=slack&logoColor=white) |
 
----
-
-### 서비스 내부 통신 구조
-
-```text
-React Frontend
-        ↓
-Spring Boot Backend
-        ↓
-FastAPI AI Serving
-        ↓
-MinIO (이미지 저장)
-        ↓
-MySQL (메타데이터 저장)
-```
+<br>
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>2. Namespace 기반 운영 격리 전략</h3></summary>
+<summary><h3>2. Namespace 기반 운영/격리 시나리오</h3></summary>
 
 <br>
 
-### Namespace 역할 분리
+### ▍Namespace 책임 분리 기준
 
-| Namespace | 역할 |
+| Namespace | 책임/역할 |
 |---|---|
-| application | 사용자 요청 처리 (Frontend / Backend) |
-| ai-serving | AI 추론 서비스 |
-| storage | 데이터 저장 계층 (MySQL / MinIO) |
-| monitoring | 관측 스택 (Prometheus / Grafana / Loki) |
-| infra | Ingress 및 네트워크 구성 |
-| gitops | ArgoCD GitOps 관리 |
+| `application` | 사용자 요청 처리 → ![React](https://img.shields.io/badge/React-Dashboard-61DAFB?style=flat-square&logo=react&logoColor=white) ![Spring Boot](https://img.shields.io/badge/Spring_Boot-Backend-6DB33F?style=flat-square&logo=springboot&logoColor=white) |
+| `ai-serving` | 추론 전용 → ![FastAPI](https://img.shields.io/badge/FastAPI-AI_Serving-009688?style=flat-square&logo=fastapi&logoColor=white) ![HPA](https://img.shields.io/badge/K8s-HPA-326CE5?style=flat-square&logo=kubernetes&logoColor=white) |
+| `storage` | 데이터 계층 → ![MySQL](https://img.shields.io/badge/MySQL-Database-4479A1?style=flat-square&logo=mysql&logoColor=white) ![MinIO](https://img.shields.io/badge/MinIO-Object_Storage-C72E49?style=flat-square) |
+| `monitoring` | 관측 → ![Prometheus](https://img.shields.io/badge/Prometheus-Metrics-E6522C?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-Dashboard-F46800?style=flat-square&logo=grafana&logoColor=white) |
+| `infra` | Ingress/TLS Termination → ![NGINX Ingress](https://img.shields.io/badge/NGINX-Ingress-009639?style=flat-square&logo=nginx&logoColor=white) ![TLS](https://img.shields.io/badge/TLS-Termination-0052CC?style=flat-square) |
+| `gitops` | 배포 자동화 → ![ArgoCD](https://img.shields.io/badge/ArgoCD-GitOps-EF7B4D?style=flat-square&logo=argo&logoColor=white) |
 
----
+<br>
 
-### 격리 효과
+### ▍장애 범위 최소화 시나리오
 
-Namespace 분리를 통해 다음과 같은 운영 이점을 확보한다.
+#### 장애 유형별 영향/대응 요약
 
-- 장애 전파 범위 최소화
-- 운영 영역별 접근 제어 가능
-- 모니터링 및 로그 분석 영역 분리
-
----
-
-### 장애 격리 예시
-
-| 장애 유형 | 영향 범위 | 대응 |
-|---|---|---|
-| AI Serving 장애 | 추론 실패 | Circuit Breaker 동작 |
-| Monitoring 장애 | 메트릭 수집 중단 | 서비스 영향 없음 |
-| Storage 장애 | 데이터 저장 실패 | 백업 복구 수행 |
+| 장애 유형 | 영향 범위 | 대응 | 격리 포인트 |
+|---|---|---|---|
+| AI Serving 장애 (FastAPI CrashLoop) | 업로드는 가능, 추론 실패 가능 | Circuit Breaker Open → Fallback/재시도 | `ai-serving` 격리로 직접 전파 최소화 |
+| Monitoring 장애 (Prometheus 다운) | 관측/알림만 제한 | 서비스 흐름 유지 | `monitoring` 분리 |
+| Storage 장애 (MySQL 단일 장애) | 저장/조회 영향 | 백업/복구로 복원 | PoC 범위(단일 운영) 명시 |
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>3. Node 기반 워크로드 격리</h3></summary>
+<summary><h3>3. Node/워크로드 격리 운영 시나리오</h3></summary>
 
 <br>
 
-### AI 전용 노드 배치 전략
+### ▍AI 전용 노드 격리 정책
 
-AI Serving 워크로드는 전용 노드에 스케줄링한다.
+- `ai-serving` 워크로드는 taint/toleration + nodeAffinity를 통해  
+  **AI Worker Node에만 스케줄링**되도록 운영한다.
 
-```yaml
-nodeSelector:
-  kubernetes.io/hostname: k3s-ai2
-```
+<br>
 
----
+### ▍격리 효과
 
-### 격리 목적
-
-- AI 추론 CPU 부하가 Application 서비스에 영향을 주지 않도록 방지
-- 향후 GPU 노드 확장 가능성 확보
-- 워크로드 스케줄링 안정성 확보
+- 추론 부하가 증가해도 `application` 계층 리소스에 영향 최소화  
+- 향후 GPU 노드로의 무중단 확장/대체 가능성 확보  
 
 </details>
 
@@ -124,272 +104,163 @@ nodeSelector:
 
 <br>
 
-본 시스템은 Apple Silicon 기반 ARM64 환경에서 운영된다.
+### ▍이미지 빌드/배포 정책
 
-### ARM64 이미지 빌드 전략
+- ARM64 환경에서 안정적으로 운영하기 위해 아래 중 1가지를 표준으로 둔다.
+  - **ARM64 네이티브 빌드**
+  - **멀티 아키텍처 이미지(buildx) 전략**
 
-```bash
-kaniko build
---platform linux/arm64
-```
+<br>
 
----
+### ▍CI Runner 아키텍처 제약 대응
 
-### ARM 환경 고려 사항
+- GitLab Runner는 **ARM64 Runner 지원**을 전제로 한다.  
+- x86 환경에서 빌드 시에는 `--platform` 지정 및 멀티아키텍처 빌드가 필요하다.
 
-- x86 기반 이미지는 실행 불가
-- ARM64 기반 이미지 빌드 필요
-- 일부 라이브러리 ARM 호환성 확인 필요
+<br>
 
----
+### ▍성능/리소스 운영 기준
 
-### k3s 선택 이유
-
-k3s를 선택한 이유는 다음과 같다.
-
-- 경량 Kubernetes 배포판
-- 낮은 메모리 오버헤드
-- 단일 바이너리 설치 가능
-- ARM 환경 공식 지원
+- k3s 경량 배포판 선택 이유(운영 기준):
+  - 낮은 메모리 오버헤드
+  - 단일 바이너리 설치/관리 용이
+  - 멀티노드 확장 가능
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>5. AI 모델 운영 시나리오</h3></summary>
+<summary><h3>5. 모델 버전 운영 시나리오 (교체/롤백)</h3></summary>
 
 <br>
 
-### 모델 저장 구조
+### ▍버전 관리 기준
 
-AI 모델 파일은 Object Storage에 저장된다.
+- AI Serving 응답에는 `modelVersion`을 포함하여  
+  운영자가 어떤 모델로 추론되었는지 추적 가능하게 한다.
 
-```text
-MinIO Bucket
-wafer-model
- └ wafer_defect_model.h5
-```
+<br>
 
----
-
-### 모델 로딩 방식
-
-AI Serving Pod는 시작 시 다음 과정을 수행한다.
-
-1. Pod 시작
-2. MinIO에서 모델 파일 다운로드
-3. 메모리에 모델 로드
-4. 추론 요청 처리
-
-이 방식은 **Lazy Loading 방식**으로 운영된다.
-
----
-
-### 모델 교체 흐름
-
-모델 버전 교체는 다음 절차로 수행한다.
+### ▍모델 교체 흐름 (GitOps 기반)
 
 | Step | 작업 |
 |---:|---|
-| 1 | 새로운 모델 파일을 MinIO 버킷에 업로드 |
-| 2 | AI Serving Pod 재시작 |
-| 3 | Pod 시작 시 새 모델 로딩 |
+| 1 | 모델 파일(H5) 또는 이미지 태그(버전)를 업데이트한다. |
+| 2 | Helm values에서 `image.tag` 또는 `modelVersion`을 변경한다. |
+| 3 | Git Push → ArgoCD Sync로 선언형 배포가 반영된다. |
+| 4 | Rolling Update로 신규 Pod가 기동된다. |
+| 5 | Readiness Probe 통과 후 트래픽이 신규 버전으로 전환된다. |
 
----
+<br>
 
-### 모델 롤백
+### ▍롤백 흐름
 
-이전 모델 파일로 교체 후 Pod 재시작으로 롤백 가능하다.
+- ArgoCD Rollback 또는 Helm Revision Rollback으로  
+  이전 버전으로 즉시 복귀 가능하도록 운영한다.
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>6. 데이터 보존 및 관리 정책</h3></summary>
+<summary><h3>6. 데이터 보존/정리 운영 시나리오</h3></summary>
 
 <br>
 
-### 데이터 저장 구조
+### ▍저장 정책
 
-| 데이터 유형 | 저장 위치 |
-|---|---|
-| 원본 이미지 | MinIO |
-| 추론 결과 | MySQL |
+- **MinIO**: 원본 이미지(객체) 저장  
+- **MySQL**: 추론 결과/메타데이터 영속화  
 
----
+<br>
 
-### 데이터 테이블 구조
+### ▍보존 기간 및 정리 기준(운영 정책)
 
-```text
-wafer_image
-```
+- 테스트/PoC 범위에서 기본 정책 예시:
+  - 이미지 객체: N일 보관(예: 30/60/90일 중 선택)
+  - 결과 데이터: N일 보관(예: 90일)
+  - 삭제는 **MySQL 레코드 + MinIO 객체 동시 삭제**를 원칙으로 한다.
 
-| 컬럼 | 설명 |
-|---|---|
-| id | 레코드 ID |
-| filename | 원본 파일명 |
-| filepath | MinIO object key |
-| prediction | 예측 결과 |
-| confidence | 신뢰도 |
-| createdAt | 생성 시간 |
+<br>
 
----
+### ▍정리 실행 방식
 
-### PoC 운영 정책
+- CronJob 또는 운영자 수동 실행으로  
+  - 오래된 결과 레코드 정리  
+  - 대응되는 MinIO 객체 동기 삭제  
+  를 수행한다.
 
-PoC 환경에서는 자동 데이터 정리 정책을 적용하지 않는다.
+<br>
 
-운영 환경에서는 다음 정책을 적용할 수 있다.
+### ▍용량 임계치 운영
 
-- 이미지 보관 기간 정책
-- 데이터 보관 기간 정책
-- 오래된 데이터 자동 삭제
+- 스토리지 사용량 임계치 도달 시  
+  - 우선순위: 오래된 데이터부터 정리  
+  - 장애 대응: 저장 실패 전 사전 정리 실행  
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>7. GitOps 기반 배포 시나리오</h3></summary>
+<summary><h3>7. 배포/릴리즈 운영 시나리오 (GitOps)</h3></summary>
 
 <br>
 
-### 배포 흐름
+### ▍배포 흐름
 
-```text
-Developer
-   ↓
-Git Push
-   ↓
-GitLab CI
-   ↓
-Container Build (Kaniko ARM64)
-   ↓
-GitLab Registry
-   ↓
-Helm values 업데이트
-   ↓
-ArgoCD Sync
-   ↓
-k3s Deployment
-```
-
----
-
-### 배포 단계
-
-| Step | 작업 |
+| Step | 흐름 |
 |---:|---|
 | 1 | Developer Git Push |
-| 2 | GitLab CI에서 이미지 빌드 |
-| 3 | GitLab Registry 이미지 Push |
-| 4 | Helm values.yaml 업데이트 |
-| 5 | ArgoCD Sync |
-| 6 | Rolling Update 배포 |
+| 2 | GitLab CI: Build/Test → Container Image Push |
+| 3 | GitLab Container Registry 저장 |
+| 4 | ArgoCD Auto Sync |
+| 5 | Helm Chart 기반 배포 적용 |
+| 6 | Liveness/Readiness 통과 확인 후 정상 서비스 |
 
----
+<br>
 
-### 배포 검증
+### ▍배포 검증 체크리스트
 
-배포 후 다음 항목을 확인한다.
-
-```bash
-kubectl get pods -A
-```
-
-확인 항목
-
-- Pod 상태 정상
-- CrashLoopBackOff 없음
-- HPA 동작 정상
-- 메트릭 수집 정상
+- `kubectl get pods -A`에서 CrashLoopBackOff 없음  
+- `ai-serving` HPA 정상 동작  
+- `/api/health` 정상  
+- WebSocket 이벤트 정상 수신  
+- Prometheus/Grafana 대시보드 메트릭 수집 확인  
 
 </details>
 
 <br>
 
 <details>
-<summary><h3>8. 장애 대응 시나리오</h3></summary>
+<summary><h3>8. 장애 대응 운영 시나리오</h3></summary>
 
 <br>
 
-### AI Serving 장애
+### ▍AI Serving 장애
 
-대응 절차
+- Circuit Breaker Open → 재시도/폴백  
+- Pod 재기동/스케일 아웃(HPA)  
+- 원인 분석: 로그/메트릭 확인  
 
-1. Circuit Breaker 동작
-2. Pod 상태 확인
-3. 로그 분석
+<br>
 
-```bash
-kubectl logs ai-serving-pod
-```
+### ▍스토리지 장애
 
----
+- MySQL: 백업/복구 기반 대응 (PoC 범위)  
+- MinIO: 객체 접근 불가 시 업로드/조회 제한 발생 → 복구 후 재처리  
 
-### 스토리지 장애
+<br>
 
-| 서비스 | 대응 |
-|---|---|
-| MySQL | 백업 복구 |
-| MinIO | 스토리지 상태 확인 |
+### ▍관측 장애
 
----
-
-### 모니터링 장애
-
-Prometheus 또는 Grafana 장애 발생 시
-
-- 서비스 운영은 유지
-- 모니터링 기능만 제한
+- 관측은 독립 namespace로 격리  
+- 서비스 자체는 계속 운영 가능  
+- 복구 후 알림/대시보드 정상화  
 
 </details>
 
-<br>
-
-<details>
-<summary><h3>9. 운영 관측 (Observability)</h3></summary>
 
 <br>
-
-운영 상태는 다음 도구를 통해 관측한다.
-
-| 도구 | 역할 |
-|---|---|
-| Prometheus | 메트릭 수집 |
-| Grafana | 대시보드 시각화 |
-| Loki | 로그 수집 |
-
----
-
-### 관측 대상
-
-- Node CPU / Memory
-- Pod 상태
-- Backend 요청 처리율
-- AI 추론 응답시간
-- 서비스 에러율
-
-</details>
-
-<br>
-
-<details>
-<summary><h3>10. 운영 체크리스트</h3></summary>
-
-<br>
-
-운영자는 다음 항목을 주기적으로 확인한다.
-
-| 항목 | 확인 방법 |
-|---|---|
-| Pod 상태 | kubectl get pods |
-| Node 리소스 | Grafana Dashboard |
-| 에러 로그 | Loki |
-| AI 응답시간 | Prometheus |
-
-</details>
-
 <br>
