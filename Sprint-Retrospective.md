@@ -2,7 +2,7 @@
 > 웨이퍼 결함 탐지 시스템 — 2주 프로젝트 스프린트 회고  
 > 포맷: KPT (Keep · Problem · Try)
 
----
+
 
 <details>
 <summary><h3>Sprint 1 회고 — 인프라 · 스토리지 · CI/CD · GitOps (M1~M3)</h3></summary>
