@@ -1,15 +1,13 @@
-<details>
-<summary><h3>1. 개요</h3></summary>
 
 HPA 스케일아웃 시 새 pod가 모델 로딩 완료 전에 Ready 상태로 전환되어 트래픽을 받는 문제를 해결하기 위해 Readiness Probe를 강화했다.  
 이 문서는 문제 정의, 개선 내용, 검증 결과를 기록한다.
 
-</details>
+
 
 <br>
 
 <details>
-<summary><h3>2. 문제 정의</h3></summary>
+<summary><h3>문제 정의</h3></summary>
 
 기존 `/health` 엔드포인트는 서버 기동 즉시 `200`을 반환했다.  
 pod가 Ready 상태로 전환된 후에도 모델이 메모리에 없어 첫 요청 시 MinIO에서 **533MB 다운로드**가 발생하는 구조였다.
@@ -31,7 +29,7 @@ def health():
 <br>
 
 <details>
-<summary><h3>3. 개선 내용</h3></summary>
+<summary><h3>개선 내용</h3></summary>
 
 **app.py 변경**
 
@@ -87,7 +85,7 @@ livenessProbe:
 <br>
 
 <details>
-<summary><h3>4. 검증</h3></summary>
+<summary><h3>검증</h3></summary>
 
 **검증 명령어**
 
