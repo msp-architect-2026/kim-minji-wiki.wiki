@@ -5,9 +5,9 @@
 
 
 <details>
-<summary><h3>2. 시나리오: ai-serving 전체 장애</h3></summary>
+<summary><h3>시나리오: ai-serving 전체 장애</h3></summary>
 
-### 2.1 테스트 방법
+### 테스트 방법
 
 ```bash
 # k3s-cp1에서 - ai-serving 강제 종료
@@ -31,7 +31,7 @@ done
 ---
 
 <details>
-<summary><h3>3. Circuit Breaker 동작 확인</h3></summary>
+<summary><h3>Circuit Breaker 동작 확인</h3></summary>
 
 ### 로그 모니터링
 
@@ -64,7 +64,7 @@ kubectl logs -n application deployment/backend-backend -f | grep -E "Circuit Bre
 ---
 
 <details>
-<summary><h3>4. ai-serving 복구</h3></summary>
+<summary><h3>ai-serving 복구</h3></summary>
 
 ### 복구 명령어
 
@@ -97,7 +97,7 @@ curl -s -X POST http://api.wafer.local:32088/ai/predict \
 ---
 
 <details>
-<summary><h3>5. 테스트 결과 요약</h3></summary>
+<summary><h3>테스트 결과 요약</h3></summary>
 
 | 검증 항목 | 기대 동작 | 실제 결과 | 판정 |
 |---|---|---|---|
