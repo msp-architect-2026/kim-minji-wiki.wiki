@@ -844,7 +844,7 @@ GitLab CI와 자연스럽게 통합되며 private registry 구성이 가능하�
 
 
 <details>
-<summary><h3>8. 로그 스택 (Logging Stack)</h3></summary>
+<summary><h3>9. 로그 스택 (Logging Stack)</h3></summary>
 
 ### ▍최종 선택 스택 요약
 
@@ -877,3 +877,41 @@ Grafana 연동 | 네이티브 | 별도 구성 | 별도 구성
 
 
 <br>
+
+
+
+
+
+<details>
+<summary><h3>10. 백업 스택 (Backup Stack)</h3></summary>
+
+### ▍최종 선택 스택 요약
+
+구분 | 기술 | 선정 근거
+-- | -- | --
+Backup Tool | Velero | Kubernetes 리소스 및 PVC 백업 지원
+Storage Backend | MinIO | S3 호환 스토리지
+
+#### ▍Backup 비교
+
+비교 항목 | Velero | Manual Backup | Database Dump
+-- | -- | -- | --
+K8s 리소스 백업 | 지원 | 불가 | 불가
+PVC 백업 | 지원 | 제한적 | 불가
+자동화 | 지원 | 수동 | 수동
+운영 편의성 | 높음 | 낮음 | 중간
+
+**선정 결론: Velero**
+
+Kubernetes 리소스와 Persistent Volume을  
+통합 백업할 수 있으며  
+S3 호환 스토리지와 쉽게 연동된다.
+
+</details>
+
+
+<br>
+
+<br>
+
+
