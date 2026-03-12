@@ -8,7 +8,7 @@
 ## 전체 변경사항 요약표
 
 | # | 항목 | 설계 원안 | 실제 구현 | 변경 유형 |
-|---|------|----------|-----------|-----------|
+|---|-----|----|-----|-------|
 | 1 | 노드 역할 배치 | Node 1: CP+App, Node 2: Storage+Ops | k3s-cp1: CP+Infra, k3s-w1: App+Storage | 구현 방식 변경 |
 | 2 | GitLab CE | 미포함 | k3s-w1 Docker 배포 | **신규 추가** |
 | 3 | AI 노드 격리 | Taints/Tolerations 필수 | nodeSelector만 적용 | 범위 축소 |
