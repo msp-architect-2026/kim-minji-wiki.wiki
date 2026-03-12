@@ -38,6 +38,7 @@
 ---
 
 # 🚀 4. 프로젝트 이행 문서
+- [설계 대비 변경 사항]()
 - [Kubernetes 클러스터 구축]()
 - [GitLab CI/CD 구축]()
 - [Helm Chart 구성]()
@@ -48,6 +49,8 @@
 - [Monitoring 구축]()
 - [Logging 시스템 구축]()
 - [Backup 시스템 구축]()
+
+
 
 ---
 
