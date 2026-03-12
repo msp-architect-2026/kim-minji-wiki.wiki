@@ -1,4 +1,3 @@
-# 부하 테스트 (Load Testing & Benchmarking)
 
 <details>
 <summary><h3>1. 개요</h3></summary>
