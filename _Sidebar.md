@@ -38,27 +38,27 @@
 ---
 
 # 🚀 4. 프로젝트 이행 문서
-- [설계 대비 변경 사항]()
-- [Kubernetes 클러스터 구축]()
-- [GitLab CI/CD 구축]()
-- [Helm Chart 구성]()
-- [ArgoCD GitOps 구성]()
-- [AI Serving 구현]()
-- [Backend 구현]()
-- [Frontend 구현]()
-- [Monitoring 구축]()
-- [Logging 시스템 구축]()
-- [Backup 시스템 구축]()
+- [설계 대비 변경 사항](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Design-Revisions-&-Updates)
+- [Kubernetes 클러스터 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Kubernetes-Cluster-Provisioning)
+- [GitLab CI/CD 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/CI-CD-Pipeline-Integration-with-GitLab)
+- [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices)
+- [ArgoCD GitOps 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/GitOps-Implementation-via-ArgoCD)
+- [AI Serving 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/AI-Model-Serving-&-Inference-Pipeline)
+- [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development)
+- [Frontend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Frontend-Interface-Implementation)
+- [Monitoring 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability:-Monitoring-System-Setup)
+- [Logging 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Centralized-Logging-Infrastructure)
+- [Backup 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Backup-&-Disaster-Recovery-(DR)-System)
 
 
 
 ---
 
 # 🧪 5. 검증 및 개선
-- [부하 테스트]()
-- [HPA 검증]()
-- [Circuit Breaker 검증]()
-- [Readiness Probe 검증]()
+- [부하 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Load-Testing-&-Benchmarking)
+- [HPA 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Horizontal-Pod-Autoscaler-(HPA)-Validation)
+- [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing)
+- [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification)
 - [장애 주입 테스트]()
 - [백업 및 복구 테스트]()
 - [성능 개선 기록]()
