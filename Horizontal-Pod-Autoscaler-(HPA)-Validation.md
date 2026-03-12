@@ -1,4 +1,4 @@
-### HPA 검증 (Horizontal Pod Autoscaler Validation)
+
 
 <details>
 <summary><h3>개요</h3></summary>
