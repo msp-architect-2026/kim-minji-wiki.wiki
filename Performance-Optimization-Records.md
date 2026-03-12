@@ -1,4 +1,3 @@
-# 성능 개선 기록 (Performance Optimization Records)
 
 ### 개요
 
