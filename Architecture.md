@@ -206,3 +206,72 @@ Argo CD는 Git Repository의 Kubernetes 매니페스트를 기준으로
 </details>
 
 <br>
+
+
+
+<details>
+<summary><h3>7. Network Architecture</h3></summary>
+
+<br>
+
+본 시스템은 Kubernetes 클러스터 내부에서 서비스 간 통신이 이루어지는  
+내부 네트워크 구조(Cluster Networking)와  
+사용자 요청을 처리하는 외부 접근 경로(Ingress Network)로 구성된다.
+
+Kubernetes 네트워크는 Pod 간 통신이 가능하도록 CNI(Container Network Interface)를 통해 구성되며,  
+각 서비스는 Kubernetes Service 리소스를 통해 클러스터 내부에서 접근 가능하도록 설정된다.
+
+또한 외부 사용자 요청은 Ingress를 통해 클러스터 내부 서비스로 전달된다.
+
+### 네트워크 구성 계층
+
+시스템의 네트워크 흐름은 다음과 같은 구조를 가진다.
+
+```
+User
+↓
+Ingress Controller
+↓
+Frontend Service
+↓
+Backend Service
+↓
+AI Serving Service
+↓
+Data Layer (MinIO / MySQL)
+```
+
+### 주요 네트워크 구성 요소
+
+| Component | 역할 |
+|---|---|
+| Ingress Controller | 외부 HTTP 요청을 클러스터 내부 서비스로 전달 |
+| Service | Pod 그룹에 대한 안정적인 네트워크 엔드포인트 제공 |
+| Pod Network | Pod 간 통신을 위한 클러스터 내부 네트워크 |
+| CNI (Calico) | Kubernetes Pod 네트워크 구현 |
+
+### 네트워크 동작 흐름
+
+1. 사용자는 웹 브라우저를 통해 시스템에 접속한다.  
+2. 외부 요청은 Ingress Controller를 통해 클러스터 내부 서비스로 전달된다.  
+3. Ingress는 요청을 Frontend 서비스로 라우팅한다.  
+4. Frontend는 Backend API로 요청을 전달한다.  
+5. Backend는 AI Serving 서비스에 추론 요청을 전달한다.  
+6. AI Serving 서비스는 분석 결과를 Backend로 반환한다.  
+7. Backend는 데이터 저장 계층(MinIO / MySQL)과 통신하여 데이터를 저장한다.
+
+### 네트워크 설계 특징
+
+본 시스템의 네트워크 구조는 다음과 같은 특징을 가진다.
+
+- 서비스 간 통신을 Kubernetes Service를 통해 추상화
+- Pod 네트워크 기반 서비스 간 직접 통신 지원
+- Ingress 기반 외부 접근 경로 제공
+- AI 워크로드 노드 분리를 통한 네트워크 트래픽 분산
+
+이러한 네트워크 구조를 통해 클러스터 내부 서비스 간 안정적인 통신을 유지하고  
+외부 사용자 요청을 효율적으로 처리할 수 있도록 설계하였다.
+
+</details>
+
+<br>
