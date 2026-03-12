@@ -397,7 +397,7 @@ ArgoCD → cp1 고정 배치
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 설계 결정 근거</h3></summary>
