@@ -1,4 +1,6 @@
 ## ▍Project Roadmap
+> 본 로드맵은 GitHub Milestone 기준으로 프로젝트 진행 단계를 정리한 것이다.
+
 
 본 프로젝트는 **AI 기반 웨이퍼 결함 분석 플랫폼 구축**을 목표로,  
 멀티노드 Kubernetes 인프라 구축부터 AI 서비스 구현, 운영 안정성 검증,  
