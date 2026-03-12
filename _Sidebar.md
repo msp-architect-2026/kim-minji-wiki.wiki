@@ -59,11 +59,11 @@
 - [HPA 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Horizontal-Pod-Autoscaler-(HPA)-Validation)
 - [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing)
 - [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification)
-- [장애 주입 테스트]()
-- [백업 및 복구 테스트]()
-- [성능 개선 기록]()
+- [장애 주입 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Chaos-Engineering:-Fault-Injection-Testing)
+- [백업 및 복구 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backup-&-Restoration-Reliability-Test)
+- [성능 개선 기록](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Performance-Optimization-Records)
 - [트러블슈팅](https://github.com/msp-architect-2026/kim-minji/wiki/Troubleshooting)
-- [향후 개선 계획]()
+- [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap)
 
 ---
 
@@ -72,7 +72,7 @@
 - [릴리즈 기록](https://github.com/msp-architect-2026/kim-minji/wiki/Release-Notes)
 - [백업 및 복구](https://github.com/msp-architect-2026/kim-minji/wiki/Backup-and-Recovery)
 - [리소스 및 비용 관리](https://github.com/msp-architect-2026/kim-minji/wiki/Resource-and-Cost-Management)
-- [플랜 및 비용]()
+- [플랜 및 비용](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Resource-Allocation-&-Budgeting)
 
 ---
 
@@ -82,4 +82,4 @@
   - [2주차 회의록](https://github.com/msp-architect-2026/kim-minji/wiki/feedback(2))
 - [스프린트 회고](https://github.com/msp-architect-2026/kim-minji/wiki/Sprint-Retrospective)
 - [작업 규칙](https://github.com/msp-architect-2026/kim-minji/wiki/Working-Guidelines)
-- [프로젝트 회고]()
+- [프로젝트 회고](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Project-Retrospective)
