@@ -1,4 +1,3 @@
-# 장애 주입 테스트 (Chaos Engineering: Fault Injection Testing)
 
 <details>
 <summary><h3>1. 개요</h3></summary>
