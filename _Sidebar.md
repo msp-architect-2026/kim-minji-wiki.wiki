@@ -31,6 +31,7 @@
 - [데이터 모델 및 ERD](https://github.com/msp-architect-2026/kim-minji/wiki/Data-Model-and-ERD)
 - [배포 구조 설계](https://github.com/msp-architect-2026/kim-minji/wiki/Deployment-Architecture)
 - [환경 설정 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Config%E2%80%90policy)
+- [환경 설정 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Config%E2%80%90imp)
 - [모니터링 및 로깅 설계](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability-and-Monitoring)
 - [보안 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Security-Policy)
 - [성능 및 확장 전략](https://github.com/msp-architect-2026/kim-minji/wiki/Performance-and-Scalability-Strategy)
