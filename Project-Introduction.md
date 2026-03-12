@@ -21,19 +21,30 @@
 
 반도체 제조 공정(FAB)은 수백 개 이상의 공정 단계로 구성되며, 각 공정 단계에서는 장비 상태, 공정 파라미터(Process Recipe), 재료 특성, 환경 조건 등 다양한 변수에 의해 웨이퍼 품질이 영향을 받는다. 이러한 공정 변수의 미세한 변화는 웨이퍼 표면에 결함(defect) 형태로 나타날 수 있으며, 결함의 발생 위치와 분포 패턴은 특정 공정 이상(Process Excursion)이나 장비 상태(Tool Condition)의 변화를 반영하는 중요한 신호가 된다. 따라서 웨이퍼에서 발생하는 결함을 조기에 탐지하고 그 패턴을 분석하는 것은 반도체 제조에서 수율(Yield) 관리와 공정 안정성 확보를 위해 매우 중요한 과정이다.
 
-(공정 과정 사진) 넣기
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/0f8f306c-383e-4bdc-b487-b8fa00a79633" width="500" alt="wafer defect classification project">
+</div>
+
+<br>
 
 일반적으로 반도체 FAB에서는 Inline Inspection 장비를 통해 웨이퍼 표면의 결함 위치 정보를 수집하고, 이를 Wafer Map 형태로 시각화하여 분석한다. Wafer Map에는 Edge Ring, Center Cluster, Scratch, Random Defect 등 다양한 공간적 패턴이 나타날 수 있으며, 이러한 패턴은 특정 공정 단계의 이상이나 장비 오염(Contamination), 장비 정렬 문제(Misalignment), 공정 균일도 문제(Process Non-uniformity) 등과 밀접하게 연관된다. 따라서 공정 엔지니어는 Wafer Map 패턴을 분석하여 공정 이상 여부를 판단하고 문제의 원인을 추적하는 작업을 수행한다.
 
-(수행 과정 사진)
 
 그러나 실제 FAB 환경에서는 하루에도 수천 장 이상의 웨이퍼가 생산되며, 각 웨이퍼에서 생성되는 결함 데이터의 규모 또한 매우 크다. 또한 동일한 결함 유형이라 하더라도 공정 조건이나 장비 상태에 따라 패턴의 형태가 다양하게 변형될 수 있기 때문에, 결함 패턴을 일관되게 분류하는 것은 쉽지 않다. 이로 인해 많은 경우 공정 엔지니어의 경험과 직관에 의존한 수작업 분석이 이루어지며, 이는 분석 속도와 일관성 측면에서 한계를 가진다.
 
-(웨이퍼 사진)
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/b1e7e8e9-b5eb-438c-86aa-1da08d5128b4" width="650" alt="Model Training Architecture">
+</div>
+
+<div align="center">
+  <img src="https://github.com/user-attachments/assets/881fd799-ebe6-4ea5-bee8-65d3a0b63063" width="650" alt="System Configuration">
+</div>
+
+<br>
 
 이러한 문제를 해결하기 위해 최근에는 Wafer Map 데이터를 이미지 형태로 처리하여 결함 패턴을 자동 분류하는 딥러닝 기반 접근 방식이 활발히 연구되고 있다. 특히 CNN(Convolutional Neural Network)은 공간적 패턴 인식에 강점을 가지기 때문에 웨이퍼 결함 패턴 분석에 효과적인 모델로 활용된다. CNN 모델을 활용하면 Wafer Map에서 나타나는 결함 패턴을 자동으로 학습하여 결함 유형을 분류할 수 있으며, 이를 통해 공정 이상 감지(Process Anomaly Detection)와 공정 모니터링 효율을 향상시킬 수 있다.
 
-(웨이퍼맵, CNN 구조 사진)
+
 
 다만 실제 제조 환경에서 이러한 분석 모델을 활용하기 위해서는 단순한 모델 학습을 넘어, 안정적인 AI 추론 서비스 환경과 데이터 처리 파이프라인, 그리고 운영 상태를 지속적으로 관측할 수 있는 인프라가 함께 구축되어야 한다. 특히 생산 환경에서는 서비스 장애가 공정 데이터 분석 지연으로 이어질 수 있기 때문에 시스템의 안정성과 장애 대응 능력 또한 중요한 요소가 된다.
 
