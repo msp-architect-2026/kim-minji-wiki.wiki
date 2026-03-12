@@ -1,285 +1,340 @@
+<details>
+<summary><h3>개요</h3></summary>
+<br>
 
-## ▍요약
+웨이퍼 결함 탐지 시스템의 운영 가시성 확보를 위해 메트릭 수집/시각화 스택과 로그 수집 스택을 분리 구성했다. 인프라 레벨 메트릭(노드 CPU/메모리/디스크)부터 애플리케이션 레벨 메트릭(요청 처리율, 응답시간, 에러율), 로그까지 단일 Grafana에서 통합 조회 가능한 구조다.
 
-본 시스템의 관측 전략은 **Metrics + Logs + Health Check + HPA 지표 기반 모니터링**을 중심으로 구성된다.  
-PoC 범위이지만, 실제 운영을 가정한 **AI 추론 지연, 오류율, 리소스 사용량, 스케일링 상태**까지 관측 가능하도록 설계한다.
+```
+[ Prometheus Stack ]          [ Loki Stack ]
+kube-prometheus-stack         loki-loki-stack
+├─ Prometheus                 ├─ Loki (로그 저장)
+├─ Grafana                    └─ Promtail DaemonSet (수집)
+├─ node-exporter DaemonSet
+└─ kube-state-metrics
 
-- Metrics: Prometheus
-- Visualization: Grafana
-- Health Check: Liveness / Readiness Probe
-- 확장 지표: HPA (CPU 기반)
-- 격리: `monitoring` namespace 분리
+[ 앱 메트릭 엔드포인트 ]
+├─ backend     → /actuator/prometheus  (Spring Boot Actuator + Micrometer)
+└─ ai-serving  → /metrics              (prometheus_fastapi_instrumentator)
+```
+
+</details>
 
 ---
 
 <details>
-<summary><h3>1. 모니터링 아키텍처 구성</h3></summary>
-
+<summary><h3>스택 구성 및 배포</h3></summary>
 <br>
 
-### ▍전체 구성 흐름
+**kube-prometheus-stack**
 
-<br>
+`kim-minji-infra/monitoring` 경로에 Helm Chart로 관리. ArgoCD가 `prune: true`, `selfHeal: true`로 Git 상태를 엄격하게 강제한다.
 
-<img width="500" height="460" alt="image" src="https://github.com/user-attachments/assets/fc7a1dc4-4136-443c-b9f5-35ac08c30540" />
+```bash
+# k3s-cp1에서 실행
+kubectl get pods -n monitoring
+```
 
-<br>
+핵심 설정 (`values.yaml`):
 
-<br>
+```yaml
+grafana:
+  grafana.ini:
+    auth.anonymous:
+      enabled: true
+      org_role: Viewer
+    security:
+      allow_embedding: true     # 프론트 iframe 임베드용
+    server:
+      domain: grafana.wafer.local
+    date_formats:
+      default_timezone: Asia/Seoul
 
-### ▍구성 요소 역할
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    serviceMonitorSelectorNilUsesHelmValues: false  # 핵심: 모든 네임스페이스의 ServiceMonitor 수집
 
-| 구성 요소 | 역할 |
-|---|---|
-| <img src="https://img.shields.io/badge/Prometheus-E6522C?style=flat-square&logo=prometheus&logoColor=white"/> | 메트릭 수집 |
-| <img src="https://img.shields.io/badge/Grafana-F46800?style=flat-square&logo=grafana&logoColor=white"/> | 시각화 |
-| <img src="https://img.shields.io/badge/k3s-FFC61C?style=flat-square&logo=kubernetes&logoColor=black"/> | 리소스 메트릭 |
-| <img src="https://img.shields.io/badge/Spring%20Actuator-6DB33F?style=flat-square&logo=springboot&logoColor=white"/> | 애플리케이션 메트릭 노출 |
-| <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/> | AI 메트릭 노출 |
+alertmanager:
+  enabled: false
+```
 
-<br>
+> `serviceMonitorSelectorNilUsesHelmValues: false` 설정이 없으면 Prometheus가 같은 Helm release의 ServiceMonitor만 수집한다. 이 값을 false로 설정해야 monitoring 네임스페이스 외부(application, ai-serving)에 있는 ServiceMonitor도 감지한다.
+
+---
+
+**Loki 스택**
+
+`kim-minji-infra/loki` 경로에 별도 ArgoCD Application으로 관리. `loki-loki-stack` umbrella chart로 Loki + Promtail을 함께 배포했다.
+
+```bash
+# k3s-cp1에서 실행
+kubectl get daemonset -n monitoring
+# loki-promtail: DESIRED 3 / READY 3 → 전체 노드 수집 확인
+
+kubectl get pods -n monitoring | grep loki
+```
+
+Promtail이 DaemonSet으로 전체 3노드(k3s-cp1, k3s-w1, k3s-ai2)에 배포되어 각 노드의 컨테이너 로그를 Loki로 전송한다.
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>2. 수집 대상 메트릭 (Metrics Scope)</h3></summary>
-
+<summary><h3>애플리케이션 메트릭 엔드포인트 구현</h3></summary>
 <br>
 
-### ▍Spring Boot (application)
+**Backend (Spring Boot)**
 
-| 항목 | 목적 |
-|---|---|
-| HTTP 요청 수 | 트래픽 추이 분석 |
-| HTTP 응답 코드 분포 | 오류율 분석 |
-| API 평균 응답 시간 | 성능 모니터링 |
-| Circuit Breaker 상태 | AI 장애 감지 |
-| DB Connection Pool 상태 | DB 병목 확인 |
+`build.gradle` 의존성:
 
-<br>
+```groovy
+implementation 'org.springframework.boot:spring-boot-starter-actuator'
+implementation 'io.micrometer:micrometer-registry-prometheus'
+```
 
-### ▍FastAPI (ai-serving)
+`application.properties` 설정:
 
-| 항목 | 목적 |
-|---|---|
-| `/predict` 요청 수 | AI 호출량 확인 |
-| 추론 평균 시간 | 모델 성능 추적 |
-| 추론 오류율 | 모델 장애 감지 |
-| CPU 사용률 | HPA 기준 지표 |
-| 모델 로딩 상태 | readiness 판단 |
+```properties
+management.endpoints.web.exposure.include=health,info,prometheus
+management.endpoint.prometheus.enabled=true
+```
 
-<br>
+수집 엔드포인트: `GET /actuator/prometheus`
 
-### ▍Kubernetes 레벨
+---
 
-| 항목 | 목적 |
-|---|---|
-| Pod CPU/Memory | 리소스 모니터링 |
-| Replica 수 | HPA 동작 확인 |
-| Node 리소스 | 노드 과부하 감지 |
-| Pod Restart Count | 장애 탐지 |
+**AI Serving (FastAPI)**
 
-<br>
+```python
+from prometheus_fastapi_instrumentator import Instrumentator
+
+app = FastAPI()
+Instrumentator().instrument(app).expose(app)
+```
+
+수집 엔드포인트: `GET /metrics`
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>3. Health Check 설계</h3></summary>
-
+<summary><h3>ServiceMonitor 구성</h3></summary>
 <br>
 
-### ▍Spring Boot
+Prometheus Operator가 ServiceMonitor CRD를 감지해서 자동으로 스크레이프 대상을 추가하는 구조다. 각 앱 Helm chart에 포함시켜 ArgoCD GitOps로 배포했다.
 
-| 유형 | Endpoint | 목적 |
+**핵심 조건:** ServiceMonitor에 `release: monitoring` label이 있어야 kube-prometheus-stack의 Prometheus가 감지한다.
+
+`backend-servicemonitor`:
+
+```yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: backend-servicemonitor
+  namespace: monitoring
+  labels:
+    release: monitoring          # 필수: Prometheus selector 조건
+spec:
+  endpoints:
+  - interval: 30s
+    path: /actuator/prometheus
+    port: http
+  namespaceSelector:
+    matchNames:
+    - application                # 실제 backend Pod이 있는 네임스페이스
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: backend
+```
+
+`ai-serving-servicemonitor`:
+
+```yaml
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ai-serving-servicemonitor
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  endpoints:
+  - interval: 30s
+    path: /metrics
+    port: http
+  namespaceSelector:
+    matchNames:
+    - ai-serving
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: ai-serving
+```
+
+수집 확인:
+
+```bash
+# k3s-cp1에서 실행
+kubectl get servicemonitor -n monitoring
+
+kubectl port-forward svc/monitoring-kube-prometheus-prometheus -n monitoring 9090:9090
+# 브라우저 → http://localhost:9090/targets
+# backend-servicemonitor, ai-serving-servicemonitor 상태 UP 확인
+```
+
+</details>
+
+---
+
+<details>
+<summary><h3>Grafana 대시보드</h3></summary>
+<br>
+
+**대시보드 구성**
+
+| 대시보드 | 용도 | 출처 |
 |---|---|---|
-| Liveness | `/actuator/health/liveness` | 프로세스 생존 확인 |
-| Readiness | `/actuator/health/readiness` | DB/MinIO/AI 연결 확인 |
+| Kubernetes / Compute Resources / Cluster | 클러스터 전체 리소스 현황 | kube-prometheus-stack 기본 제공 |
+| backend-ai.json | Backend + AI 앱 메트릭 | 직접 작성 |
+| loki-logs.json | 앱 로그 조회 | 직접 작성 |
 
-<br>
+---
 
-### ▍FastAPI
+**GitOps 관리 방식**
 
-| 유형 | Endpoint | 목적 |
-|---|---|---|
-| Liveness | `/health` | 서버 생존 여부 |
-| Readiness | `/health/ready` | 모델 로딩 완료 여부 |
+직접 작성한 대시보드 2개는 `monitoring-grafana-dashboards-default` ConfigMap으로 관리된다. Grafana sidecar가 이 ConfigMap을 감지해서 자동으로 provisioning한다. Grafana Pod를 재시작해도 ArgoCD가 Git 기준으로 복원하기 때문에 대시보드가 영구 보존된다.
 
-<br>
+```bash
+# 대시보드 ConfigMap 확인
+kubectl get configmap monitoring-grafana-dashboards-default -n monitoring -o yaml | grep -E "^  [a-z].*json"
+# backend-ai.json, loki-logs.json 확인
+```
 
-### ▍운영 기준
+values.yaml sidecar 설정:
 
-| 상태 | 조치 |
-|---|---|
-| Readiness Fail | 트래픽 차단 |
-| Liveness Fail | Pod 자동 재기동 |
+```yaml
+grafana:
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard    # 이 label 달린 ConfigMap 자동 감지
+```
 
-<br>
+---
+
+**주요 PromQL**
+
+Backend:
+
+```promql
+# 요청 처리율
+rate(http_server_requests_seconds_count{job="backend-backend"}[1m])
+
+# 평균 응답시간
+rate(http_server_requests_seconds_sum[1m]) / rate(http_server_requests_seconds_count[1m])
+
+# 에러율 (5xx)
+sum(rate(http_server_requests_seconds_count{status=~"5.."}[1m])) or vector(0)
+```
+
+AI Serving:
+
+```promql
+# 요청 처리율
+rate(http_requests_total{job="ai-serving-ai-serving"}[1m])
+
+# 평균 응답시간
+rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds_count[1m])
+```
+
+---
+
+**Loki 로그 쿼리**
+
+DataSource: `http://loki.monitoring.svc.cluster.local:3100`
+
+```logql
+# AI serving 로그
+{namespace="ai-serving"}
+
+# Backend 로그
+{namespace="application", container="backend"}
+```
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>4. HPA 모니터링 전략 (AI Serving)</h3></summary>
-
+<summary><h3>프론트엔드 연동 (/monitoring 페이지)</h3></summary>
 <br>
 
-### ▍확장 기준
+Grafana `allow_embedding: true` + `auth.anonymous: Viewer` 설정으로 별도 로그인 없이 iframe 임베드를 구현했다.
 
-| 항목 | 기준 |
-|---|---|
-| 대상 | FastAPI Deployment |
-| 기준 지표 | CPU 사용률 |
-| 최소 Replica | 1 |
-| 최대 Replica | 환경에 맞게 설정 |
+트래픽 흐름:
 
-<br>
+```
+브라우저 → grafana.wafer.local:32088
+         → 맥북 /etc/hosts → 192.168.0.57
+         → Nginx Ingress → monitoring/monitoring-grafana:80
+         → Grafana Pod → iframe 렌더링
+```
 
-### ▍관측 포인트
+Grafana 설정 확인:
 
-| 항목 | 의미 |
-|---|---|
-| Replica 증가 | 트래픽 증가 |
-| CPU 급증 | 추론 부하 증가 |
-| 스케일 실패 | 리소스 부족 가능성 |
-
-<br>
+```bash
+# k3s-cp1에서 실행
+kubectl get configmap monitoring-grafana -n monitoring -o yaml | grep -A20 "grafana.ini"
+```
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>5. Grafana 대시보드 구성</h3></summary>
-
+<summary><h3>트러블슈팅</h3></summary>
 <br>
 
-### ▍Backend Dashboard
+**ServiceMonitor가 Prometheus에 감지되지 않는 문제**
 
-| 패널 | 내용 |
-|---|---|
-| API 요청 수 | 시간대별 트래픽 |
-| Error Rate | 4xx/5xx 비율 |
-| 평균 응답 시간 | Latency |
-| DB Pool 상태 | 커넥션 사용량 |
+- **증상:** ServiceMonitor 배포 후 Prometheus `/targets`에 backend, ai-serving이 나타나지 않음
+- **원인:** ServiceMonitor에 `release: monitoring` label 누락. kube-prometheus-stack Prometheus는 기본적으로 이 label이 있는 ServiceMonitor만 수집 대상으로 인식한다.
+- **해결:** `metadata.labels`에 `release: monitoring` 추가
 
-<br>
+```yaml
+metadata:
+  labels:
+    release: monitoring
+```
 
-### ▍AI Serving Dashboard
+확인 방법:
 
-| 패널 | 내용 |
-|---|---|
-| `/predict` 요청 수 | 호출량 |
-| 평균 추론 시간 | ms 기준 |
-| CPU 사용률 | HPA 기준 |
-| Replica 수 | 자동 확장 확인 |
-
-<br>
-
-### ▍Cluster Dashboard
-
-| 패널 | 내용 |
-|---|---|
-| Node CPU/Memory | 노드 부하 |
-| Pod 상태 | CrashLoop 여부 |
-| Restart Count | 안정성 지표 |
-
-<br>
+```bash
+# k3s-cp1에서 실행
+kubectl get prometheus -n monitoring -o yaml | grep -A10 "serviceMonitorSelector"
+```
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>6. 장애 탐지 시나리오</h3></summary>
-
+<summary><h3>한계 및 개선 방향</h3></summary>
 <br>
 
-### ▍AI 장애 감지
+**현재 한계**
 
-| 증상 | 관측 방법 |
-|---|---|
-| `/predict` 오류 증가 | 5xx 비율 증가 |
-| 추론 시간 급증 | Latency 상승 |
-| HPA 확장 반복 | Replica 급증 |
+- Alertmanager 비활성화 → 장애 발생 시 알림 없음, 대시보드 직접 확인 필요
+- Prometheus 보존 기간 7일 → 장기 트렌드 분석 불가
+- Grafana anonymous Viewer 허용 → 외부 노출 시 인증 강화 필요
+- Loki 단일 Pod → 로그 저장소 이중화 미적용
 
-<br>
+**개선 방향**
 
-### ▍Storage 장애 감지
-
-| 증상 | 관측 방법 |
-|---|---|
-| DB 연결 실패 | readiness fail |
-| 저장 실패 | HTTP 500 증가 |
-| MinIO 접근 실패 | 업로드 오류 |
-
-<br>
-
-### ▍Application 장애 감지
-
-| 증상 | 관측 방법 |
-|---|---|
-| Circuit Breaker Open | 상태 메트릭 |
-| WebSocket 실패 | 연결 수 감소 |
-| Pod 재시작 | Restart count 증가 |
-
-<br>
+- Alertmanager + Slack 웹훅 연동으로 이상 감지 시 즉시 알림
+- Prometheus remote_write로 장기 메트릭 외부 저장소 연동 (Thanos, VictoriaMetrics)
+- Grafana OAuth 인증 적용
 
 </details>
-
-<br>
-
-<details>
-<summary><h3>7. 관측 설계 원칙</h3></summary>
-
-<br>
-
-| 원칙 | 설명 |
-|---|---|
-| 계층별 관측 | Application / AI / Cluster 분리 |
-| 장애 전파 차단 | Namespace 기반 격리 |
-| 자동 확장 추적 | HPA 상태 모니터링 |
-| 모델 성능 추적 | inference time 기록 |
-| 운영 가시성 확보 | Grafana 대시보드 시각화 |
-| GitOps 연계 | 배포 후 즉시 검증 |
-
-<br>
-
-</details>
-
-
-
-<br>
-
-<details>
-<summary><h3>8. 확장 전략 (APM 도입 계획)</h3></summary>
-
-<br>
-
-본 PoC 단계에서는 Metrics + Health 기반 모니터링을 중심으로 구성하였다.
-
-향후 운영 환경 확장 시에는 다음과 같은 APM(Application Performance Monitoring) 체계를 추가하여
-서비스 간 호출 흐름 및 지연 구간을 추적할 수 있도록 확장할 계획이다.
-
-### ▍추가 예정 항목
-
-| 항목 | 목적 |
-|---|---|
-| Distributed Tracing | Spring ↔ AI 호출 구간 추적 |
-| OpenTelemetry 연계 | 표준 기반 트레이싱 확장 |
-| Trace 시각화 (Jaeger/Tempo) | 병목 지점 분석 |
-| Request Correlation ID 통합 | 요청 단위 추적 |
-
-현재 구조는 해당 APM 확장을 고려하여
-Correlation ID 기반 로그 설계를 전제로 한다.
-
-<br>
-
-</details>
-
-
-<br>
