@@ -912,6 +912,212 @@ S3 호환 스토리지와 쉽게 연동된다.
 
 <br>
 
+
+<details>
+<summary><h3>11. 아키텍처 설계 결정 (Architecture Decision)</h3></summary>
+
+<br>
+
+본 프로젝트는 AI 기반 웨이퍼 결함 분석 서비스를 안정적으로 운영하기 위한  
+AI Inference Platform 구축을 목표로 한다.  
+
+따라서 단순한 모델 실행 환경이 아니라  
+컨테이너 기반 서비스 운영, 자동 배포, 모니터링 환경을 포함한  
+플랫폼 아키텍처를 설계하였다.
+
+주요 아키텍처 설계 원칙은 다음과 같다.
+
+<br>
+
+### ▍Container 기반 서비스 운영
+
+AI 추론 서비스, Backend API, Frontend UI를 각각 독립적인 컨테이너로 구성하였다.  
+
+이를 통해 다음과 같은 장점을 확보할 수 있다.
+
+- 서비스 독립 배포
+- 환경 일관성 확보
+- 수평 확장 가능
+
+컨테이너 기반 구조는 Kubernetes 환경에서의 운영을 전제로 설계되었다.
+
+<br>
+
+### ▍AI Inference Service 분리
+
+AI 모델 추론 서비스는 Backend와 분리된 별도의 서비스로 구성하였다.
+
+이 구조는 다음과 같은 이유로 선택하였다.
+
+- AI 추론 워크로드와 API 요청 처리 분리
+- 모델 업데이트 시 서비스 영향 최소화
+- 독립적인 스케일링 가능
+
+이를 통해 AI 워크로드 특성에 맞는 리소스 할당이 가능하다.
+
+<br>
+
+### ▍GitOps 기반 배포 아키텍처
+
+모든 Kubernetes 리소스는 Git Repository를 통해 관리된다.
+
+배포 흐름은 다음과 같다.
+
+GitLab CI → Container Registry → ArgoCD → Kubernetes
+
+이 구조는 다음과 같은 장점을 제공한다.
+
+- 선언형 인프라 관리
+- 자동 동기화 배포
+- 롤백 용이
+
+GitOps 방식은 Kubernetes 환경에서 점점 표준적인 운영 방식으로 자리잡고 있다.
+
+<br>
+
+### ▍Observability 중심 운영
+
+서비스 운영 안정성을 확보하기 위해  
+메트릭 기반 모니터링과 로그 수집 시스템을 구축하였다.
+
+구성 요소
+
+- Prometheus : 메트릭 수집
+- Grafana : 시각화
+- Loki : 로그 저장
+- Promtail : 로그 수집
+
+이를 통해 다음을 실현할 수 있다.
+
+- 서비스 상태 관측
+- 장애 원인 분석
+- 성능 병목 확인
+
+<br>
+
+</details>
+
 <br>
 
 
+<details>
+<summary><h3>12. Technology Trade-off Analysis</h3></summary>
+
+<br>
+
+기술 스택 선정 과정에서는 단순한 기능 비교뿐 아니라  
+운영 복잡도, 리소스 사용량, 학습 환경 적합성을 고려하였다.
+
+주요 Trade-off는 다음과 같다.
+
+<br>
+
+### ▍k3s vs kubeadm
+
+kubeadm은 표준 Kubernetes 설치 방식으로  
+고급 클러스터 구성 및 HA 환경 구축에 유리하다.
+
+하지만 다음과 같은 단점이 존재한다.
+
+- 설치 및 초기 설정 복잡
+- 높은 리소스 사용량
+- 학습 환경 구축 시간 증가
+
+본 프로젝트는 멀티노드 실습 환경을 빠르게 구축하는 것이 목적이므로  
+경량 Kubernetes 배포판인 k3s를 선택하였다.
+
+<br>
+
+### ▍Istio vs Application Level Resilience
+
+서비스 메시(Istio)는 다음과 같은 기능을 제공한다.
+
+- 트래픽 제어
+- mTLS
+- Circuit Breaker
+- Observability
+
+그러나 다음과 같은 운영 부담이 존재한다.
+
+- 높은 리소스 사용량
+- 사이드카 오버헤드
+- 운영 복잡도 증가
+
+본 프로젝트 규모에서는  
+Application 레벨 장애 내성 라이브러리인 Resilience4j가  
+더 단순하고 효율적인 선택이었다.
+
+<br>
+
+### ▍Longhorn vs Local Storage
+
+Longhorn은 Kubernetes 환경에서  
+고가용성 분산 스토리지를 제공한다.
+
+그러나 다음과 같은 단점이 존재한다.
+
+- 높은 리소스 사용량
+- 운영 복잡도 증가
+- 학습 환경에서는 과도한 구성
+
+본 프로젝트는 테스트 환경이므로  
+경량 스토리지인 local-path-provisioner를 사용하였다.
+
+<br>
+
+</details>
+
+
+
+<br>
+
+
+
+<details>
+<summary><h3>13. 기슬 선택 제외 이유 (Technology Exclusion) </h3></summary>
+
+<br>
+
+기술 스택 선정 과정에서 다음 기술들도 검토되었으나  
+프로젝트 규모 및 환경 특성을 고려하여 제외하였다.
+
+<br>
+
+### ▍Service Mesh (Istio)
+
+Istio는 강력한 트래픽 제어 및 보안 기능을 제공하지만  
+다음과 같은 이유로 제외하였다.
+
+- 사이드카 기반 구조로 리소스 사용량 증가
+- 운영 복잡도 증가
+- 소규모 프로젝트에서는 과도한 구성
+
+<br>
+
+### ▍Distributed Storage (Ceph)
+
+Ceph는 분산 스토리지 환경에서 높은 확장성과 안정성을 제공한다.
+
+그러나 다음과 같은 단점이 존재한다.
+
+- 복잡한 설치 및 운영
+- 높은 리소스 요구사항
+- 소규모 실습 환경에는 과도한 구성
+
+<br>
+
+### ▍Event Driven Autoscaling (KEDA)
+
+KEDA는 이벤트 기반 자동 확장을 지원한다.
+
+하지만 본 프로젝트의 AI inference workload는  
+CPU 기반 확장이 충분하기 때문에  
+구성이 단순한 HPA를 선택하였다.
+
+<br>
+
+</details>
+
+
+<br>
+<br>
