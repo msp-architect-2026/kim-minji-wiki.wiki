@@ -1,341 +1,366 @@
-## ▍Quick Start (PoC Environment)
-> ARM64 기반 온프레미스 환경에서  
-> 멀티노드 k3s 클러스터 및 AI 서빙 인프라를 구성하는 절차
+Installation Guide
+1. 사전 요구사항
 
----
+본 프로젝트는 ARM64 기반 온프레미스 Kubernetes 클러스터 환경에서 AI 기반 웨이퍼 결함 분석 플랫폼을 구축하기 위한 인프라 설치 가이드이다.
+본 문서를 통해 VM 생성부터 Kubernetes 클러스터 구성, GitOps 기반 애플리케이션 배포까지 전체 환경을 재현할 수 있다.
 
-<details>
-<summary><h3>1. 사전 준비</h3></summary>
+1.1 호스트 환경
+<html><head></head><body>
+항목 | 내용
+-- | --
+Host | MacBook Pro M5
+Hypervisor | UTM
+OS | Ubuntu 22.04 ARM64
 
-<br>
+</body></html>
 
-### ▍하드웨어 요구사항
+1.2 VM 구성
+<html><head></head><body>
+VM | vCPU | RAM | 역할
+-- | -- | -- | --
+k3s-cp1 | 4 | 8G | Control Plane, ArgoCD, Ingress
+k3s-w1 | 4 | 12G | frontend / backend / mysql / minio / GitLab
+k3s-ai2 | 4 | 8G | AI inference 전용 노드
 
-- ARM64 머신 (Apple Silicon 권장)
-- 최소 16GB RAM (권장 24GB 이상)
-- 3 Node 구성 (Control Plane + 2 Worker)
-
-<br>
-
-### ▍OS 및 필수 패키지
-
-- Ubuntu 22.04 LTS
-- docker
-- curl
-- git
-- helm
-
-<br>
-</details>
-
-<br>
-
-<details>
-<summary><h3>2. Docker 설치</h3></summary>
-<br>
-
-```bash
-sudo apt update
-sudo apt install -y docker.io
-sudo systemctl enable docker
-sudo systemctl start docker
-sudo usermod -aG docker $USER
-```
-
-<br>
-</details>
-
-<br>
+</body></html>
 
 
 
-<details>
-<summary><h3>2.5. Hosts 매핑 (환경 전환)</h3></summary>
+1.3 네트워크 설계
+<html><head></head><body>
+VM | IP | Gateway
+-- | -- | --
+k3s-cp1 | 192.168.0.57 | 192.168.0.1
+k3s-w1 | 192.168.0.157 | 192.168.0.1
+k3s-ai2 | 192.168.0.240 | 192.168.0.1
 
-<br>
+</body></html>
+클러스터는 192.168.0.0/24 내부 네트워크에서 동작하며,
+Pod 네트워크는 Kubernetes 내부 CIDR 10.42.0.0/16을 사용한다.
 
-k3s 조인(K3S_URL)과 로컬 도메인(wafer.local) 접속을 안정적으로 유지하기 위해,
-IP를 직접 박지 않고 **호스트명 + /etc/hosts 매핑**으로 환경 변경을 흡수한다.
 
-### ▍노드 IP 매핑 표
 
-| 노드 | 공유기A(192.168.45.0/24) | 공유기B(192.168.0.0/24) |
-|---|---:|---:|
-| k3s-cp1 | 192.168.45.57 | 192.168.0.57 |
-| k3s-w1 | 192.168.45.157 | 192.168.0.157 |
-| k3s-ai1 | 192.168.45.240 | 192.168.0.240 |
+2. UTM VM 생성
 
-<br>
+UTM을 사용하여 ARM64 Ubuntu VM 3대를 생성한다.
 
-### ▍각 노드(특히 Worker)에서 /etc/hosts 등록
+생성 절차
 
-```bash
-sudo nano /etc/hosts
+1️⃣ UTM 실행
+2️⃣ + → Virtualize
+3️⃣ Linux 선택
+4️⃣ Ubuntu ARM64 ISO 선택
+5️⃣ CPU / RAM 설정
+6️⃣ 디스크 50GB 이상
+7️⃣ Network Mode : Bridged
 
-A 환경 예시: 
-192.168.45.57  k3s-cp1
-192.168.45.157 k3s-w1
-192.168.45.240 k3s-ai1
+Bridged 모드를 사용해야 VM이 물리 네트워크에 직접 연결되어 노드 간 통신이 가능하다.
 
-B 환경 예시: 
+VM 이름은 다음과 같이 설정한다.
+k3s-cp1
+k3s-w1
+k3s-ai2
+
+
+3. Ubuntu 초기 설정
+
+세 VM 모두 동일하게 수행한다.
+
+3.1 패키지 업데이트
+sudo apt update && sudo apt upgrade -y
+
+운영 환경 안정성을 위해 최신 패키지를 유지한다.
+
+
+3.2 필수 패키지 설치
+sudo apt install -y curl wget git vim net-tools
+
+패키지 | 목적
+-- | --
+curl | Kubernetes 설치
+git | GitOps
+net-tools | 네트워크 확인
+vim | 설정 편집
+
+3.3 hostname 설정
+sudo hostnamectl set-hostname k3s-cp1
+각 VM에 맞게 변경한다.
+
+hostname은 Kubernetes node 이름으로 사용된다.
+
+
+3.4 hosts 설정
+
+클러스터 내부 노드 이름 해석을 위해 설정한다.
+
+sudo tee -a /etc/hosts <<EOF
 192.168.0.57  k3s-cp1
 192.168.0.157 k3s-w1
-192.168.0.240 k3s-ai1
+192.168.0.240 k3s-ai2
+192.168.0.157 gitlab.local
+EOF
 
-확인:
-ping -c 1 k3s-cp1
-curl -k https://k3s-cp1:6443/version
-```
+검증
 
-<br>
-
-접속 PC에서 wafer.local 매핑
-
-```bash
-sudo nano /etc/hosts
-192.168.45.57 wafer.local
-192.168.0.57 wafer.local
-```
-<br> </details>
-
-<details> <summary><h3>3. k3s 설치</h3></summary>
-
-<br>
-
-### ▍Control Plane (Node1)
-
-```bash
-curl -sfL https://get.k3s.io | sh -
-```
-
-#### 노드 토큰 확인:
-
-```bash
-sudo cat /var/lib/rancher/k3s/server/node-token
-```
-
-<br>
+ping k3s-cp1
+ping gitlab.local
 
 
-### ▍Worker Node (Node2, Node3)
 
-```bash
-curl -sfL https://get.k3s.io | \
-K3S_URL=https://k3s-cp1:6443 \
-K3S_TOKEN=<NODE_TOKEN> sh -
-```
+3.5 swap 비활성화
 
-<br>
+k3s는 swap이 활성화된 환경에서 정상 동작하지 않는다.
 
-### ▍클러스터 확인
+sudo swapoff -a
+sudo sed -i '/ swap / s/^/#/' /etc/fstab
 
-<br>
+확인
 
-```bash
+free -h
+
+Swap 값이 0이어야 한다.
+
+
+
+4. 네트워크 설정 (netplan)
+
+각 VM에 고정 IP를 설정한다.
+
+설정 파일 생성
+sudo tee /etc/netplan/10-static.yaml
+
+예시 (k3s-cp1)
+
+network:
+  version: 2
+  ethernets:
+    enp0s1:
+      dhcp4: false
+      addresses:
+        - 192.168.0.57/24
+      routes:
+        - to: default
+          via: 192.168.0.1
+      nameservers:
+        addresses: [8.8.8.8,8.8.4.4]
+
+적용
+
+sudo netplan apply
+
+검증
+
+ip addr
+ping 192.168.0.1
+
+
+5. k3s 클러스터 구축
+
+본 프로젝트는 경량 Kubernetes 배포판인 k3s를 사용한다.
+
+k3s 선택 이유
+
+ARM64 환경 호환성
+
+경량 Control Plane
+
+온프레미스 환경 적합
+
+또한 기본 CNI인 flannel 대신 Calico를 사용하기 위해 flannel을 비활성화한다
+
+
+
+5.1 Control Plane 설치
+
+k3s-cp1에서 실행
+
+curl -sfL https://get.k3s.io | INSTALL_K3S_EXEC="\
+  --disable traefik \
+  --disable servicelb \
+  --flannel-backend=none \
+  --cluster-cidr=10.42.0.0/16 \
+  --disable-network-policy \
+  --node-ip=192.168.0.57" sh -
+
+
+<html><head></head><body>
+옵션 | 의미
+-- | --
+disable traefik | Ingress를 nginx로 대체
+flannel-backend=none | flannel 비활성화
+cluster-cidr | Pod 네트워크 범위
+
+</body></html>
+
+
+5.2 kubeconfig 설정
+mkdir -p ~/.kube
+sudo cp /etc/rancher/k3s/k3s.yaml ~/.kube/config
+sudo chown $(id -u):$(id -g) ~/.kube/config
+
+
+환경변수 설정
+
+echo 'export KUBECONFIG=~/.kube/config' >> ~/.bashrc
+source ~/.bashrc
+
+검증
+
 kubectl get nodes
-```
-<br>
 
-</details>
 
-<br>
 
-<details> <summary><h3>4. Namespace 생성</h3></summary>
 
-<br>
+5.3 Worker 노드 Join
+토큰 확인
 
-```bash
-kubectl create namespace infra
-kubectl create namespace gitops
-kubectl create namespace application
-kubectl create namespace ai-serving
-kubectl create namespace storage
-kubectl create namespace monitoring
-```
+sudo cat /var/lib/rancher/k3s/server/node-token
 
-<br>
+Worker join
 
-</details>
+curl -sfL https://get.k3s.io | \
+K3S_URL=https://192.168.0.57:6443 \
+K3S_TOKEN=<NODE_TOKEN> \
+INSTALL_K3S_EXEC="--node-ip=192.168.0.157" sh -
 
-<br>
+검증
 
-<details> <summary><h3>5. Calico CNI 적용</h3></summary>
+kubectl get nodes -o wide
 
-<br>
 
-```bash
-kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml
-```
 
-<br>
+6. Calico CNI 설치
 
-</details>
+Calico는 Kubernetes에서 네트워크 정책과 고급 네트워크 기능을 제공하는 CNI이다.
 
-<br>
+본 프로젝트에서는 다음 이유로 Calico를 사용한다.
 
-<details> <summary><h3>6. Nginx Ingress 설치</h3></summary>
+NetworkPolicy 지원
 
-<br>
+VXLAN 기반 Overlay 네트워크
 
-```bash
-kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/cloud/deploy.yaml
-```
+멀티노드 안정성
 
-<br>
-</details>
 
-<br>
 
-<details> <summary><h3>7. Storage 설치</h3></summary>
+설치
 
-<br>
+kubectl create -f https://raw.githubusercontent.com/projectcalico/calico/v3.27.0/manifests/tigera-operator.yaml
 
-### ▍MySQL
 
-```bash
-helm repo add bitnami https://charts.bitnami.com/bitnami
-helm install mysql bitnami/mysql -n storage
-```
+Calico 네트워크 설정
 
-<br>
+kubectl apply -f calico-custom-resources.yaml
 
-### ▍MinIO
+설정
 
-```bash
-helm repo add minio https://charts.min.io/
-helm install minio minio/minio -n storage
-```
+CIDR : 10.42.0.0/16
+encapsulation : VXLAN
 
-<br>
 
-</details>
 
-<br>
+설치 확인
 
-<details> <summary><h3>8. Monitoring 설치</h3></summary>
+kubectl get pods -n calico-system
 
-<br>
-### ▍Prometheus
+모든 Pod가 Running 상태가 될 때까지 대기한다.
 
-```bash
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm install prometheus prometheus-community/prometheus -n monitoring
-```
 
-<br>
+7. GitLab 설치
 
-### ▍Grafana
+GitLab은 CI/CD 파이프라인과 Container Registry를 제공한다.
 
-```bash
-helm install grafana prometheus-community/grafana -n monitoring
-```
+메모리 사용량이 높기 때문에 RAM이 가장 많은 k3s-w1에서 Docker 기반으로 실행한다.
 
-<br>
-</details>
+Docker 설치
 
-<br>
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+newgrp docker
 
-<details> <summary><h3>9. ArgoCD 설치</h3></summary>
+GitLab 실행
 
-<br>
+docker run -d \
+--name gitlab \
+--restart always \
+--hostname gitlab.local \
+-p 8929:80 \
+-p 5050:5050 \
+-v /srv/gitlab/config:/etc/gitlab \
+-v /srv/gitlab/logs:/var/log/gitlab \
+-v /srv/gitlab/data:/var/opt/gitlab \
+gitlab/gitlab-ce:latest
 
-```bash
+
+
+8. CoreDNS Custom 설정
+Kubernetes Pod 내부에서 gitlab.local을 해석하도록 CoreDNS를 수정한다
+
+kubectl edit configmap coredns -n kube-system
+추가
+gitlab.local:53 {
+    hosts {
+        192.168.0.157 gitlab.local
+        fallthrough
+    }
+}
+
+
+
+9. ArgoCD 설치
+
+ArgoCD는 GitOps 방식으로 Kubernetes 배포를 자동화한다.
+설치
 kubectl create namespace gitops
 kubectl apply -n gitops -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
-```
 
-초기 비밀번호 확인:
 
-```bash
-kubectl -n gitops get secret argocd-initial-admin-secret \
--o jsonpath="{.data.password}" | base64 -d
-```
+확인
+kubectl get pods -n gitops
 
-<br>
-</details>
 
-<br>
+10. Nginx Ingress 설치
 
-<details> <summary><h3>10. 애플리케이션 배포</h3></summary>
+kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/main/deploy/static/provider/cloud/deploy.yaml
 
-<br>
 
-### ▍이미지 빌드
+검증
 
-```bash
-docker build -t <registry>/app:latest .
-docker push <registry>/app:latest
-```
+kubectl get pods -n ingress-nginx
 
-<br>
 
-### ▍Helm 배포
 
-```bash
-helm install app ./chart -n application
-```
+11. GitLab Runner 설치
 
-<br>
-</details>
+GitLab Runner는 CI Pipeline을 실행하는 역할을 한다.
 
-<br>
+설치
+docker run -d \
+--name gitlab-runner \
+--restart always \
+-v /srv/gitlab-runner/config:/etc/gitlab-runner \
+-v /var/run/docker.sock:/var/run/docker.sock \
+gitlab/gitlab-runner:latest
 
-<details> <summary><h3>11. HPA 설정</h3></summary>
 
-<br>
+12. Sealed Secrets 설치
 
-```bash
-kubectl autoscale deployment fastapi \
---cpu-percent=70 \
---min=1 \
---max=5 \
--n ai-serving
-```
+Sealed Secrets는 GitOps 환경에서 Secret을 암호화하여 Git에 저장하기 위한 도구이다.
 
-<br>
-</details>
+설치
 
-<br>
+kubectl apply -f https://github.com/bitnami-labs/sealed-secrets/releases/latest/download/controller.yaml
 
-<details> <summary><h3>12. 상태 확인</h3></summary>
 
-<br>
 
-```bash
-kubectl get pods -A
-kubectl get svc -A
-kubectl get hpa -n ai-serving
-```
+13. 앱 배포 (GitOps)
 
-<br>
-</details>
+ArgoCD를 통해 Helm 기반 애플리케이션을 배포한다.
 
-<br>
+kubectl apply -f argocd-applications.yaml
 
-<details> <summary><h3>13. 기본 트러블슈팅</h3></summary>
+배포 확인
 
-<br>
+kubectl get applications -n gitops
 
-```bash
-kubectl describe pod <pod-name>
-kubectl logs <pod-name>
-kubectl get events --sort-by=.metadata.creationTimestamp
-```
 
-<br>
-</details>
-
-<br>
-
-<details> <summary><h3>14. 확장 고려사항</h3></summary>
-
-- GPU Node 추가 시 taint/toleration 적용
-- Let's Encrypt TLS 적용
-- 외부 LoadBalancer 연동
-- 외부 S3 스토리지 확장
-
-<br>
-
-</details>
-
-<br>
