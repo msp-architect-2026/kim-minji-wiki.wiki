@@ -1,16 +1,19 @@
+### HPA 검증 (Horizontal Pod Autoscaler Validation)
+
 <details>
-<summary><h3>HPA 검증 (Horizontal Pod Autoscaler Validation)</h3></summary>
+<summary><h3>개요</h3></summary>
 
 <br>
-
-### 개요
 
 ai-serving은 CPU 사용률 기반 HPA를 적용해 트래픽 급증 시 자동으로 pod를 확장한다.
 이 문서는 실제 부하 조건에서 HPA 스케일아웃/스케일다운이 설계대로 동작하는지 검증한 과정을 기록한다.
 
----
+</details>
 
-### HPA 설정
+<details>
+<summary><h3>HPA 설정</h3></summary>
+
+<br>
 
 ```yaml
 # ai-serving values.yaml
@@ -31,9 +34,12 @@ autoscaling:
 | Memory requests | 1Gi |
 | Memory limits | 3Gi |
 
----
+</details>
 
-### 검증 방법
+<details>
+<summary><h3>검증 방법</h3></summary>
+
+<br>
 
 ```bash
 # 맥북에서 - HPA 부하 테스트 실행
@@ -49,9 +55,12 @@ kubectl describe hpa ai-serving-ai-serving -n ai-serving
 watch -n 3 kubectl get pods -n ai-serving
 ```
 
----
+</details>
 
-### 스케일아웃 타임라인
+<details>
+<summary><h3>스케일아웃 타임라인</h3></summary>
+
+<br>
 
 | 시각 | 이벤트 | pod 수 | 비고 |
 |---|---|---|---|
@@ -68,9 +77,12 @@ watch -n 3 kubectl get pods -n ai-serving
 <!-- 📸 스크린샷: kubectl describe hpa 출력 결과 여기에 첨부 -->
 <!-- 📸 스크린샷: Grafana pod 수 변화 + CPU 그래프 여기에 첨부 -->
 
----
+</details>
 
-### 스케일아웃 전후 응답시간 변화
+<details>
+<summary><h3>스케일아웃 전후 응답시간 변화</h3></summary>
+
+<br>
 
 Backend 평균 응답시간 기준 (Grafana 측정값)
 
@@ -82,9 +94,12 @@ Backend 평균 응답시간 기준 (Grafana 측정값)
 | Cold Start 피크 | 17:02~17:04 | 200~290ms | 응답시간 최고점 |
 | 스케일아웃 완료 | 17:04~ | ~0ms | 완전 안정화 |
 
----
+</details>
 
-### 리소스 사용량 (피크 기준)
+<details>
+<summary><h3>리소스 사용량 (피크 기준)</h3></summary>
+
+<br>
 
 | 항목 | 수치 |
 |---|---|
@@ -92,9 +107,12 @@ Backend 평균 응답시간 기준 (Grafana 측정값)
 | ai-serving 메모리 피크 | 1.75 GiB |
 | ai-serving 메모리 (테스트 후) | 499 MiB (자동 해제) |
 
----
+</details>
 
-### 검증 결과
+<details>
+<summary><h3>검증 결과</h3></summary>
+
+<br>
 
 HPA 자동 스케일아웃/스케일다운 자체는 설계대로 정상 동작했다.
 다만 두 가지 한계가 확인됐다.
