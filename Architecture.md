@@ -19,7 +19,15 @@ Monitoring/Logging, 그리고 GitOps 기반 배포 파이프라인으로 구성�
 
 <br>
 
-(아키텍처 사진)
+
+
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/6b511c56-7154-4a21-be4c-bfb2aadc49b3" width="85%">
+</p>
+
+<br>
+
 
 본 시스템은 웨이퍼 결함 이미지를 입력으로 받아  
 AI 모델을 통해 결함 패턴을 분류하고, 그 결과를 사용자에게 제공하는  
