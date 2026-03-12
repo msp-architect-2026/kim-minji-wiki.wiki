@@ -5,6 +5,8 @@
 > 컨테이너 기반 마이크로서비스 구조와  
 > **Kubernetes 기반 멀티노드 클러스터 환경**에서 운영된다.
 
+<br>
+
 전체 시스템은 Frontend, Backend, AI Serving, Data Layer,  
 Monitoring/Logging, 그리고 GitOps 기반 배포 파이프라인으로 구성되는  
 **AI-Infra 통합 아키텍처**를 따른다.
