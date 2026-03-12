@@ -1,4 +1,3 @@
-# Kubernetes 클러스터 구축
 
 <details>
 <summary><h2>1. 개요</h2></summary>
