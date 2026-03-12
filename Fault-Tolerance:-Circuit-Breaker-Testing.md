@@ -2,12 +2,10 @@
 
 
 
-<details>
-<summary><h3>개요</h3></summary>
 
 AI 서빙 장애 시 백엔드가 최대 60초 대기 후 강제 실패 처리되는 문제를 해결하기 위해 Resilience4j Circuit Breaker를 도입했다. 이 문서는 구현 내용과 실제 장애 주입을 통한 동작 검증 결과를 기록한다.
 
-</details>
+
 
 <details>
 <summary><h3>도입 배경</h3></summary>
