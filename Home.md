@@ -1,7 +1,9 @@
 
 <br>
 
+> 9-Class Wafer Defect AI Infrastructure Multi-Node k3s · GitOps · On-Prem
 
+<br>
 
 <p align="center">
 
@@ -23,7 +25,7 @@
 
 <br>
 
-### 1. 🤖 딥러닝 모델 기반 웨이퍼 결함 자동 분류
+### 🤖 딥러닝 모델 기반 웨이퍼 결함 자동 분류
 WM-811K 데이터셋 기반으로 **9종 웨이퍼 패턴 결함 분류**를 수행합니다.
 
 | none | scratch | random |
@@ -40,7 +42,7 @@ WM-811K 데이터셋 기반으로 **9종 웨이퍼 패턴 결함 분류**를 수
 
 <br>
 
-### 2. 📊 실시간 대시보드
+### 📊 실시간 대시보드
 KPI 카드, 결함 분포, 일별 추이 차트를 통해 분석 현황을 실시간으로 확인할 수 있습니다.
 
 <p align="center">
@@ -49,7 +51,7 @@ KPI 카드, 결함 분포, 일별 추이 차트를 통해 분석 현황을 실�
 
 
 
-### 3. 📦 이력 관리 및 CSV 내보내기
+### 📦 이력 관리 및 CSV 내보내기
 검색, 페이징, 날짜·결함 유형 필터를 지원하며 분석 이력을 CSV로 내보낼 수 있습니다.
 
 <p align="center">
@@ -58,7 +60,7 @@ KPI 카드, 결함 분포, 일별 추이 차트를 통해 분석 현황을 실�
 
 
 
-### 4. 🔍 통합 모니터링
+### 🔍 통합 모니터링
 Prometheus + Grafana 기반으로 **클러스터 상태, 애플리케이션 메트릭, 운영 로그**를 통합적으로 모니터링합니다.
 
 | 구분 | 화면 |
@@ -69,7 +71,7 @@ Prometheus + Grafana 기반으로 **클러스터 상태, 애플리케이션 메�
 <br>
 
 
-> 9-Class Wafer Defect AI Infrastructure Multi-Node k3s · GitOps · On-Prem
+
 
 
 
