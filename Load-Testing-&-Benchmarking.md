@@ -1,13 +1,20 @@
+# 부하 테스트 (Load Testing & Benchmarking)
 
-이 문서는 웨이퍼 결함 탐지 시스템의 실제 부하 처리 능력을 측정하고, 병목 지점을 식별하기 위해 수행한 부하 테스트 전 과정을 기록한다.
-
-테스트 대상은 `POST /ai/predict` 단일 엔드포인트로, 이미지 업로드 → MinIO 저장 → AI 추론 → DB 저장의 복합 I/O 파이프라인이다.  
-단순 API 응답시간이 아닌 **end-to-end 처리 능력**을 측정하는 것이 핵심이다.
+<details>
+<summary><h3>1. 개요</h3></summary>
 
 <br>
 
+이 문서는 웨이퍼 결함 탐지 시스템의 실제 부하 처리 능력을 측정하고, 병목 지점을 식별하기 위해 수행한 부하 테스트 전 과정을 기록한다.
+
+테스트 대상은 `POST /ai/predict` 단일 엔드포인트로, 이미지 업로드 → MinIO 저장 → AI 추론 → DB 저장의 복합 I/O 파이프라인이다. 단순 API 응답시간이 아닌 **end-to-end 처리 능력**을 측정하는 것이 핵심이다.
+
+</details>
+
+---
+
 <details>
-<summary><h3>1. SLA 목표</h3></summary>
+<summary><h3>2. SLA 목표</h3></summary>
 
 <br>
 
@@ -20,10 +27,10 @@
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>2. 테스트 환경</h3></summary>
+<summary><h3>3. 테스트 환경</h3></summary>
 
 <br>
 
@@ -47,11 +54,10 @@
 
 ### 테스트 이미지 준비
 
-WM-811K 데이터셋에서 Kaggle 노트북으로 9개 클래스별 대표 이미지를 추출했다.  
-픽셀값(0,1,2)을 RGB 3채널로 변환(0→빨강/배경, 1→초록/정상, 2→파랑/결함) 후 64×64로 resize해서 PNG로 저장했다.
+WM-811K 데이터셋에서 Kaggle 노트북으로 9개 클래스별 대표 이미지를 추출했다. 픽셀값(0,1,2)을 RGB 3채널로 변환(0→빨강/배경, 1→초록/정상, 2→파랑/결함) 후 64×64로 resize해서 PNG 저장.
 
 ```python
-# Kaggle 노트북에서 실행 - 클래스별 100개 샘플링 후 PNG 저장
+# Kaggle 노트북 - 클래스별 100개 샘플링 후 PNG 저장
 sample_df = df.groupby('failureType').apply(
     lambda x: x.sample(n=min(len(x), 100), random_state=42)
 ).reset_index(drop=True)
@@ -61,10 +67,10 @@ sample_df = df.groupby('failureType').apply(
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>3. 테스트 시나리오</h3></summary>
+<summary><h3>4. 테스트 시나리오</h3></summary>
 
 <br>
 
@@ -77,22 +83,22 @@ sample_df = df.groupby('failureType').apply(
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>4. 단계별 테스트 결과</h3></summary>
+<summary><h3>5. 단계별 테스트 결과</h3></summary>
 
 <br>
 
 ### 0단계 - Cold Start 검증
 
-ai-serving은 모델 파일(533MB)을 컨테이너 이미지에 포함하지 않고 pod 최초 기동 시 MinIO에서 다운로드해 메모리에 로드하는 Lazy Loading 방식이다. Cold Start가 실제로 어느 정도인지 측정했다.
+ai-serving은 모델 파일(533MB)을 컨테이너 이미지에 포함하지 않고, pod 최초 기동 시 MinIO에서 다운로드해 메모리에 로드하는 Lazy Loading 방식이다.
 
 ```bash
-# 맥북에서 - pod 재시작 직후 즉시 요청
+# pod 재시작 직후 즉시 요청
 kubectl rollout restart deployment/ai-serving-ai-serving -n ai-serving
 
-# 재시작 직후 요청 (Cold Start)
+# Cold Start 측정
 time curl -s -X POST http://api.wafer.local:32088/ai/predict \
   -F "file=@/Users/mjkim/Desktop/wafer_images/Near-full/Near-full_508.png" | jq .
 
@@ -133,18 +139,11 @@ export const options = {
 };
 
 export default function () {
-  const data = {
-    file: http.file(file, 'Near-full_508.png', 'image/png'),
-  };
+  const data = { file: http.file(file, 'Near-full_508.png', 'image/png') };
   const res = http.post('http://api.wafer.local:32088/ai/predict', data);
   check(res, { 'status is 200': (r) => r.status === 200 });
   sleep(0.5);
 }
-```
-
-```bash
-# 맥북에서 실행
-k6 run /tmp/wafer_test.js
 ```
 
 **k6 결과**
@@ -219,10 +218,6 @@ export default function () {
 }
 ```
 
-```bash
-k6 run /tmp/wafer_mixed_test.js
-```
-
 **k6 결과**
 
 | 항목 | 수치 | SLA 목표 | 달성 |
@@ -245,9 +240,7 @@ k6 run /tmp/wafer_mixed_test.js
 | SdkClientException | backend → MinIO | 동시 업로드 중 연결 타임아웃 |
 | MultipartException | client → backend | 동시 요청 폭증으로 파일 업로드 실패 |
 
-**베이스라인 대비 분석**
-
-9개 클래스 이미지를 랜덤으로 처리하자 ai-serving 메모리 사용량이 442MiB → 1.25GiB로 183% 증가했다. 클래스마다 특징 맵 처리 패턴이 달라 메모리 압박이 증가한 것으로 판단된다. 평균 응답시간이 SLA 목표를 초과했고, 최대 33초의 지연이 발생했다. **단일 ai-serving pod의 처리 한계가 확인됐으며 HPA 스케일아웃의 필요성을 뒷받침한다.**
+9개 클래스 이미지를 랜덤 처리하자 ai-serving 메모리 사용량이 442MiB → 1.25GiB로 183% 증가했다. 클래스마다 특징 맵 처리 패턴이 달라 메모리 압박이 증가한 것으로 판단된다. 평균 응답시간이 SLA 목표를 초과했고, 최대 33초의 지연이 발생했다. **단일 ai-serving pod의 처리 한계가 확인됐으며 HPA 스케일아웃의 필요성을 뒷받침한다.**
 
 <!-- 📸 스크린샷: 2단계 Grafana 대시보드 (메모리 급증 구간 포함) 여기에 첨부 -->
 
@@ -259,12 +252,6 @@ VU 30, sleep 0.1s로 2단계 대비 요청 밀도를 3배 높여 HPA CPU 70% 임
 
 ```javascript
 // /tmp/wafer_hpa_test.js
-import http from 'k6/http';
-import { check, sleep } from 'k6';
-
-const images = [ /* 동일한 9개 이미지 */ ];
-const names  = [ /* 동일한 9개 파일명 */ ];
-
 export const options = {
   stages: [
     { duration: '30s', target: 30 },
@@ -283,10 +270,7 @@ export default function () {
 ```
 
 ```bash
-# 맥북에서 실행
-k6 run /tmp/wafer_hpa_test.js
-
-# 별도 터미널에서 HPA 상태 실시간 모니터링 (k3s-cp1에서)
+# HPA 상태 실시간 모니터링 (k3s-cp1에서)
 watch -n 5 kubectl get hpa -n ai-serving
 kubectl describe hpa ai-serving-ai-serving -n ai-serving
 ```
@@ -324,10 +308,10 @@ kubectl describe hpa ai-serving-ai-serving -n ai-serving
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>5. 전체 결과 종합</h3></summary>
+<summary><h3>6. 전체 결과 종합</h3></summary>
 
 <br>
 
@@ -353,36 +337,33 @@ kubectl describe hpa ai-serving-ai-serving -n ai-serving
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>6. 병목 분석 및 개선 방향</h3></summary>
+<summary><h3>7. 병목 분석 및 개선 방향</h3></summary>
 
 <br>
 
 테스트를 통해 확인된 병목은 세 가지다.
 
-### ① AI 서빙 Cold Start (우선순위: 높음)
+**① AI 서빙 Cold Start (우선순위: 높음)**
 
-새 pod 기동 시마다 MinIO에서 533MB 모델을 다운로드해 약 10초의 지연이 발생한다. HPA 스케일아웃 시 새 pod 4개가 동시에 같은 MinIO 버킷에 접근하면서 병목이 더 심해진다. Readiness Probe를 모델 로드 완료 후 Ready 전환되도록 강화해 Cold Start 중인 pod에 트래픽이 유입되지 않도록 보장하는 방향으로 개선했다.  
-→ [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification) 참조
+새 pod 기동 시마다 MinIO에서 533MB 모델을 다운로드해 약 10초의 지연이 발생한다. HPA 스케일아웃 시 새 pod 4개가 동시에 같은 MinIO 버킷에 접근하면서 병목이 더 심해진다. Readiness Probe를 모델 로드 완료 후 Ready 전환되도록 강화해 Cold Start 중인 pod에 트래픽이 유입되지 않도록 보장하는 방향으로 개선했다. → [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification) 참조
 
-### ② Circuit Breaker 미적용 (우선순위: 높음)
+**② Circuit Breaker 미적용 (우선순위: 높음)**
 
-AI 서빙 타임아웃 시 백엔드가 최대 60초 대기 후 강제 실패 처리돼 스레드를 점유하는 연쇄 장애 구조였다. Resilience4j Circuit Breaker를 도입해 장애 격리와 빠른 실패 처리를 구현했다.  
-→ [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing) 참조
+AI 서빙 타임아웃 시 백엔드가 최대 60초 대기 후 강제 실패 처리돼 스레드를 점유하는 연쇄 장애 구조였다. Resilience4j Circuit Breaker를 도입해 장애 격리와 빠른 실패 처리를 구현했다. → [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing) 참조
 
-### ③ MinIO 동시 접근 (우선순위: 중간)
+**③ MinIO 동시 접근 (우선순위: 중간)**
 
-30VU 동시 요청에서 SdkClientException 발생. MinIO 업로드와 AI 추론이 동기적으로 처리되는 구조가 원인이다. 비동기 처리 도입으로 개선 가능하나 이번 범위에서는 미구현.  
-→ [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) 참조
+30VU 동시 요청에서 SdkClientException 발생. MinIO 업로드와 AI 추론이 동기적으로 처리되는 구조가 원인이다. 비동기 처리 도입으로 개선 가능하나 이번 범위에서는 미구현. → [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) 참조
 
 </details>
 
-<br>
+---
 
 <details>
-<summary><h3>7. 테스트 한계</h3></summary>
+<summary><h3>8. 테스트 한계</h3></summary>
 
 <br>
 
