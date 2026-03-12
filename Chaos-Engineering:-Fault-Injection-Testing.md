@@ -1,12 +1,8 @@
 
-<details>
-<summary><h3>1. 개요</h3></summary>
-
 이 문서는 ai-serving 장애 시나리오에서 **Circuit Breaker**와 **Readiness Probe**가 시스템을 어떻게 보호하는지 검증한 결과를 기록한다.
 
-</details>
 
----
+
 
 <details>
 <summary><h3>2. 시나리오: ai-serving 전체 장애</h3></summary>
