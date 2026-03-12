@@ -7,43 +7,43 @@
 
 ## 전체 변경사항 요약표
 
-| # | 항목 | 설계 원안 | 실제 구현 | 변경 유형 |
-|---|-----|----|-----|-------|
-| 1 | 노드 역할 배치 | Node 1: CP+App, Node 2: Storage+Ops | k3s-cp1: CP+Infra, k3s-w1: App+Storage | 구현 방식 변경 |
-| 2 | GitLab CE | 미포함 | k3s-w1 Docker 배포 | **신규 추가** |
-| 3 | AI 노드 격리 | Taints/Tolerations 필수 | nodeSelector만 적용 | 범위 축소 |
-| 4 | TLS (Ingress) | 필수 요건 | 미구현 | 범위 축소 |
-| 5 | RBAC | 필수 요건 | 미구현 | 범위 축소 |
-| 6 | CB Fallback 응답 | `analyzeFallback()` 구현 | 예외 그대로 throw | 범위 축소 |
-| 7 | CB 타임아웃 | 5s | 10s (Cold Start 고려) | 설계 보강 |
-| 8 | CB Retry | maxAttempts 3 | 미구현 | 범위 축소 |
-| 9 | AI 전처리 파이프라인 | 일반 RGB /255.0 전제 | 동일 방식 확정 (AutoEncoder 일관성 검증) | 설계 보강 |
-| 10 | Readiness Probe + model_ready | `/health/ready` 별도 엔드포인트 | lifespan + model_ready 플래그 + 파라미터 강화 | **설계 보강** |
-| 11 | 모델 배포 방식 | 이미지 내장 | MinIO Lazy Loading | 구현 방식 변경 |
-| 12 | CI/CD 테스트 스테이지 | test → build → deploy | build → update-helm | 범위 축소 |
-| 13 | 빌드 방식 | docker:dind | kaniko (ARM64 대응) | 구현 방식 변경 |
-| 14 | WebSocket | 필수 요건 | 미구현 | 범위 축소 |
-| 15 | Slack Notification | confidence ≥ 0.90 알림 | 미구현 | 범위 축소 |
-| 16 | HPA maxReplicas | 5 | 4 | 구현 방식 변경 |
-| 17 | Loki 로깅 스택 | 미포함 | 신규 추가 (Loki + Promtail DaemonSet) | **신규 추가** |
-| 18 | 백업 CronJob | 개념 포함 | MySQL 새벽 2시 + MinIO 새벽 3시 자동화 | **설계 보강** |
-| 19 | API Base Path | `/api/*` | 도메인 기반 라우팅 (prefix 없음) | 구현 방식 변경 |
-| 20 | 업로드+추론 엔드포인트 | `POST /api/images` | `POST /ai/predict` | 구현 방식 변경 |
-| 21 | 업로드 응답 스펙 | imageId+status 비동기 구조 | id+prediction+confidence 동기 반환 | 구현 방식 변경 |
-| 22 | DELETE API | 필수 기능 | 미구현 | 범위 축소 |
-| 23 | 통합 헬스체크 API | `GET /api/health` (3개 서비스 통합) | `GET /actuator/health` (Spring 기본) | 범위 축소 |
-| 24 | CSV 내보내기 | 미포함 | `GET /wafer/records/export` 신규 | **신규 추가** |
-| 25 | AI 서빙 입력 스펙 | `imageId(UUID)` | `bucket_name + object_key` | 구현 방식 변경 |
-| 26 | AI 서빙 출력 스펙 | prediction+confidence+probabilities+modelVersion+inferenceTimeMs | prediction+confidence만 | 범위 축소 |
-| 27 | Readiness 엔드포인트 | `/health/ready` 별도 | `/health` 통합 | 구현 방식 변경 |
-| 28 | DB 테이블 수 | 5개 | 1개 (wafer_image만) | 범위 축소 |
-| 29 | wafer_image 컬럼 수 | 15개 컬럼 | 6개 컬럼 | 범위 축소 |
-| 30 | 프론트 언어 | TypeScript | JavaScript (JSX) | 구현 방식 변경 |
-| 31 | 업로드 화면 입력 필드 | file + source + lotId | file만 | 범위 축소 |
-| 32 | 결과 상세 확률 분포 차트 | 필수 요소 | 미구현 | 범위 축소 |
-| 33 | 원본 이미지 프리뷰 | 필수 요소 | 미구현 | 범위 축소 |
-| 34 | 결함 유형 컬러 시스템 | 미정의 | 전 화면 일관 적용 | **신규 추가** |
-| 35 | 드래그 앤 드롭 업로드 | 미정의 | 구현 | **신규 추가** |
+| # | 항목 | 설계 → 변경 | 변경 유형 |
+|---|------|-------------|-----------|
+| 1 | 노드 역할 배치 | Node 1: CP+App, Node 2: Storage+Ops<br>→ k3s-cp1: CP+Infra, k3s-w1: App+Storage | 구현 방식 변경 |
+| 2 | GitLab CE | 미포함<br>→ k3s-w1 Docker 배포 | **신규 추가** |
+| 3 | AI 노드 격리 | Taints/Tolerations 필수<br>→ nodeSelector만 적용 | 범위 축소 |
+| 4 | TLS (Ingress) | 필수 요건<br>→ 미구현 | 범위 축소 |
+| 5 | RBAC | 필수 요건<br>→ 미구현 | 범위 축소 |
+| 6 | CB Fallback 응답 | `analyzeFallback()` 구현<br>→ 예외 그대로 throw | 범위 축소 |
+| 7 | CB 타임아웃 | 5s<br>→ 10s (Cold Start 고려) | 설계 보강 |
+| 8 | CB Retry | maxAttempts 3<br>→ 미구현 | 범위 축소 |
+| 9 | AI 전처리 파이프라인 | 일반 RGB /255.0 전제<br>→ 동일 방식 확정 (AutoEncoder 일관성 검증) | 설계 보강 |
+| 10 | Readiness Probe + model_ready | `/health/ready` 별도 엔드포인트<br>→ lifespan + model_ready 플래그 + 파라미터 강화 | **설계 보강** |
+| 11 | 모델 배포 방식 | 이미지 내장<br>→ MinIO Lazy Loading | 구현 방식 변경 |
+| 12 | CI/CD 테스트 스테이지 | test → build → deploy<br>→ build → update-helm | 범위 축소 |
+| 13 | 빌드 방식 | docker:dind<br>→ kaniko (ARM64 대응) | 구현 방식 변경 |
+| 14 | WebSocket | 필수 요건<br>→ 미구현 | 범위 축소 |
+| 15 | Slack Notification | confidence ≥ 0.90 알림<br>→ 미구현 | 범위 축소 |
+| 16 | HPA maxReplicas | 5<br>→ 4 | 구현 방식 변경 |
+| 17 | Loki 로깅 스택 | 미포함<br>→ 신규 추가 (Loki + Promtail DaemonSet) | **신규 추가** |
+| 18 | 백업 CronJob | 개념 포함<br>→ MySQL 새벽 2시 + MinIO 새벽 3시 자동화 | **설계 보강** |
+| 19 | API Base Path | `/api/*`<br>→ 도메인 기반 라우팅 (prefix 없음) | 구현 방식 변경 |
+| 20 | 업로드+추론 엔드포인트 | `POST /api/images`<br>→ `POST /ai/predict` | 구현 방식 변경 |
+| 21 | 업로드 응답 스펙 | imageId+status 비동기 구조<br>→ id+prediction+confidence 동기 반환 | 구현 방식 변경 |
+| 22 | DELETE API | 필수 기능<br>→ 미구현 | 범위 축소 |
+| 23 | 통합 헬스체크 API | `GET /api/health` (3개 서비스 통합)<br>→ `GET /actuator/health` (Spring 기본) | 범위 축소 |
+| 24 | CSV 내보내기 | 미포함<br>→ `GET /wafer/records/export` 신규 | **신규 추가** |
+| 25 | AI 서빙 입력 스펙 | `imageId(UUID)`<br>→ `bucket_name + object_key` | 구현 방식 변경 |
+| 26 | AI 서빙 출력 스펙 | prediction+confidence+probabilities+modelVersion+inferenceTimeMs<br>→ prediction+confidence만 | 범위 축소 |
+| 27 | Readiness 엔드포인트 | `/health/ready` 별도<br>→ `/health` 통합 | 구현 방식 변경 |
+| 28 | DB 테이블 수 | 5개<br>→ 1개 (wafer_image만) | 범위 축소 |
+| 29 | wafer_image 컬럼 수 | 15개 컬럼<br>→ 6개 컬럼 | 범위 축소 |
+| 30 | 프론트 언어 | TypeScript<br>→ JavaScript (JSX) | 구현 방식 변경 |
+| 31 | 업로드 화면 입력 필드 | file + source + lotId<br>→ file만 | 범위 축소 |
+| 32 | 결과 상세 확률 분포 차트 | 필수 요소<br>→ 미구현 | 범위 축소 |
+| 33 | 원본 이미지 프리뷰 | 필수 요소<br>→ 미구현 | 범위 축소 |
+| 34 | 결함 유형 컬러 시스템 | 미정의<br>→ 전 화면 일관 적용 | **신규 추가** |
+| 35 | 드래그 앤 드롭 업로드 | 미정의<br>→ 구현 | **신규 추가** |
 
 
 
