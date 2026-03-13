@@ -128,3 +128,15 @@ HPA 자동 스케일아웃/스케일다운 자체는 설계대로 정상 동작�
 스케일아웃 시 새 pod 3개가 동시에 MinIO wafer-model 버킷에 접근해 533MB 모델을 다운로드하면서 MinIO 연결 타임아웃이 발생했다. 이 구간에 기존 1개 pod가 전체 부하를 감당해 p95가 급등했다.
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [부하 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Load-Testing-&-Benchmarking) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing) |
