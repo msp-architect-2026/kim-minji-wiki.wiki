@@ -438,3 +438,16 @@ Spring Boot Actuator `/actuator/health`로 JPA, MinIO 연결 상태를 포함한
 | CORS 와일드카드 | `allowedMethods("*")`, `allowedHeaders("*")` | 운영 전환 시 명시적 메서드/헤더 목록으로 제한 |
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [AI Serving 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/AI-Model-Serving-&-Inference-Pipeline) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Frontend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Frontend-Interface-Implementation) |
