@@ -1277,3 +1277,13 @@ image:
 
 
 <br>
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [환경 설정 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Config%E2%80%90policy) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [모니터링 및 로깅 설계](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability-and-Monitoring) |
