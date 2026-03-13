@@ -46,7 +46,7 @@ k3s-w1 (192.168.0.157, RAM 12G)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 백업 아키텍처</h3></summary>
@@ -110,7 +110,7 @@ GitLab CI (kaniko ARM64 빌드)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. MySQL 백업 CronJob</h3></summary>
@@ -208,7 +208,7 @@ kubectl exec -n storage deployment/minio-minio -- \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. MinIO 백업 CronJob</h3></summary>
@@ -287,7 +287,7 @@ kubectl logs -n storage -l job-name=minio-backup-manual -f
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. GitOps 배포 (ArgoCD)</h3></summary>
@@ -357,7 +357,6 @@ kubectl get cronjob -n storage
 
 </details>
 
----
 
 <details>
 <summary><h3>6. 복구 절차</h3></summary>
@@ -482,7 +481,8 @@ echo "MinIO objects: $MINIO_COUNT"
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>7. PersistentVolume 구조 및 데이터 경로</h3></summary>
@@ -534,7 +534,7 @@ kubectl get pv \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 비동기 처리 설계 (미구현 · 개선 방향)</h3></summary>
@@ -756,7 +756,7 @@ nginx.ingress.kubernetes.io/configuration-snippet: |
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. Circuit Breaker와 백업/복구 연계</h3></summary>
@@ -819,7 +819,7 @@ curl -s http://api.wafer.local:32088/actuator/prometheus \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 운영 레퍼런스</h3></summary>
@@ -884,3 +884,17 @@ kubectl exec -n storage deployment/minio-minio -- \
 - 전체 복구: 약 15~20분
 
 </details>
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [릴리즈 기록](https://github.com/msp-architect-2026/kim-minji/wiki/Release-Notes) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [리소스 및 비용 관리](https://github.com/msp-architect-2026/kim-minji/wiki/Resource-and-Cost-Management) |
