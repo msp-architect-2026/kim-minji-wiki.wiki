@@ -8,7 +8,7 @@ Spring Boot 3.3.4 기반 REST API 서버. 웨이퍼 이미지 업로드 → MinI
 
 <br>
 
----
+
 
 <details>
 <summary><h3>2. 기술 스택 및 의존성</h3></summary>
@@ -38,7 +38,7 @@ MinIO는 S3 호환 API를 제공하므로 별도 MinIO SDK 없이 AWS SDK로 접
 
 <br>
 
----
+
 
 <details>
 <summary><h3>3. 패키지 구조</h3></summary>
@@ -82,7 +82,7 @@ com.minjikim.codecobainbackend
 
 <br>
 
----
+
 
 <details>
 <summary><h3>4. API 명세</h3></summary>
@@ -151,7 +151,7 @@ GET /wafer/stats/defect-distribution  → 결함 유형별 분포 (prediction, c
 
 <br>
 
----
+
 
 <details>
 <summary><h3>5. 핵심 구현: Circuit Breaker</h3></summary>
@@ -246,7 +246,7 @@ Readiness Probe 강화(모델 로딩 완료 후 Ready 전환)로 이 사이클�
 
 <br>
 
----
+
 
 <details>
 <summary><h3>6. Repository 쿼리 설계</h3></summary>
@@ -274,7 +274,7 @@ List<WaferImageEntity> findByCreatedAtBetween(@Param("start") LocalDateTime star
 
 <br>
 
----
+
 
 <details>
 <summary><h3>7. CORS 설정</h3></summary>
@@ -298,7 +298,7 @@ registry.addMapping("/**")
 
 <br>
 
----
+
 
 <details>
 <summary><h3>8. 메트릭 수집 구조</h3></summary>
@@ -326,7 +326,7 @@ ServiceMonitor (monitoring 네임스페이스)
 
 <br>
 
----
+
 
 <details>
 <summary><h3>9. 빌드 및 배포</h3></summary>
@@ -394,7 +394,6 @@ kubectl get application -n gitops backend
 
 <br>
 
----
 
 <details>
 <summary><h3>10. Readiness / Liveness Probe</h3></summary>
@@ -422,7 +421,7 @@ Spring Boot Actuator `/actuator/health`로 JPA, MinIO 연결 상태를 포함한
 
 <br>
 
----
+
 
 <details>
 <summary><h3>11. 한계 및 개선 방향</h3></summary>
