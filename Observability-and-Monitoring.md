@@ -254,3 +254,14 @@ PoC 범위이지만, 실제 운영을 가정한 **AI 추론 지연, 오류율, �
 ---
 
 
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [환경 설정 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Config%E2%80%90imp) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [보안 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Security-Policy) |
