@@ -41,7 +41,7 @@
 # 🚀 4. 프로젝트 이행 문서
 - [설계 대비 변경 사항](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Design-Revisions-&-Updates)
 - [Kubernetes 클러스터 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Kubernetes-Cluster-Provisioning)
-- [NetworkPolicy 구성]()
+- [NetworkPolicy 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/NetworkPolicy-configuration)
 - [GitLab CI/CD 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/CI-CD-Pipeline-Integration-with-GitLab)
 - [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices)
 - [ArgoCD GitOps 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/GitOps-Implementation-via-ArgoCD)
