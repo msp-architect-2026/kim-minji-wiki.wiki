@@ -83,7 +83,7 @@ Redis Streams 또는 RabbitMQ를 도입하면 job 유실 방지와 재처리(ret
 
 <br>
 
----
+
 
 <details>
 <summary><h3>2. AI 서빙 고도화</h3></summary>
@@ -158,7 +158,7 @@ ai-serving의 `MODEL_KEY` 환경변수를 Helm values.yaml에서 관리하면 Ar
 
 <br>
 
----
+
 
 <details>
 <summary><h3>3. 스토리지 가용성 강화</h3></summary>
@@ -220,7 +220,7 @@ k3s-w1 장애 시
 
 <br>
 
----
+
 
 <details>
 <summary><h3>4. 네트워크 및 보안 강화</h3></summary>
@@ -302,7 +302,7 @@ kubeseal --controller-namespace kube-system --format yaml \
 
 <br>
 
----
+
 
 <details>
 <summary><h3>5. 관측 가능성(Observability) 고도화</h3></summary>
@@ -395,7 +395,7 @@ loki-stack:
 
 <br>
 
----
+
 
 <details>
 <summary><h3>6. CI/CD 파이프라인 개선</h3></summary>
@@ -462,7 +462,7 @@ k3s-w1의 리소스(vCPU4, RAM 12G)를 감안하면 3개 동시 빌드는 충분
 
 <br>
 
----
+
 
 <details>
 <summary><h3>7. 반도체 도메인 특화 개선</h3></summary>
@@ -524,7 +524,7 @@ GET /wafer/stats/defect-trend?prediction=Edge-Ring&interval=1h&days=7
 
 <br>
 
----
+
 
 <details>
 <summary><h3>8. 인프라 확장 및 프로덕션 전환</h3></summary>
@@ -587,7 +587,7 @@ k3s-w1은 너무 많은 역할을 담당하고 있어 GitLab의 메모리 소비
 
 <br>
 
----
+
 
 <details>
 <summary><h3>9. 개선 우선순위 로드맵</h3></summary>
@@ -635,3 +635,17 @@ k3s-w1은 너무 많은 역할을 담당하고 있어 GitLab의 메모리 소비
 - Triton Inference Server + GPU 노드 검토
 
 </details>
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [성능 개선 기록](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Performance-Optimization-Records) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) |
