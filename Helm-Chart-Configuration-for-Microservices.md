@@ -483,3 +483,16 @@ kubeseal --controller-namespace kube-system --format yaml \
 현재 단일 `values.yaml`만 존재한다. `values-dev.yaml`, `values-prod.yaml`로 환경별 분리 시 리소스 설정이나 replica 수를 환경에 따라 다르게 관리할 수 있다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [GitLab CI/CD 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/CI-CD-Pipeline-Integration-with-GitLab) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [ArgoCD GitOps 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/GitOps-Implementation-via-ArgoCD) |
