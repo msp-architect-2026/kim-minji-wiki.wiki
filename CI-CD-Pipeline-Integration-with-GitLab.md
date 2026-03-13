@@ -517,3 +517,16 @@ sudo gitlab-runner restart
 Docker 기반 runner는 `network_mode`를 gitlab과 같은 네트워크로 설정하고, `clone_url`은 항상 컨테이너 내부 IP를 사용한다. 호스트 IP를 경유하는 경로는 NAT 처리 방식에 따라 불안정할 수 있다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [NetworkPolicy 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/NetworkPolicy-configuration) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices) |
