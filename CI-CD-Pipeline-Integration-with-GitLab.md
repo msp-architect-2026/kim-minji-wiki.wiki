@@ -18,7 +18,7 @@ git push (develop / main)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. GitLab CE 설치 (k3s-w1 Docker)</h3></summary>
@@ -58,7 +58,7 @@ registry_external_url 'http://gitlab.local:5050'
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. GitLab Runner 설치 및 등록</h3></summary>
@@ -122,7 +122,7 @@ check_interval = 0
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 브랜치 전략</h3></summary>
@@ -143,7 +143,7 @@ develop에서 충분히 검증 후 main merge 시 배포가 트리거되는 구�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. 서비스별 .gitlab-ci.yml</h3></summary>
@@ -214,7 +214,7 @@ React/Vite는 빌드 타임에 API URL이 번들에 포함된다. 런타임 환�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. kaniko를 선택한 이유</h3></summary>
@@ -234,7 +234,7 @@ kaniko는 데몬 없이 컨테이너 레이어를 직접 조작해서 이미지�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. Registry 인증 처리</h3></summary>
@@ -248,7 +248,7 @@ echo "{\"auths\":{\"gitlab.local:5050\":{\"username\":\"$CI_REGISTRY_USER\",\"pa
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. update-helm.sh</h3></summary>
@@ -285,7 +285,7 @@ git push origin main
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. CI/CD Variables 설정</h3></summary>
@@ -301,7 +301,7 @@ GitLab UI → 각 레포 → Settings → CI/CD → Variables
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 이미지 태그 전략</h3></summary>
@@ -315,7 +315,7 @@ SHA 태그를 Helm values.yaml에 기록해서 ArgoCD가 어느 커밋 기준으
 
 </details>
 
----
+
 
 <details>
 <summary><h3>11. 파이프라인 동작 확인 명령어</h3></summary>
@@ -342,7 +342,7 @@ kubectl get application -n gitops
 
 </details>
 
----
+
 
 <details>
 <summary><h3>12. 트러블슈팅</h3></summary>
