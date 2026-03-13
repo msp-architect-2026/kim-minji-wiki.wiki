@@ -186,3 +186,12 @@ AI 추론 서비스의 안정적인 운영을 위해 장애 대응 및 확장 �
 
 
 <br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [아키텍처](https://github.com/msp-architect-2026/kim-minji/wiki/Architecture) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [설치 가이드](https://github.com/msp-architect-2026/kim-minji/wiki/Installation-Guide) |
