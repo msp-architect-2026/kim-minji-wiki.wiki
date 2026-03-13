@@ -264,3 +264,13 @@
 
 <br>
 <br>
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [화면 설계서](https://github.com/msp-architect-2026/kim-minji/wiki/UI-Design-Specification) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [개발 환경](https://github.com/msp-architect-2026/kim-minji/wiki/Development-Environment) |
