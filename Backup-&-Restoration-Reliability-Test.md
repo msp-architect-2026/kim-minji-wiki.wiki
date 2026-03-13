@@ -147,3 +147,16 @@ kubectl logs -n storage job/minio-backup-manual
 - MinIO Lifecycle Policy로 30일 이상 백업 자동 삭제 적용
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [장애 주입 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Chaos-Engineering:-Fault-Injection-Testing) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [성능 개선 기록](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Performance-Optimization-Records) |
