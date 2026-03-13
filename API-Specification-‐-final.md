@@ -721,3 +721,18 @@ MinIO 접근은 boto3 s3 클라이언트(signature_version: s3v4, region: us-eas
 | `GET` | `/metrics` | Prometheus 메트릭 |
 
 </details>
+
+
+
+<br>
+
+<br>
+
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [ArgoCD GitOps 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/GitOps-Implementation-via-ArgoCD) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [데이터 모델 및 ERD(after)](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Model-and-ERD-%E2%80%90-after) |
