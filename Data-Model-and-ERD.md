@@ -241,3 +241,14 @@
 
 <br>
 
+
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [API 명세서](https://github.com/msp-architect-2026/kim-minji/wiki/API-Specification) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [배포 구조 설계](https://github.com/msp-architect-2026/kim-minji/wiki/Deployment-Architecture) |
