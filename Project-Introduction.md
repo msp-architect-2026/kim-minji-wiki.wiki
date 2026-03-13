@@ -240,3 +240,17 @@ AI 서빙 서비스는 컨테이너 기반 환경에서 운영되며, 서비스 
 </details>
 
 <br>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [기술 스택 선정 근거](https://github.com/msp-architect-2026/kim-minji/wiki/Tech-Stack-Rationale) |
+
