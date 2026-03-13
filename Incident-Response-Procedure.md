@@ -1060,7 +1060,7 @@ kubectl get secret -n kube-system \
 
 </details>
 
----
+
 
 > **최종 업데이트**: 부하테스트 최종 보고서 (구현 전 → CB → CB+Readiness 3단계 비교) 반영  
 > **관련 문서**: 인프라 구조, 소프트웨어 구조, 부하테스트 최종 보고서
