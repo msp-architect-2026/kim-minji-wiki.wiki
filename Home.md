@@ -88,5 +88,35 @@ Prometheus + Grafana 기반으로 **클러스터 상태, 애플리케이션 메�
 
 
 
+## ▍문서 안내
+
+<br>
+
+| 문서 | 바로가기 |
+|------|----------|
+| 📖 Wiki 전체 문서 | [Wiki 이동](https://github.com/msp-architect-2026/kim-minji/wiki) |
+| 📋 칸반보드 | [칸반보드 이동](https://github.com/orgs/msp-architect-2026/projects/41) |
+| 🖥️ 개발 환경 | [개발 환경 보기](https://github.com/msp-architect-2026/kim-minji/wiki/Development-Environment) |
+| 🔗 API 명세 | [API 명세 보기](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/API-Specification-%E2%80%90-final) |
+| 🗂 데이터 모델 및 ERD | [데이터 모델 보기](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Model-and-ERD-%E2%80%90-after) |
+| 🛠 트러블슈팅 | [트러블슈팅 보기](https://github.com/msp-architect-2026/kim-minji/wiki/Troubleshooting) |
+
+
+
+---
+
+
+
+## ▍Repository Structure
+
+본 프로젝트는 **서비스별 역할을 명확히 분리한 멀티 레포 구조**로 구성되어 있습니다.
+
+| Repository | 설명 |
+|------------|------|
+| 🧱 [kim-minji-infra](https://github.com/msp-architect-2026/kim-minji-infra) | k3s 클러스터 및 GitOps 인프라 구성 |
+| 🖥 [kim-minji-frontend](https://github.com/msp-architect-2026/kim-minji-frontend) | React 기반 웹 대시보드 |
+| ⚙️ [kim-minji-backend](https://github.com/msp-architect-2026/kim-minji-backend) | Spring Boot API 서버 |
+| 🧠 [kim-minji-ai](https://github.com/msp-architect-2026/kim-minji-ai) | FastAPI 기반 AI 추론 서비스 |
+| ⛵ [kim-minji-helm](https://github.com/msp-architect-2026/kim-minji-helm) | Kubernetes Helm Chart |
 
 
