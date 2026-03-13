@@ -616,4 +616,4 @@ GPU 없는 CPU 기반 추론이라 처리 속도에 구조적 한계가 있다. 
 
 | ← Previous | Archive | Next → |
 |-----------|---------|--------|
-| [데이터 모델 및 ERD(after)](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Model-and-ERD-%E2%80%90-after) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development) |
+| [데이터 모델 및 ERD](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Model-and-ERD-%E2%80%90-after) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development) |
