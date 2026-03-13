@@ -313,6 +313,7 @@ MySQL과 MinIO는 모두 `k3s-w1` 노드에 고정 배치되며, `local-path-pro
 
 ---
 
+
 | ← Previous | Archive | Next → |
 |-----------|---------|--------|
 | [API 명세서](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/API-Specification-%E2%80%90-final) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [AI Serving 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/AI-Model-Serving-&-Inference-Pipeline) |
