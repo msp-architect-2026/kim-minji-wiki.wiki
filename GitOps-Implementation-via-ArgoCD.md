@@ -26,7 +26,7 @@ argocd app list
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>2. Git 레포지토리 구성</h3></summary>
@@ -53,7 +53,7 @@ argocd app list
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>3. ArgoCD Application 전체 구성</h3></summary>
@@ -79,7 +79,7 @@ argocd app list
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>4. syncPolicy 설계</h3></summary>
@@ -126,7 +126,7 @@ kube-prometheus-stack은 CRD 크기가 커서 기본 client-side apply 방식으
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>5. Application 매니페스트 상세</h3></summary>
@@ -192,7 +192,7 @@ spec:
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>6. GitOps 배포 파이프라인 전체 흐름</h3></summary>
@@ -233,7 +233,7 @@ kubectl -n gitops patch application backend \
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>7. 실제 배포 이력</h3></summary>
@@ -271,7 +271,7 @@ argocd app rollback backend 28
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>8. 네임스페이스 자동 생성 & Cross-namespace 리소스</h3></summary>
@@ -302,7 +302,7 @@ servicemonitor.monitoring.coreos.com/backend-servicemonitor
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>9. 검증 명령어</h3></summary>
@@ -328,7 +328,7 @@ argocd app logs backend
 </details>
 <br>
 
----
+
 
 <details>
 <summary><h3>10. 한계 및 향후 개선</h3></summary>
