@@ -3,6 +3,16 @@
 
 
 
+<summary><h3>테스트 결과 요약</h3></summary>
+
+| 검증 항목 | 기대 동작 | 실제 결과 | 판정 |
+|---|---|---|---|
+| Circuit Breaker OPEN 전환 | 실패율 50% 초과 시 차단 | 5건 실패 후 즉시 차단 | ✅ |
+| OPEN 상태 빠른 실패 | AI 서버 접근 없이 즉시 에러 반환 | 즉시 차단 확인 | ✅ |
+| HALF_OPEN 자동 전환 | 30초 후 자동 전환 | 30초 후 전환 확인 | ✅ |
+| 복구 후 CLOSED 전환 | 3건 성공 시 정상화 | 복구 후 CLOSED 전환 확인 | ✅ |
+| Readiness Probe 보호 | 모델 로딩 중 트래픽 차단 | NotReady 유지 79초 확인 | ✅ |
+
 
 <details>
 <summary><h3>시나리오: ai-serving 전체 장애</h3></summary>
@@ -28,7 +38,7 @@ done
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Circuit Breaker 동작 확인</h3></summary>
@@ -61,7 +71,7 @@ kubectl logs -n application deployment/backend-backend -f | grep -E "Circuit Bre
 
 </details>
 
----
+
 
 <details>
 <summary><h3>ai-serving 복구</h3></summary>
@@ -94,20 +104,9 @@ curl -s -X POST http://api.wafer.local:32088/ai/predict \
 
 </details>
 
----
 
-<details>
-<summary><h3>테스트 결과 요약</h3></summary>
 
-| 검증 항목 | 기대 동작 | 실제 결과 | 판정 |
-|---|---|---|---|
-| Circuit Breaker OPEN 전환 | 실패율 50% 초과 시 차단 | 5건 실패 후 즉시 차단 | ✅ |
-| OPEN 상태 빠른 실패 | AI 서버 접근 없이 즉시 에러 반환 | 즉시 차단 확인 | ✅ |
-| HALF_OPEN 자동 전환 | 30초 후 자동 전환 | 30초 후 전환 확인 | ✅ |
-| 복구 후 CLOSED 전환 | 3건 성공 시 정상화 | 복구 후 CLOSED 전환 확인 | ✅ |
-| Readiness Probe 보호 | 모델 로딩 중 트래픽 차단 | NotReady 유지 79초 확인 | ✅ |
 
-</details>
 
 
 
