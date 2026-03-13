@@ -60,7 +60,7 @@ POST /ai/predict (multipart/form-data)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 장애 등급 분류</h3></summary>
@@ -91,7 +91,7 @@ POST /ai/predict (multipart/form-data)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 장애 감지 방법</h3></summary>
@@ -169,7 +169,7 @@ kubectl get events -A --sort-by='.lastTimestamp' | tail -20
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 장애 유형별 대응 절차</h3></summary>
@@ -449,7 +449,7 @@ kubectl run dns-test --image=busybox --restart=Never --rm -it -- \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. HPA 스케일아웃 장애 대응</h3></summary>
@@ -530,7 +530,7 @@ kubectl describe hpa -n ai-serving
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. Circuit Breaker 장애 대응</h3></summary>
@@ -597,7 +597,7 @@ kubectl rollout status deployment/backend-backend -n application
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 데이터 복구 절차</h3></summary>
@@ -677,7 +677,7 @@ kubectl rollout restart deployment/ai-serving-ai-serving -n ai-serving
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 노드 장애 대응</h3></summary>
@@ -770,7 +770,6 @@ curl -sfL https://get.k3s.io | \
 
 </details>
 
----
 
 <details>
 <summary><h3>9. 비동기 처리 미구현 한계 및 개선 방향</h3></summary>
@@ -873,7 +872,7 @@ GET /ai/result/{jobId}
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 모니터링 스택 장애 대응</h3></summary>
@@ -945,7 +944,7 @@ kubectl rollout restart daemonset/loki-promtail -n monitoring
 
 </details>
 
----
+
 
 <details>
 <summary><h3>11. Sealed Secrets 관련 장애</h3></summary>
@@ -1005,7 +1004,7 @@ kubectl get secret -n kube-system \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>12. 장애 대응 체크리스트</h3></summary>
@@ -1065,3 +1064,16 @@ kubectl get secret -n kube-system \
 
 > **최종 업데이트**: 부하테스트 최종 보고서 (구현 전 → CB → CB+Readiness 3단계 비교) 반영  
 > **관련 문서**: 인프라 구조, 소프트웨어 구조, 부하테스트 최종 보고서
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [릴리즈 기록](https://github.com/msp-architect-2026/kim-minji/wiki/Release-Notes) |
