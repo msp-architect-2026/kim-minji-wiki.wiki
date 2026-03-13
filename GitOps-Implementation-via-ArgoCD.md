@@ -365,6 +365,7 @@ argocd app logs backend
 <br>
 <br>
 <br>
+
 ---
 
 | ← Previous | Archive | Next → |
