@@ -17,7 +17,7 @@
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 인프라 리소스 설계</h3></summary>
@@ -68,7 +68,7 @@ HPA 스케일아웃 시에도 ai-serving Pod는 반드시 k3s-ai2에만 배치�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 컴포넌트별 리소스 스펙</h3></summary>
@@ -125,7 +125,7 @@ HPA는 `requests` 기준으로 CPU 사용률을 계산한다. requests를 낮게
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. HPA 설계 및 스케일아웃 동작</h3></summary>
@@ -195,7 +195,7 @@ def health():
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. 스토리지 리소스 관리</h3></summary>
@@ -242,7 +242,7 @@ restartPolicy: OnFailure
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. 모니터링 기반 리소스 사용 실측</h3></summary>
@@ -300,7 +300,8 @@ rate(http_request_duration_seconds_sum[1m]) / rate(http_request_duration_seconds
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>7. Circuit Breaker와 리소스 보호</h3></summary>
@@ -358,7 +359,8 @@ HPA 스케일아웃 + Cold Start 구간에서 HALF_OPEN 재진입 사이클이 �
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>8. 부하테스트 SLA 달성 현황</h3></summary>
@@ -391,7 +393,8 @@ HPA 스케일아웃 + Cold Start 구간에서 HALF_OPEN 재진입 사이클이 �
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>9. 병목 분석 및 원인</h3></summary>
@@ -439,7 +442,8 @@ MinIO 업로드와 AI 추론이 모두 완료되어야 클라이언트에 응답
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>10. 비동기 처리 도입 방향 (미구현)</h3></summary>
@@ -549,7 +553,8 @@ const pollJobStatus = async (jobId) => {
 
 </details>
 
----
+
+
 
 <details>
 <summary><h3>11. 프로덕션 전환 시 개선 항목</h3></summary>
