@@ -91,6 +91,11 @@ CREATE TABLE wafer_image (
 현재 MySQL 테이블은 `wafer_image` 단일 테이블로 외래키 관계가 없다.  
 MinIO 버킷과의 연결은 `filepath` 컬럼을 통한 논리적 참조다.
 
+
+<img width="738" height="877" alt="image" src="https://github.com/user-attachments/assets/df5a9287-f2ee-4446-98f5-d5730c1f07d7" />
+
+
+
 ```
 ┌─────────────────────────────────┐
 │          wafer_image            │
@@ -117,6 +122,9 @@ MinIO 버킷과의 연결은 `filepath` 컬럼을 통한 논리적 참조다.
     ├─ wafer-images/  (mirror)                    ← MinIO wafer-images 증분 백업
     └─ wafer-model/   (mirror)                    ← MinIO wafer-model 증분 백업
 ```
+
+
+
 
 ### 데이터 흐름
 
