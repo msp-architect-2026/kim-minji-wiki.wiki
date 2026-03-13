@@ -253,3 +253,13 @@ confidence ≥ 0.90 시 알림 트리거 가능
 <br>
 
 
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [개발 환경](https://github.com/msp-architect-2026/kim-minji/wiki/Development-Environment) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [AI 모델 설계](https://github.com/msp-architect-2026/kim-minji/wiki/AI-Model-Architecture-&-Training-Strategy) |
