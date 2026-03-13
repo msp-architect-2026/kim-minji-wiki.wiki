@@ -8,7 +8,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 환경 구성</h3></summary>
@@ -46,7 +46,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 네트워크 설계</h3></summary>
@@ -63,7 +63,7 @@ CNI는 기본 Flannel 대신 Calico를 사용해 NetworkPolicy 기반 네임스�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 설치 과정</h3></summary>
@@ -244,7 +244,7 @@ kubectl patch deployment coredns -n kube-system --type=json \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. 최종 클러스터 상태 검증</h3></summary>
@@ -267,7 +267,7 @@ kubectl run nettest --image=busybox --restart=Never --rm -it -- ping -c3 <다른
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. 트러블슈팅</h3></summary>
@@ -419,7 +419,7 @@ kubectl rollout restart statefulset argocd-application-controller -n gitops
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 설계 결정 근거</h3></summary>
