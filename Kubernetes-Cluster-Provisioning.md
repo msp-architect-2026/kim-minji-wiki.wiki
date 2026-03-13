@@ -442,3 +442,16 @@ AI 추론은 CPU와 메모리를 집중적으로 사용한다.
 k3s-ai2를 전용 노드로 분리하고 `nodeSelector: role=ai-serving`으로 ai-serving Pod만 스케줄링되도록 했다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [설계 대비 변경 사항](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Design-Revisions-&-Updates) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [NetworkPolicy 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/NetworkPolicy-configuration) |
