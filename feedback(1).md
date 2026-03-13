@@ -1,11 +1,12 @@
 # 📅 1주차 회의록
 
-## ▍개요
 
 프로젝트 초기 방향 수립 및 인프라 아키텍처 결정을 위한 회의.  
 멀티노드 k3s 클러스터 전환, CI/CD 파이프라인 설계, 우선순위 일정 조율이 핵심 논의 사항이었다.
 
----
+<br>
+<br>
+
 
 <details>
 <summary><h3>📌 1차 회의 — 2025년 2월 11일</h3></summary>
@@ -113,7 +114,11 @@
 
 </details>
 
----
+
+<br>
+<br>
+<br>
+
 
 <details>
 <summary><h3>📌 2차 회의 — 2025년 2월 25일</h3></summary>
@@ -207,11 +212,7 @@
 
 </details>
 
----
 
-| ← Previous | Archive | Next → |
-|-----------|---------|--------|
-| [회의 및 피드백 관리](https://github.com/msp-architect-2026/kim-minji/wiki/Meeting-and-Feedback) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [2주차 회의록](https://github.com/msp-architect-2026/kim-minji/wiki/feedback(2)) |
 
 
 
