@@ -282,3 +282,15 @@ Replica 증가 <br>
 
 
 <br>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [보안 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Security-Policy) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [설계 대비 변경 사항](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Design-Revisions-&-Updates) |
