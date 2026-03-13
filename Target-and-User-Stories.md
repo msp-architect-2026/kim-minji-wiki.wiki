@@ -209,3 +209,14 @@ AI 기반 분석 시스템을 도입함으로써
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [문제 정의](https://github.com/msp-architect-2026/kim-minji/wiki/Problem-Statement) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [비즈니스 시나리오](https://github.com/msp-architect-2026/kim-minji/wiki/Business-Scenario) |
