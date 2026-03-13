@@ -3,7 +3,6 @@
 
 부하테스트 결과를 기반으로 두 가지 구조적 문제를 개선했다. 각 개선 사항의 배경, 구현 내용, 전후 비교를 기록한다.
 
----
 
 <details>
 <summary><h3>개선 1: Circuit Breaker 도입</h3></summary>
@@ -32,7 +31,7 @@ AI 서빙 타임아웃 시 백엔드가 60초 대기 후 강제 실패. 스레�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>개선 2: Readiness Probe 강화</h3></summary>
@@ -60,7 +59,7 @@ AI 서빙 타임아웃 시 백엔드가 60초 대기 후 강제 실패. 스레�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3단계 비교 종합</h3></summary>
@@ -88,3 +87,16 @@ AI 서빙 타임아웃 시 백엔드가 60초 대기 후 강제 실패. 스레�
 <!-- 📸 스크린샷: 3단계 비교 Grafana 응답시간 그래프 여기에 첨부 -->
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [백업 및 복구 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backup-&-Restoration-Reliability-Test) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [트러블슈팅](https://github.com/msp-architect-2026/kim-minji/wiki/Troubleshooting) |
