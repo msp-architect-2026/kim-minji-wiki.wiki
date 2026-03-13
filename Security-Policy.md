@@ -240,6 +240,18 @@ PoC 범위이지만, 실제 운영 환경을 가정한 보안 기준을 적용�
 
 <br>
 
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [모니터링 및 로깅 설계](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability-and-Monitoring) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [성능 및 확장 전략](https://github.com/msp-architect-2026/kim-minji/wiki/Performance-and-Scalability-Strategy) |
+
 ### ▍파일 업로드 보안
 
 - 파일 확장자 및 MIME 타입 검증
