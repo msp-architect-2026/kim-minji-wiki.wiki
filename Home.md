@@ -119,3 +119,13 @@ Prometheus + Grafana 기반으로 **클러스터 상태, 애플리케이션 메�
 | ⛵ [kim-minji-helm](https://github.com/msp-architect-2026/kim-minji-helm) | Kubernetes Helm Chart |
 
 
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| - | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [프로젝트 소개](https://github.com/msp-architect-2026/kim-minji/wiki/project-introduction) |
