@@ -29,7 +29,7 @@ Calico NetworkPolicy를 적용해 허용된 출처에서만 각 서비스에 접
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 정책 상세</h3></summary>
@@ -180,7 +180,7 @@ spec:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 트래픽 흐름 요약</h3></summary>
@@ -211,7 +211,7 @@ storage
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 검증</h3></summary>
@@ -249,7 +249,7 @@ kubectl get networkpolicy -n storage mysql-netpol -o yaml
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. 설계 결정 근거</h3></summary>
