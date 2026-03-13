@@ -45,6 +45,8 @@
 - [GitLab CI/CD 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/CI-CD-Pipeline-Integration-with-GitLab)
 - [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices)
 - [ArgoCD GitOps 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/GitOps-Implementation-via-ArgoCD)
+- [API 명세서]()
+- [데이터 모델 및 ERD]()
 - [AI Serving 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/AI-Model-Serving-&-Inference-Pipeline)
 - [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development)
 - [Frontend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Frontend-Interface-Implementation)
