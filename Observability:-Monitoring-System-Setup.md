@@ -19,7 +19,7 @@ kube-prometheus-stack         loki-loki-stack
 
 </details>
 
----
+
 
 <details>
 <summary><h3>스택 구성 및 배포</h3></summary>
@@ -78,7 +78,6 @@ Promtail이 DaemonSet으로 전체 3노드(k3s-cp1, k3s-w1, k3s-ai2)에 배포�
 
 </details>
 
----
 
 <details>
 <summary><h3>애플리케이션 메트릭 엔드포인트 구현</h3></summary>
@@ -117,7 +116,7 @@ Instrumentator().instrument(app).expose(app)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>ServiceMonitor 구성</h3></summary>
@@ -186,7 +185,7 @@ kubectl port-forward svc/monitoring-kube-prometheus-prometheus -n monitoring 909
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Grafana 대시보드</h3></summary>
@@ -265,7 +264,7 @@ DataSource: `http://loki.monitoring.svc.cluster.local:3100`
 
 </details>
 
----
+
 
 <details>
 <summary><h3>프론트엔드 연동 (/monitoring 페이지)</h3></summary>
@@ -291,7 +290,7 @@ kubectl get configmap monitoring-grafana -n monitoring -o yaml | grep -A20 "graf
 
 </details>
 
----
+
 
 <details>
 <summary><h3>트러블슈팅</h3></summary>
@@ -318,7 +317,7 @@ kubectl get prometheus -n monitoring -o yaml | grep -A10 "serviceMonitorSelector
 
 </details>
 
----
+
 
 <details>
 <summary><h3>한계 및 개선 방향</h3></summary>
@@ -338,3 +337,15 @@ kubectl get prometheus -n monitoring -o yaml | grep -A10 "serviceMonitorSelector
 - Grafana OAuth 인증 적용
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Frontend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Frontend-Interface-Implementation) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Logging 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Centralized-Logging-Infrastructure) |
