@@ -300,3 +300,13 @@ AI 서버는 imageId를 기반으로 내부 MinIO에서 이미지를 조회한�
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [AI 모델 설계](https://github.com/msp-architect-2026/kim-minji/wiki/AI-Model-Architecture-&-Training-Strategy) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [데이터 모델 및 ERD](https://github.com/msp-architect-2026/kim-minji/wiki/Data-Model-and-ERD) |
