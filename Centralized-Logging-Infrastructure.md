@@ -31,7 +31,7 @@ k3s-ai2가 ai-serving 전용으로 이미 RAM 8G를 사용 중이고, 전체 클
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 아키텍처</h3></summary>
@@ -61,7 +61,7 @@ Frontend Monitoring 페이지 (/monitoring)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 레포지토리 구조 및 Helm Chart</h3></summary>
@@ -129,7 +129,7 @@ loki-stack:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. ArgoCD 배포</h3></summary>
@@ -194,7 +194,6 @@ Promtail pod가 정확히 3개(노드 수와 동일)인 것을 확인한다. Dae
 
 </details>
 
----
 
 <details>
 <summary><h3>5. Promtail 로그 수집 구조</h3></summary>
@@ -254,7 +253,7 @@ kubectl logs -n monitoring <promtail-pod-name> --tail=20
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. Grafana DataSource 연동</h3></summary>
@@ -302,7 +301,7 @@ ConfigMap에 Loki DataSource가 포함되어 있으면 Grafana가 기동 시 자
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. Grafana 로그 대시보드</h3></summary>
@@ -337,7 +336,7 @@ backend 쿼리에서 `container="backend"` 필터를 추가한 이유는 applica
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. Frontend 통합</h3></summary>
@@ -360,7 +359,6 @@ grafana.ini:
 
 </details>
 
----
 
 <details>
 <summary><h3>9. 운영 쿼리 레퍼런스</h3></summary>
@@ -412,7 +410,7 @@ kubectl exec -n monitoring loki-0 -- \
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 리소스 현황 및 한계</h3></summary>
@@ -445,3 +443,15 @@ kubectl exec -n monitoring loki-0 -- \
 - 로그 레벨 기반 알럿 추가 (ERROR 로그 급증 시 Grafana Alert 발송)
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Monitoring 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability:-Monitoring-System-Setup) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Backup 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Backup-&-Disaster-Recovery-(DR)-System) |
