@@ -278,3 +278,13 @@ PoC 범위이지만 실제 운영 및 팀 협업을 가정하여
 
 <br> 
 <br>
+
+
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [리소스 및 비용 관리](https://github.com/msp-architect-2026/kim-minji/wiki/Resource-and-Cost-Management) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [1주차 회의록](https://github.com/msp-architect-2026/kim-minji/wiki/feedback(1)) |
