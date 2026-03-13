@@ -228,3 +228,15 @@ docs: 릴리즈 로그 업데이트
 </details>
 
 <br>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [스프린트 회고](https://github.com/msp-architect-2026/kim-minji/wiki/Sprint-Retrospective) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [프로젝트 회고](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Project-Retrospective) |
