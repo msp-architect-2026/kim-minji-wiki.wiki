@@ -308,3 +308,16 @@ ADR, 아키텍처 다이어그램, 트러블슈팅 문서를 구현과 병행해
 </details>
 
 <br>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [2주차 회의록](https://github.com/msp-architect-2026/kim-minji/wiki/feedback(2)) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [작업 규칙](https://github.com/msp-architect-2026/kim-minji/wiki/Working-Guidelines) |
