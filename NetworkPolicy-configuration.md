@@ -277,3 +277,16 @@ Ingress만 제한하고 Egress는 열어뒀다.
 인바운드 접근 제어만으로도 불필요한 서비스 간 접근 차단이라는 핵심 목표는 달성할 수 있다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Kubernetes 클러스터 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Kubernetes-Cluster-Provisioning) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [GitLab CI/CD 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/CI-CD-Pipeline-Integration-with-GitLab) |
