@@ -2,7 +2,7 @@
 > MacBook Pro M5 위 UTM 하이퍼바이저 기반 k3s 3노드 클러스터에서  
 > 반도체 웨이퍼 결함 분류 MLOps 파이프라인을 처음부터 설계·구축·검증한 전 과정을 기록한다.
 
----
+
 
 <details>
 <summary><h3>1. 프로젝트 개요</h3></summary>
@@ -48,7 +48,7 @@ GitLab (k3s-w1 Docker)
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 인프라 구성</h3></summary>
@@ -175,7 +175,7 @@ gitlab-runner는 `extra_hosts`로 `gitlab.local → 192.168.0.157`을 주입하�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. GitOps CI/CD 파이프라인</h3></summary>
@@ -246,7 +246,7 @@ Git에는 암호문만 저장되므로 레포 공개 여부와 무관하게 cred
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 소프트웨어 아키텍처</h3></summary>
@@ -354,7 +354,7 @@ ai-serving Pod 기동
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. Circuit Breaker 구현</h3></summary>
@@ -412,7 +412,6 @@ AI 서버 장애가 백엔드 전체 스레드를 점유하는 연쇄 장애 구
 
 </details>
 
----
 
 <details>
 <summary><h3>6. Readiness Probe 강화 (Cold Start 개선)</h3></summary>
@@ -456,7 +455,7 @@ GET /health → 200 OK  ← 로딩 완료 후에만 200 반환
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 모니터링 스택</h3></summary>
@@ -538,7 +537,7 @@ grafana.ini:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 백업 CronJob</h3></summary>
@@ -576,7 +575,7 @@ wafer-model  → wafer-backup/wafer-model
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. 부하테스트 결과</h3></summary>
@@ -647,7 +646,7 @@ wafer-model  → wafer-backup/wafer-model
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 비동기 처리 설계 (미구현)</h3></summary>
@@ -719,7 +718,7 @@ wafer-model  → wafer-backup/wafer-model
 
 </details>
 
----
+
 
 <details>
 <summary><h3>11. 트러블슈팅 기록</h3></summary>
@@ -769,7 +768,7 @@ wafer-model  → wafer-backup/wafer-model
 
 </details>
 
----
+
 
 <details>
 <summary><h3>12. 프로덕션 전환 시 개선 항목</h3></summary>
@@ -809,6 +808,19 @@ wafer-model  → wafer-backup/wafer-model
 
 </details>
 
----
+
 
 *최종 업데이트: 2026-03-12*
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [장애 대응 절차서](https://github.com/msp-architect-2026/kim-minji/wiki/Incident-Response-Procedure) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [백업 및 복구](https://github.com/msp-architect-2026/kim-minji/wiki/Backup-and-Recovery) |
