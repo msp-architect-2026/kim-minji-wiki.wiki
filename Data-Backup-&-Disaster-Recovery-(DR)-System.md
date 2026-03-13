@@ -455,6 +455,7 @@ kubectl exec -n monitoring loki-0 -- \
 
 ---
 
+
 | ← Previous | Archive | Next → |
 |-----------|---------|--------|
-| [Monitoring 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability:-Monitoring-System-Setup) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Backup 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Backup-&-Disaster-Recovery-(DR)-System) |
+| [Logging 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Centralized-Logging-Infrastructure) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [부하 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Load-Testing-&-Benchmarking) |
