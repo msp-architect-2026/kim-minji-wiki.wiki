@@ -51,7 +51,7 @@ WM-811K 웨이퍼 맵 데이터셋을 활용해 반도체 웨이퍼 결함 유�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 인프라 아키텍처 회고</h3></summary>
@@ -121,7 +121,7 @@ VXLAN 모드를 선택한 이유는 UTM 가상 네트워크에서 BGP 라우팅�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. AI 모델 회고</h3></summary>
@@ -191,7 +191,7 @@ none 클래스 13,489개 vs 결함 클래스 877개 — 15:1 비율의 극심한
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 소프트웨어 아키텍처 회고</h3></summary>
@@ -266,7 +266,7 @@ HTTP 요청 수신
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. GitOps 파이프라인 회고</h3></summary>
@@ -331,7 +331,7 @@ Git에 평문 credentials를 저장하는 문제를 해결하기 위해 Sealed S
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. 부하테스트 회고 및 개선 플랜</h3></summary>
@@ -384,7 +384,7 @@ Git에 평문 credentials를 저장하는 문제를 해결하기 위해 Sealed S
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 비동기 처리 개선 플랜 (미구현)</h3></summary>
@@ -499,7 +499,7 @@ GET /ai/result/{jobId}
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 모니터링 · 로깅 회고</h3></summary>
@@ -554,7 +554,7 @@ Grafana 대시보드를 `values.yaml`의 `dashboards.default` 섹션에 JSON으�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. 프로덕션 전환 플랜 및 예상 비용</h3></summary>
@@ -628,7 +628,7 @@ Grafana 대시보드를 `values.yaml`의 `dashboards.default` 섹션에 JSON으�
 
 </details>
 
----
+
 
 <details>
 <summary><h3>10. 전체 회고 — 잘한 점 / 개선점</h3></summary>
@@ -692,3 +692,16 @@ PVC 없이 pod 로컬 스토리지에 로그를 저장하므로 Loki pod 재시�
 > 부하테스트 중 Grafana에서 HPA 스케일아웃 타임라인, Cold Start 구간의 응답시간 급등, Circuit Breaker 상태 전환을 실시간으로 추적할 수 있었던 것이 개선 방향 도출의 핵심이었다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [작업 규칙](https://github.com/msp-architect-2026/kim-minji/wiki/Working-Guidelines) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | - |
