@@ -370,4 +370,4 @@ argocd app logs backend
 
 | ← Previous | Archive | Next → |
 |-----------|---------|--------|
-| [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [API 명세서(final)](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/API-Specification-%E2%80%90-final) |
+| [Helm Chart 구성](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Helm-Chart-Configuration-for-Microservices) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [API 명세서](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/API-Specification-%E2%80%90-final) |
