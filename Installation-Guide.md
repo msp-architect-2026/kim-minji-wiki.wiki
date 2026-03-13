@@ -1002,3 +1002,14 @@ kubectl logs -n <namespace> <pod-name> --tail=200
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [로드맵](https://github.com/msp-architect-2026/kim-minji/wiki/Roadmap) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [문제 정의](https://github.com/msp-architect-2026/kim-minji/wiki/Problem-Statement) |
