@@ -319,3 +319,13 @@
 <br>
 
 </details>
+
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [배포 구조 설계](https://github.com/msp-architect-2026/kim-minji/wiki/Deployment-Architecture) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [환경 설정 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Config%E2%80%90imp) |
