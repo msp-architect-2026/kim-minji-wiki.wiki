@@ -24,7 +24,7 @@ wafer_image 테이블
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. MySQL 스키마</h3></summary>
@@ -83,7 +83,7 @@ CREATE TABLE wafer_image (
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. ERD</h3></summary>
@@ -140,7 +140,7 @@ MinIO 버킷과의 연결은 `filepath` 컬럼을 통한 논리적 참조다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. MinIO 버킷 구조</h3></summary>
@@ -198,7 +198,7 @@ wafer-backup/
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. JPA Entity</h3></summary>
@@ -237,7 +237,7 @@ Spring JPA Entity 클래스와 DB 컬럼 매핑 정보다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. 백업 정책</h3></summary>
@@ -274,7 +274,7 @@ Spring JPA Entity 클래스와 DB 컬럼 매핑 정보다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 스토리지 리소스 설정</h3></summary>
