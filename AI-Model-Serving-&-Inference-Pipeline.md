@@ -16,7 +16,7 @@
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 배경 - 왜 이 구조인가</h3></summary>
@@ -48,7 +48,7 @@ WM-811K는 반도체 제조 공정에서 수집된 웨이퍼 맵 데이터셋이
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. AI 모델 학습</h3></summary>
@@ -149,7 +149,7 @@ mc ls minio/wafer-model
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. FastAPI 서버 구현</h3></summary>
@@ -317,7 +317,7 @@ def predict(req: PredictRequest):
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. Dockerfile</h3></summary>
@@ -347,7 +347,7 @@ CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8000"]
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. GitLab CI/CD 파이프라인</h3></summary>
@@ -444,7 +444,7 @@ GitLab → kim-minji-ai → Settings → CI/CD → Variables
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. Helm Chart 배포 구성</h3></summary>
@@ -521,7 +521,7 @@ syncPolicy:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 배포 검증</h3></summary>
@@ -582,7 +582,7 @@ curl http://ai.wafer.local:32088/metrics | grep http_requests_total
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. 한계 및 향후 개선</h3></summary>
