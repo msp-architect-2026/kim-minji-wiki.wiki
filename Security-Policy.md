@@ -293,3 +293,12 @@ Prometheus + Grafana를 통해
 
 
 <br>
+
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [모니터링 및 로깅 설계](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability-and-Monitoring) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [성능 및 확장 전략](https://github.com/msp-architect-2026/kim-minji/wiki/Performance-and-Scalability-Strategy) |
