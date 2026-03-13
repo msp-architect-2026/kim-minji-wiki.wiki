@@ -142,3 +142,18 @@
   - 대규모 서비스 환경으로 확장 가능한 구조
 
 </details>
+
+<br>
+
+
+<br>
+<br>
+<br>
+<br>
+
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [기술 스택 선정 근거](https://github.com/msp-architect-2026/kim-minji/wiki/Tech-Stack-Rationale) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [아키텍처](https://github.com/msp-architect-2026/kim-minji/wiki/Architecture) |
