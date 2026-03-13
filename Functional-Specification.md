@@ -251,3 +251,14 @@
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [비즈니스 시나리오](https://github.com/msp-architect-2026/kim-minji/wiki/Business-Scenario) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [화면 설계서](https://github.com/msp-architect-2026/kim-minji/wiki/UI-Design-Specification) |
