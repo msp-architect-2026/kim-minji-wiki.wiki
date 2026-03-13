@@ -205,3 +205,14 @@ AI 기반 공정 분석 시스템의 인프라 구조를 구현한다.
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [설치 가이드](https://github.com/msp-architect-2026/kim-minji/wiki/Installation-Guide) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [타겟 및 유저 스토리](https://github.com/msp-architect-2026/kim-minji/wiki/Target-and-User-Stories) |
