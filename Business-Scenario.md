@@ -213,4 +213,13 @@
 <br>
 
 <br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [타겟 및 유저 스토리](https://github.com/msp-architect-2026/kim-minji/wiki/Target-and-User-Stories) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [기능 정의서](https://github.com/msp-architect-2026/kim-minji/wiki/Functional-Specification) |
 
