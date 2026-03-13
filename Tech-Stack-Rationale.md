@@ -1121,3 +1121,14 @@ CPU 기반 확장이 충분하기 때문에
 
 <br>
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [프로젝트 소개](https://github.com/msp-architect-2026/kim-minji/wiki/project-introduction) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [요구사항 및 제약](https://github.com/msp-architect-2026/kim-minji/wiki/Requirements-and-Constraints) |
