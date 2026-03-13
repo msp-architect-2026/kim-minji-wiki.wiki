@@ -346,3 +346,13 @@ Ingress에서 **`/`(UI) + `/api`(REST) + `/ws`(WebSocket)** 를 라우팅하는 
 <br>
 
 
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [데이터 모델 및 ERD](https://github.com/msp-architect-2026/kim-minji/wiki/Data-Model-and-ERD) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [환경 설정 정책](https://github.com/msp-architect-2026/kim-minji/wiki/Config%E2%80%90policy) |
+
