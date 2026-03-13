@@ -603,3 +603,15 @@ const pollJobStatus = async (jobId) => {
 - **모델 파라미터 수**: 44M 파라미터 중 Dense 레이어가 대부분을 차지하는 구조는 소형 입력 대비 과도하게 크다. 경량화(MobileNet, EfficientNet 계열)로 추론 속도와 메모리 사용량 모두 개선 여지가 있다.
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [백업 및 복구](https://github.com/msp-architect-2026/kim-minji/wiki/Backup-and-Recovery) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [회의록 및 피드백](https://github.com/msp-architect-2026/kim-minji/wiki/Meeting-Notes-and-Feedback) |
