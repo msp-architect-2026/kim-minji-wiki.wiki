@@ -648,4 +648,4 @@ k3s-w1은 너무 많은 역할을 담당하고 있어 GitLab의 메모리 소비
 
 | ← Previous | Archive | Next → |
 |-----------|---------|--------|
-| [성능 개선 기록](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Performance-Optimization-Records) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) |
+| [트러블슈팅](https://github.com/msp-architect-2026/kim-minji/wiki/Troubleshooting) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [장애 대응 절차서](https://github.com/msp-architect-2026/kim-minji/wiki/Incident-Response-Procedure) |
