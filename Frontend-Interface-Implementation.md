@@ -8,7 +8,7 @@
 
 <br>
 
----
+
 
 <details>
 <summary><h3>2. 기술 스택</h3></summary>
@@ -30,7 +30,7 @@
 
 <br>
 
----
+
 
 <details>
 <summary><h3>3. 프로젝트 구조</h3></summary>
@@ -68,7 +68,7 @@ kim-minji-frontend/
 
 <br>
 
----
+
 
 <details>
 <summary><h3>4. 페이지별 구현 상세</h3></summary>
@@ -213,7 +213,7 @@ grafana.ini:
 
 <br>
 
----
+
 
 <details>
 <summary><h3>5. 공통 구현</h3></summary>
@@ -258,7 +258,7 @@ RUN npm run build
 
 <br>
 
----
+
 
 <details>
 <summary><h3>6. Dockerfile (멀티스테이지 빌드)</h3></summary>
@@ -297,7 +297,7 @@ builder 스테이지의 node_modules, 소스코드는 최종 이미지에 포함
 
 <br>
 
----
+
 
 <details>
 <summary><h3>7. Nginx SPA Fallback 설정</h3></summary>
@@ -349,7 +349,6 @@ readinessProbe:
 
 <br>
 
----
 
 <details>
 <summary><h3>8. CI/CD 파이프라인</h3></summary>
@@ -393,7 +392,7 @@ GitLab Runner가 k3s Pod로 실행되는 환경에서 Docker-in-Docker(DinD)는 
 
 <br>
 
----
+
 
 <details>
 <summary><h3>9. Helm Chart 구성</h3></summary>
@@ -440,7 +439,7 @@ Ingress는 `infra` 네임스페이스에 있고, 각 서비스(frontend, backend
 
 <br>
 
----
+
 
 <details>
 <summary><h3>10. 배포 확인</h3></summary>
@@ -474,7 +473,6 @@ kubectl logs -n application -l app.kubernetes.io/name=frontend --tail=50
 
 <br>
 
----
 
 <details>
 <summary><h3>11. 한계 및 향후 개선</h3></summary>
@@ -491,3 +489,18 @@ kubectl logs -n application -l app.kubernetes.io/name=frontend --tail=50
 > 웨이퍼 맵 시각화는 도메인 완성도 측면에서 가장 임팩트 있는 개선 항목이다. 현재는 "Edge-Ring" 같은 텍스트 레이블만 표시되지만, 실제 결함 패턴(링 모양, 중앙 집중 등)을 Canvas로 렌더링하면 운영자가 결과를 직관적으로 검증할 수 있다.
 
 </details>
+
+
+<br>
+
+<br>
+
+<br>
+
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Monitoring 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Observability:-Monitoring-System-Setup) |
