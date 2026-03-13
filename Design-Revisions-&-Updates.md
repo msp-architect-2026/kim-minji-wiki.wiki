@@ -757,3 +757,12 @@ wafer_image
 <br>
 
 <br>
+
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [성능 및 확장 전략](https://github.com/msp-architect-2026/kim-minji/wiki/Performance-and-Scalability-Strategy) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Kubernetes 클러스터 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Kubernetes-Cluster-Provisioning) |
