@@ -108,3 +108,16 @@ curl -s -X POST http://api.wafer.local:32088/ai/predict \
 | Readiness Probe 보호 | 모델 로딩 중 트래픽 차단 | NotReady 유지 79초 확인 | ✅ |
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [백업 및 복구 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backup-&-Restoration-Reliability-Test) |
