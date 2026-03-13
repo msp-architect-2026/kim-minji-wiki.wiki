@@ -358,3 +358,14 @@ UI-01 (Home)
 </details>
 
 <br>
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [기능 정의서](https://github.com/msp-architect-2026/kim-minji/wiki/Functional-Specification) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [운영 시나리오](https://github.com/msp-architect-2026/kim-minji/wiki/Operational-Scenario) |
