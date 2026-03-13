@@ -23,7 +23,7 @@ Base URL: `http://api.wafer.local:32088`
 | `Scratch` | 스크래치 결함 |
 | `none` | 정상 (결함 없음) |
 
----
+
 
 <details>
 <summary><h3>1. AI 추론</h3></summary>
@@ -96,7 +96,7 @@ AI 서빙 호출은 Resilience4j Circuit Breaker(`aiServing`)로 보호된다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. 추론 결과 조회</h3></summary>
@@ -226,7 +226,7 @@ Spring Data `Page<AiRecordResponseDto>` 구조를 그대로 반환한다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 추론 결과 내보내기</h3></summary>
@@ -272,7 +272,7 @@ Spring Data `Page<AiRecordResponseDto>` 구조를 그대로 반환한다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 통계</h3></summary>
@@ -390,7 +390,6 @@ Spring Data `Page<AiRecordResponseDto>` 구조를 그대로 반환한다.
 
 </details>
 
----
 
 <details>
 <summary><h3>5. 헬스체크 및 메트릭</h3></summary>
@@ -434,7 +433,7 @@ Prometheus 메트릭 수집 엔드포인트다. Micrometer + Prometheus Registry
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. DTO 정의</h3></summary>
@@ -504,7 +503,7 @@ AI 추론 결과 응답 DTO. `/ai/predict` 응답에 사용한다.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. DB 스키마</h3></summary>
@@ -537,7 +536,7 @@ CREATE TABLE wafer_image (
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. AI 서빙 API (FastAPI)</h3></summary>
@@ -692,7 +691,7 @@ MinIO 접근은 boto3 s3 클라이언트(signature_version: s3v4, region: us-eas
 
 </details>
 
----
+
 
 <details>
 <summary><h3>9. 엔드포인트 요약</h3></summary>
