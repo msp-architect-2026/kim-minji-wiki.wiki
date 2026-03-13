@@ -129,3 +129,16 @@ kubectl get pod ai-serving-ai-serving-68ffccb5c8-rwb7c -n ai-serving \
 <!-- 📸 스크린샷: kubectl get pods -w 출력 (NotReady → Ready 전환 과정) 여기에 첨부 -->
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Circuit Breaker 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Fault-Tolerance:-Circuit-Breaker-Testing) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [장애 주입 테스트](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Chaos-Engineering:-Fault-Injection-Testing) |
