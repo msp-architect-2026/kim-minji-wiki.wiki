@@ -345,7 +345,7 @@ spec:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Infra — ArgoCD / GitOps</h3></summary>
@@ -569,7 +569,7 @@ kubectl rollout restart deployment kim-minji-backend-backend -n application
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Infra — GitLab / CI-CD</h3></summary>
@@ -813,7 +813,7 @@ networks:
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Infra — Ingress / DNS</h3></summary>
@@ -913,7 +913,7 @@ sudo sed -i 's/192.168.0.57 gitlab.local/192.168.0.157 gitlab.local/' /etc/hosts
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Application — Backend / AI-Serving</h3></summary>
@@ -1114,7 +1114,7 @@ kubectl rollout restart deployment/frontend-frontend -n application
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Storage — MySQL / MinIO</h3></summary>
@@ -1269,7 +1269,7 @@ kubectl delete pvc minio-minio-data -n storage
 
 </details>
 
----
+
 
 <details>
 <summary><h3>Monitoring — Prometheus / Grafana / Loki</h3></summary>
@@ -1449,7 +1449,7 @@ Git push → ArgoCD Sync → Grafana Pod 재시작 후 정상 연결 확인.
 
 </details>
 
----
+
 
 <details>
 <summary><h3>부하테스트 — Circuit Breaker / Readiness</h3></summary>
@@ -1614,3 +1614,17 @@ Circuit Breaker 구현 후 k6 재테스트에서 에러율이 오히려 3.4% →
 | Circuit Breaker 로그 | `kubectl logs -n application -l app=backend \| grep "Circuit Breaker"` |
 | iptables 모드 확인 | `iptables --version` |
 | 노드 이미지 캐시 삭제 | `sudo crictl rmi <image>` (각 노드에서) |
+
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [성능 개선 기록](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Performance-Optimization-Records) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [향후 개선 계획](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Future-Work-&-Strategic-Roadmap) |
