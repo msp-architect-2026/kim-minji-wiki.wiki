@@ -111,3 +111,15 @@ HALF_OPEN에서 요청을 보냈으나 새 pod가 Cold Start 중이라 10초 타
 
 </details>
 
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [HPA 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Horizontal-Pod-Autoscaler-(HPA)-Validation) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Readiness Probe 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Liveness-&-Readiness-Probe-Verification) |
