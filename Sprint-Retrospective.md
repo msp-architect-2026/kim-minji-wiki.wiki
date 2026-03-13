@@ -124,8 +124,7 @@ Sealed Secrets는 프로젝트 후반부에 적용됐다. 초기부터 도입했
 
 ---
 
-<details>
-<summary><h3>Sprint 2 회고 — AI 서비스 · 안정성 · 모니터링 · 보안 · 사용자 기능 (M4~M7)</h3></summary>
+<details><summary><h3>Sprint 2 회고 — AI 서비스 · 안정성 · 모니터링 · 보안 · 사용자 기능 (M4~M7)</h3></summary>
 
 <br>
 
