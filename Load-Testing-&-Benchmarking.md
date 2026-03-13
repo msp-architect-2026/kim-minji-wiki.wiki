@@ -10,7 +10,7 @@
 
 </details>
 
----
+
 
 <details>
 <summary><h3>2. SLA 목표</h3></summary>
@@ -26,7 +26,7 @@
 
 </details>
 
----
+
 
 <details>
 <summary><h3>3. 테스트 환경</h3></summary>
@@ -66,7 +66,7 @@ sample_df = df.groupby('failureType').apply(
 
 </details>
 
----
+
 
 <details>
 <summary><h3>4. 테스트 시나리오</h3></summary>
@@ -82,7 +82,7 @@ sample_df = df.groupby('failureType').apply(
 
 </details>
 
----
+
 
 <details>
 <summary><h3>5. 단계별 테스트 결과</h3></summary>
@@ -307,7 +307,7 @@ kubectl describe hpa ai-serving-ai-serving -n ai-serving
 
 </details>
 
----
+
 
 <details>
 <summary><h3>6. 전체 결과 종합</h3></summary>
@@ -336,7 +336,7 @@ kubectl describe hpa ai-serving-ai-serving -n ai-serving
 
 </details>
 
----
+
 
 <details>
 <summary><h3>7. 병목 분석 및 개선 방향</h3></summary>
@@ -359,7 +359,7 @@ AI 서빙 타임아웃 시 백엔드가 최대 60초 대기 후 강제 실패 �
 
 </details>
 
----
+
 
 <details>
 <summary><h3>8. 테스트 한계</h3></summary>
@@ -372,3 +372,15 @@ AI 서빙 타임아웃 시 백엔드가 최대 60초 대기 후 강제 실패 �
 - 테스트 이미지가 64×64 PNG로 실제 반도체 공정 웨이퍼 맵과 스펙이 다름 (WM-811K 공개 데이터셋 기반)
 
 </details>
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [Backup 시스템 구축](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Backup-&-Disaster-Recovery-(DR)-System) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [HPA 검증](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Horizontal-Pod-Autoscaler-(HPA)-Validation) |
