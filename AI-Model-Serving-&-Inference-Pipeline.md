@@ -604,3 +604,16 @@ MinIO에 단일 파일로 저장되어 롤백 시 수동 교체가 필요하다.
 GPU 없는 CPU 기반 추론이라 처리 속도에 구조적 한계가 있다. 실제 프로덕션에서는 Triton Inference Server + GPU 노드 도입을 검토해야 한다.
 
 </details>
+
+
+
+<br>
+<br>
+<br>
+<br>
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [데이터 모델 및 ERD(after)](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Data-Model-and-ERD-%E2%80%90-after) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [Backend 구현](https://github.com/msp-architect-2026/kim-minji-wiki/wiki/Backend-API-Development) |
