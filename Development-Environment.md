@@ -199,5 +199,14 @@ AI 추론 서비스의 실제 운영 가능성을 검증하기 위해 설계되�
 <br>
 
 
+<br>
+<br>
+<br>
 
+
+---
+
+| ← Previous | Archive | Next → |
+|-----------|---------|--------|
+| [운영 시나리오](https://github.com/msp-architect-2026/kim-minji/wiki/Operational-Scenario) | [Home](https://github.com/msp-architect-2026/kim-minji/wiki) | [인프라 설계](https://github.com/msp-architect-2026/kim-minji/wiki/Infra--design) |
 
