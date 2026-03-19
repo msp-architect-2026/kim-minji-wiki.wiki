@@ -67,7 +67,7 @@ kubectl logs -n application deployment/backend-backend -f | grep -E "Circuit Bre
 09:36:10 - OPEN → HALF_OPEN   (30초 후 자동 전환)
 ```
 
-> 📸 스크린샷: 장애 주입 후 backend 에러 로그 및 Circuit Breaker 상태 전환 캡처 여기에 첨부
+
 
 </details>
 
@@ -100,7 +100,7 @@ curl -s -X POST http://api.wafer.local:32088/ai/predict \
 5. Circuit Breaker HALF_OPEN에서 테스트 요청 성공 → CLOSED 전환
 6. 정상 트래픽 처리 재개
 
-> 📸 스크린샷: 복구 후 `kubectl get pods -n ai-serving` 정상 상태 캡처 여기에 첨부
+
 
 </details>
 
