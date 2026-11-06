@@ -32,7 +32,7 @@
 | **CPU 아키텍처** | ARM64 (Apple Silicon) |
 | **클러스터** | k3s 3노드 멀티노드 |
 | **런타임** | Docker (개발) / containerd (k3s 내부) |
-| **네트워크** | Calico CNI (BGP 기반) |
+| **네트워크** | Calico CNI (VXLAN, tigera-operator) |
 | **외부 클라우드 의존** | 없음 (완전 온프레미스) |
 
 <br>
@@ -170,44 +170,40 @@ affinity:
 
 <br>
 
-Calico CNI를 채택하여 멀티노드 환경에서의 BGP 기반 네트워크 라우팅과 NetworkPolicy를 지원한다.
+Calico CNI로 Pod 네트워크와 NetworkPolicy를 구현한다. 초기 설계는 BGP 라우팅이었으나, UTM 가상 네트워크에서 BGP가 불안정해 **VXLAN 캡슐화**로 바꿨다 (Pod 경로는 VXLAN. 매니페스트 기본 BIRD 백엔드는 operator 전환 뒤 끌 수 있다 — RUNBOOK 4.16 9단계).
+설치·설정은 `kim-minji-infra/calico/` 차트(tigera-operator v3.31.7)로 GitOps 관리한다 (#242).
 
 <br>
 
-### ▍Pod CIDR 구성
+### ▍네트워크 대역
 
 | 항목 | 값 | 비고 |
 |------|-----|------|
-| Pod CIDR | `10.244.0.0/16` | Calico 기본 범위 |
-| Service CIDR | `10.96.0.0/12` | k3s 기본 |
-| Node CIDR (Node 1) | `10.244.0.0/24` | Control Plane |
-| Node CIDR (Node 2) | `10.244.1.0/24` | Worker |
-| Node CIDR (Node 3) | `10.244.2.0/24` | AI Worker |
+| Node | `192.168.0.0/24` | UTM VM (cp1 .57, w1 .157, ai2 .240) |
+| Pod CIDR | `10.42.0.0/16` | k3s `--cluster-cidr`와 같게. 노드 블록 `/26` |
+| Service CIDR | `10.43.0.0/16` | k3s 기본 |
+
+Pod CIDR가 노드 대역과 겹치면 클러스터 통신이 전부 끊긴다(초기 구축 때 재구축 원인). `scripts/validate.sh`가 렌더 단계에서 겹침을 검사한다.
 
 <br>
 
-### ▍Calico 설치
+### ▍구성 (`calico/values.yaml`)
 
-```bash
-kubectl apply -f https://raw.githubusercontent.com/projectcalico/calico/v3.26.1/manifests/calico.yaml
-```
+| 항목 | 값 | 이유 |
+|------|-----|------|
+| 캡슐화 | VXLAN, natOutgoing | 하이퍼바이저 네트워크 제약 우회 |
+| iptables 백엔드 | Legacy 고정 | 노드 iptables 모드 불일치로 Pod 통신 단절(#191) 재발 방지 |
+| MTU | 자동 (NIC − 50B) | VXLAN 오버헤드 |
+| 메트릭 | Felix 9091, kube-controllers 9094 | Prometheus 수집, Grafana "Calico CNI" |
+| 끈 구성요소 | calico-apiserver, Goldmane, Whisker, CSI | 리소스 절약 |
 
 <br>
 
-### ▍BGP 피어링
+### ▍설치
 
-Calico는 BGP를 사용하여 노드 간 Pod 라우팅을 처리한다.  
-각 노드는 BGP 피어로 등록되어 Pod CIDR 정보를 교환한다.
-
-```yaml
-apiVersion: projectcalico.org/v3
-kind: BGPPeer
-metadata:
-  name: node-peer
-spec:
-  peerIP: <Node_IP>
-  asNumber: 64512
-```
+- 운영: ArgoCD `calico` Application (platform ApplicationSet)
+- 새 클러스터: ArgoCD는 CNI가 있어야 뜨므로 차트를 helm으로 먼저 설치하고 Application이 넘겨받는다 (RUNBOOK 3.1)
+- 기존 매니페스트 설치(v3.27.3)에서의 전환: 3.27.3 → 3.29 → 3.31.7 매니페스트 업그레이드 후 operator 전환 (RUNBOOK 4.16)
 
 <br>
 

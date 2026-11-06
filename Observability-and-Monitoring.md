@@ -190,6 +190,22 @@ PoC 범위이지만, 실제 운영을 가정한 **AI 추론 지연, 오류율, �
 
 <br>
 
+### ▍Calico CNI Dashboard
+
+`kim-minji-infra/calico/dashboards/calico.json` (#242). Felix(9091)·kube-controllers(9094) 메트릭.
+
+| 패널 | 내용 |
+|---|---|
+| calico-node 준비 / Felix 동기화 노드 | 노드별 CNI 정상 여부 |
+| iptables 적용 오류 | 백엔드 불일치·규칙 적용 실패 (#191) |
+| IP 풀 사용률·노드별 IPAM 할당 | Pod IP 고갈 |
+| 데이터플레인 적용 시간 | 정책·엔드포인트 반영 지연 |
+| calico-node CPU·메모리 | 리소스 |
+
+알림(`calico-rules`): `CalicoNodeNotReady`(critical, 노드는 Ready인데 calico-node 미준비), `CalicoIptablesRestoreErrors`, `CalicoFelixNotInSync`, `CalicoIPPoolUsageHigh`(80%)
+
+<br>
+
 </details>
 
 <br>

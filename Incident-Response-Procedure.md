@@ -447,6 +447,45 @@ kubectl run dns-test --image=busybox --restart=Never --rm -it -- \
 # 기대: Address: 192.168.0.157
 ```
 
+---
+
+### 4-8. Calico CNI 장애 (P1/P2)
+
+**증상**: 특정 노드의 Pod끼리 또는 다른 노드로 통신 불가, DNS timeout, 새 Pod가 `ContainerCreating`에서 멈춤 (CNI 오류). 알림 `CalicoNodeNotReady`·`CalicoIptablesRestoreErrors`·`CalicoFelixNotInSync`, Grafana **Calico CNI** 대시보드
+
+```bash
+# operator 상태 (Degraded면 메시지에 원인)
+kubectl get tigerastatus
+kubectl describe tigerastatus calico
+
+# calico-node·typha·kube-controllers (operator 전환 후 calico-system)
+kubectl -n calico-system get pods -o wide
+kubectl -n calico-system logs ds/calico-node -c calico-node --tail=100 | grep -iE 'error|fail'
+
+# 해당 노드에서 iptables 모드 (legacy여야 함, #191)
+iptables --version
+kubectl get felixconfiguration default -o jsonpath='{.spec.iptablesBackend}'   # Legacy
+
+# 노드 간 Pod 통신 (VXLAN)
+kubectl run net-test --rm -it --image=busybox --restart=Never --overrides='{"spec":{"nodeName":"k3s-w1"}}' -- ping -c3 <다른 노드 Pod IP>
+```
+
+| 알림 | 우선 확인 |
+|---|---|
+| `CalicoNodeNotReady` | 그 노드 calico-node 로그, `kubectl describe pod`(리소스·이미지), Typha 연결 |
+| `CalicoIptablesRestoreErrors` | 노드 iptables 모드 (nf_tables면 아래 절차로 legacy 고정 후 calico-node 재시작) |
+| `CalicoFelixNotInSync` | Typha Pod Running 여부, API 서버(cp1) 상태 |
+| `CalicoIPPoolUsageHigh` | `kubectl get ipamblocks.crd.projectcalico.org`, 종료된 Pod의 IP 누수 |
+
+```bash
+# calico-node 재시작 (노드별 잠깐 네트워크 끊김)
+kubectl -n calico-system rollout restart ds/calico-node
+```
+
+- Calico 리소스는 operator가 관리한다. calico-system의 DaemonSet·Deployment를 직접 고치면 되돌려지므로 `kim-minji-infra/calico/values.yaml`을 고쳐 커밋한다
+- `helm uninstall calico`, ArgoCD `calico` Application 삭제 금지 (차트의 pre-delete hook이 Calico 전체를 지운다)
+- 업그레이드·전환 중 장애는 RUNBOOK 4.16 롤백
+
 </details>
 
 

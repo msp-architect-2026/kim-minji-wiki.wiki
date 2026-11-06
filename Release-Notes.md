@@ -74,7 +74,7 @@ k3s-ai2를 AI 전용으로 분리한 이유는 모델 추론 시 CPU burst가 �
 | OS | Ubuntu 22.04.5 LTS |
 | Kernel | 5.15.0-171-generic |
 | k3s | v1.34.5+k3s1 |
-| Calico CNI | v3.27.3 |
+| Calico CNI | v3.27.3 (매니페스트) → v3.31.7 tigera-operator 전환 예정 (#242, RUNBOOK 4.16) |
 | CoreDNS | 1.14.1 |
 | Container Runtime | containerd 2.1.5-k3s1 |
 | 아키텍처 | ARM64 (linux/arm64) |

@@ -377,7 +377,7 @@ AI Serving Service → MinIO Service
 
 - Kubernetes Service를 통한 내부 통신 추상화
 - Ingress 기반 외부 접근 경로 제공
-- Calico 기반 Pod 네트워크 및 정책 제어
+- Calico 기반 Pod 네트워크 및 정책 제어 (VXLAN, Pod 10.42.0.0/16, tigera-operator를 ArgoCD로 관리 — Infra 설계 "CNI 설계" 참고)
 - 서비스 간 역할 기반 통신 분리
 
 또한 클러스터 내부에서는 CoreDNS custom 설정을 통해  
