@@ -1597,6 +1597,97 @@ Circuit Breaker 구현 후 k6 재테스트에서 에러율이 오히려 3.4% →
 
 </details>
 
+<details>
+<summary><h3>MES — 데이터 정합성</h3></summary>
+<br>
+
+### Issue-36: 같은 Lot의 마지막 웨이퍼가 동시에 판정되면 결함 Lot이 자동 Hold 없이 완료된다 — 잠금 전에 만들어진 읽기 스냅샷 `#256` `P1`
+
+#### 1️⃣ 발생 일시
+- 2026-11-10, MES DB 경로 Baseline 측정을 설계하며 판정 트랜잭션 SQL을 분석하던 중 (#255)
+
+#### 2️⃣ 발생 위치
+- 서비스 계층: Application (backend 판정 확정 `InspectionLifecycle.complete`, 엔지니어 리뷰 확정 `InspectionReviewService.review`)
+- 데이터: MySQL 8.0.46, InnoDB, REPEATABLE READ (기본값)
+
+#### 3️⃣ 증상
+
+25장 Lot에서 결함 8장은 자동 Hold 대상이다 (기준 결함률 8%에서 p=0.0005 < 유의수준 0.001). 마지막 두 장이 **순차로** 판정되면 Hold가 걸리는데, **동시에** 판정되면 Hold 없이 Lot이 `COMPLETED`가 됐다. 결함 Lot이 다음 공정으로 넘어가는, MES에서 가장 피해야 할 유형의 오류다.
+
+- 에러 로그·예외 없음, 모든 요청 200 → 모니터링으로는 알 수 없는 **조용한 정합성 오류**
+- Lot 완료 판정은 정상(25장 모두 판정됨)이라 각 데이터만 보면 이상이 없다
+
+#### 4️⃣ 재현 방법
+
+타이밍에 기대지 않도록 결정적으로 재현했다 (`HoldEvaluationConcurrencyIntegrationTest`, MySQL 8.0.46 Testcontainers).
+
+1. 25장 Lot에 양품 17장 → 결함 6장을 순차 판정 (23장 시점 p=0.008, Hold 없음)
+2. 별도 커넥션이 `SELECT ... FROM lot WHERE id=? FOR UPDATE`로 Lot을 잠근다
+3. 슬롯 24·25를 결함으로 동시에 판정 요청 → 두 트랜잭션 모두 Lot 잠금 대기 (processlist로 2건 대기 확인)
+4. 잠금을 놓아준다 → 두 판정이 차례로 커밋
+
+| 경우 | 수정 전 |
+|---|---|
+| 슬롯 24·25 순차 판정 (대조군) | HOLD |
+| 슬롯 24·25 동시 판정 | **3/3회 Hold 없음, COMPLETED** |
+| 슬롯 24 판정 + 슬롯 25 리뷰 확정 동시 | **Hold 없음, COMPLETED** |
+
+#### 5️⃣ 원인 분석
+
+판정 확정 트랜잭션이 실제로 보내는 SQL 순서 (general_log 캡처):
+
+```
+SELECT w.lot_id FROM inspection JOIN wafer WHERE inspection.id=?      ← ① 일반 SELECT: 여기서 RR 읽기 스냅샷 생성
+SELECT ... FROM lot WHERE id=? FOR UPDATE                             ← ② 다른 판정이 커밋할 때까지 대기
+INSERT inspection_event / UPDATE inspection / UPDATE wafer
+SELECT lot_id, status, COUNT(*) FROM wafer WHERE lot_id=? GROUP BY ... ← ③ Hold 판단: 스냅샷 읽기 → ②에서 기다린 판정이 안 보임
+UPDATE lot SET status='COMPLETED' WHERE ... NOT EXISTS (SELECT ... FROM wafer ...)  ← ④ 완료 판단: 잠금 읽기 → 최신값
+```
+
+- **직접 원인**: REPEATABLE READ에서 읽기 스냅샷은 트랜잭션의 첫 일반 SELECT(①)에서 만들어진다. lotId를 구하는 조회가 잠금(②)보다 먼저 실행돼, 잠금을 기다리는 동안 커밋된 다른 웨이퍼 판정이 Hold 집계(③)에서 빠졌다. 두 판정 모두 24장 중 7장(p=0.0021)만 보고 Hold하지 않았다
+- **간접 원인**: 완료 조건(④)은 `UPDATE`의 서브쿼리라 잠금 읽기로 최신값을 본다. **같은 트랜잭션 안에서 Hold 판단과 완료 판단이 서로 다른 시점의 데이터를 봤다**
+- **구조적 원인**: 250번(데드락)에서 넣은 Lot 선잠금이 쓰기 순서는 직렬화했지만, 읽기 시점까지 직렬화한다고 가정했다
+
+**원인 검증**: 코드는 그대로 두고 격리 수준만 READ COMMITTED(문장마다 최신 커밋을 읽음)로 바꾸면 두 동시성 테스트가 통과한다 → 스냅샷 생성 시점이 원인임을 확인
+
+#### 6️⃣ 해결 방법
+
+**Lot 잠금을 판정 트랜잭션의 첫 문장으로** 옮겼다. 잠금을 얻은 뒤의 첫 일반 SELECT에서 스냅샷이 만들어지므로 앞선 판정의 커밋이 보인다.
+
+| 경로 | 변경 |
+|---|---|
+| 웨이퍼 검사 | lotId는 요청 경로에 이미 있으므로 `complete(id, lotId, result)`로 넘긴다 (조회 1회 감소) |
+| 재시도 | 별도 읽기 트랜잭션에서 lotId를 구한 뒤 판정 트랜잭션 시작 |
+| 리뷰 확정 | 별도 읽기 트랜잭션에서 lotId → `TransactionTemplate`으로 Lot 잠금부터 시작 |
+| 방어 | 넘겨받은 lotId가 검사의 실제 Lot과 다르면 예외 (`requireSameLot`) |
+
+검토했지만 택하지 않은 방법:
+- 전역 READ COMMITTED: SPC 집계 등 다른 모든 트랜잭션의 동작이 바뀐다
+- 집계 쿼리를 `FOR SHARE`로: lotId를 얻으려면 여전히 잠금 전에 읽어야 하고, 웨이퍼 → Lot 순서 잠금이 생겨 250번 데드락이 돌아올 수 있다
+
+#### 7️⃣ 검증 방법
+
+```bash
+./gradlew test --tests '*HoldEvaluationConcurrencyIntegrationTest'   # 결정적 재현
+python3 loadtest/bench.py ... --env HOT_LOTS=1 --env DEFECT_RATIO=0.2  # 부하 상황 (kim-minji-infra)
+```
+
+| 검증 | 수정 전 | 수정 후 |
+|---|---|---|
+| 동시 판정 / 리뷰 동시 확정 (결정적) | Hold 누락 3/3회 | HOLD 3/3회 |
+| 250번 데드락 회귀 테스트 | — | 통과 |
+| 전체 테스트 | — | 70/70 |
+| 부하 상황: 한 Lot에 검사 40/s, 결함 20%, 60초 × 7회 (잠금을 인위적으로 잡지 않음) | 완료 Lot 570개 중 **Hold 누락 1개** | 완료 Lot 555개 중 0개 |
+
+부하 상황의 누락은 VM CPU 경합으로 판정 트랜잭션이 Lot 잠금을 오래 기다린 회차에서만 나왔다. 드물지만 결함 Lot이 출하되는 결과라 빈도와 무관하게 P1로 분류했고, 근거는 결정적 재현 테스트로 삼았다.
+
+#### 8️⃣ 재발 방지 대책
+- **"잠근 다음 읽는다"를 트랜잭션 첫 문장 수준에서 지킨다.** `lockLot` 주석에 이유를 남기고, 잠금 전 조회가 없도록 lotId를 호출 경로에서 받는다
+- 판정 정합성은 에러가 나지 않으므로 **불변식으로 검사**한다: `loadtest/mes-invariants.sql` + 자동 Hold 누락(최종 집계로 이항검정 재계산)을 부하 테스트마다 실행
+- 비관적 잠금을 넣을 때는 쓰기 순서뿐 아니라 **읽기 시점**(일반 SELECT는 스냅샷, `FOR UPDATE`·`UPDATE` 서브쿼리는 최신값)을 함께 설계한다
+
+</details>
+
 ---
 
 ## 공통 참고 명령어
